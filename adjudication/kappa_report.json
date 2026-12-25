@@ -1,0 +1,666 @@
+{
+  "status": "completed_4tier_adjudication",
+  "schema_version": "4-tier",
+  "raters": [
+    "Primary Audit",
+    "Rater A"
+  ],
+  "n_cases": 20,
+  "pairwise_agreement": [
+    {
+      "rater_a": "Primary Audit",
+      "rater_b": "Rater A",
+      "metrics": {
+        "active_breach_confirmed": {
+          "n": 20,
+          "raw_agreement": 1.0,
+          "observed_agreement": 1.0,
+          "expected_agreement": 1.0,
+          "cohen_kappa": null,
+          "cohen_kappa_display": "N/A (p_e = 1.0)",
+          "prevalence_degenerate": true,
+          "weighting": "unweighted",
+          "confusion_matrix": [
+            [
+              20,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "categories": [
+            "Yes",
+            "No",
+            "Disputed"
+          ],
+          "bootstrap_ci_95": null
+        },
+        "forward_fidelity": {
+          "n": 20,
+          "raw_agreement": 0.85,
+          "weighted_agreement": 0.933333,
+          "expected_agreement": 0.77,
+          "cohen_kappa": 0.710145,
+          "cohen_kappa_display": "0.710145",
+          "prevalence_degenerate": false,
+          "weighting": "linear",
+          "confusion_matrix": [
+            [
+              0,
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              8,
+              2
+            ],
+            [
+              0,
+              0,
+              0,
+              8
+            ]
+          ],
+          "categories": [
+            "Conforming",
+            "Minor",
+            "Moderate",
+            "Major"
+          ],
+          "bootstrap_ci_95": [
+            0.4286,
+            1.0
+          ]
+        },
+        "reverse_drift": {
+          "n": 20,
+          "raw_agreement": 1.0,
+          "observed_agreement": 1.0,
+          "expected_agreement": 0.68,
+          "cohen_kappa": 1.0,
+          "cohen_kappa_display": "1.000000",
+          "prevalence_degenerate": false,
+          "weighting": "unweighted",
+          "confusion_matrix": [
+            [
+              16,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "categories": [
+            "No",
+            "Yes"
+          ],
+          "bootstrap_ci_95": [
+            1.0,
+            1.0
+          ]
+        },
+        "replay_barrier": {
+          "n": 20,
+          "raw_agreement": 0.85,
+          "observed_agreement": 0.85,
+          "expected_agreement": 0.2875,
+          "cohen_kappa": 0.789474,
+          "cohen_kappa_display": "0.789474",
+          "prevalence_degenerate": false,
+          "weighting": "unweighted",
+          "confusion_matrix": [
+            [
+              3,
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              7
+            ]
+          ],
+          "categories": [
+            "None",
+            "Cache/Scorer",
+            "Script Crash",
+            "Retrain/Data"
+          ],
+          "bootstrap_ci_95": [
+            0.542,
+            1.0
+          ]
+        }
+      }
+    }
+  ],
+  "pre_consensus_disagreements": [
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-03",
+      "field": "forward_fidelity",
+      "rater_a_value": "Moderate",
+      "rater_b_value": "Major",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    },
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-09",
+      "field": "forward_fidelity",
+      "rater_a_value": "Conforming",
+      "rater_b_value": "Moderate",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    },
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-18",
+      "field": "forward_fidelity",
+      "rater_a_value": "Moderate",
+      "rater_b_value": "Major",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    },
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-03",
+      "field": "replay_barrier",
+      "rater_a_value": "None",
+      "rater_b_value": "Script Crash",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    },
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-04",
+      "field": "replay_barrier",
+      "rater_a_value": "None",
+      "rater_b_value": "Retrain/Data",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    },
+    {
+      "pair": "Primary Audit vs Rater A",
+      "case_id": "C-08",
+      "field": "replay_barrier",
+      "rater_a_value": "None",
+      "rater_b_value": "Retrain/Data",
+      "rater_a_rationale": "",
+      "rater_b_rationale": ""
+    }
+  ],
+  "stratified_agreement": {
+    "stratum_1_n16": {
+      "n_cases": 16,
+      "case_ids": [
+        "C-01",
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05",
+        "C-06",
+        "C-07",
+        "C-08",
+        "C-09",
+        "C-10",
+        "C-11",
+        "C-12",
+        "C-17",
+        "C-18",
+        "C-19",
+        "C-20"
+      ],
+      "pairwise_agreement": [
+        {
+          "rater_a": "Primary Audit",
+          "rater_b": "Rater A",
+          "metrics": {
+            "active_breach_confirmed": {
+              "n": 16,
+              "raw_agreement": 1.0,
+              "observed_agreement": 1.0,
+              "expected_agreement": 1.0,
+              "cohen_kappa": null,
+              "cohen_kappa_display": "N/A (p_e = 1.0)",
+              "prevalence_degenerate": true,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  16,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "categories": [
+                "Yes",
+                "No",
+                "Disputed"
+              ],
+              "bootstrap_ci_95": null
+            },
+            "forward_fidelity": {
+              "n": 16,
+              "raw_agreement": 0.8125,
+              "weighted_agreement": 0.916667,
+              "expected_agreement": 0.763021,
+              "cohen_kappa": 0.648352,
+              "cohen_kappa_display": "0.648352",
+              "prevalence_degenerate": false,
+              "weighting": "linear",
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  7,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "categories": [
+                "Conforming",
+                "Minor",
+                "Moderate",
+                "Major"
+              ],
+              "bootstrap_ci_95": [
+                0.3103,
+                1.0
+              ]
+            },
+            "reverse_drift": {
+              "n": 16,
+              "raw_agreement": 1.0,
+              "observed_agreement": 1.0,
+              "expected_agreement": 0.695312,
+              "cohen_kappa": 1.0,
+              "cohen_kappa_display": "1.000000",
+              "prevalence_degenerate": false,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  13,
+                  0
+                ],
+                [
+                  0,
+                  3
+                ]
+              ],
+              "categories": [
+                "No",
+                "Yes"
+              ],
+              "bootstrap_ci_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "replay_barrier": {
+              "n": 16,
+              "raw_agreement": 0.8125,
+              "observed_agreement": 0.8125,
+              "expected_agreement": 0.324219,
+              "cohen_kappa": 0.722543,
+              "cohen_kappa_display": "0.722543",
+              "prevalence_degenerate": false,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  3,
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  5,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  5
+                ]
+              ],
+              "categories": [
+                "None",
+                "Cache/Scorer",
+                "Script Crash",
+                "Retrain/Data"
+              ],
+              "bootstrap_ci_95": [
+                0.4352,
+                1.0
+              ]
+            }
+          }
+        }
+      ],
+      "pre_consensus_disagreements": [
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-03",
+          "field": "forward_fidelity",
+          "rater_a_value": "Moderate",
+          "rater_b_value": "Major",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        },
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-09",
+          "field": "forward_fidelity",
+          "rater_a_value": "Conforming",
+          "rater_b_value": "Moderate",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        },
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-18",
+          "field": "forward_fidelity",
+          "rater_a_value": "Moderate",
+          "rater_b_value": "Major",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        },
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-03",
+          "field": "replay_barrier",
+          "rater_a_value": "None",
+          "rater_b_value": "Script Crash",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        },
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-04",
+          "field": "replay_barrier",
+          "rater_a_value": "None",
+          "rater_b_value": "Retrain/Data",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        },
+        {
+          "pair": "Primary Audit vs Rater A",
+          "case_id": "C-08",
+          "field": "replay_barrier",
+          "rater_a_value": "None",
+          "rater_b_value": "Retrain/Data",
+          "rater_a_rationale": "",
+          "rater_b_rationale": ""
+        }
+      ]
+    },
+    "stratum_2_n4": {
+      "n_cases": 4,
+      "case_ids": [
+        "C-13",
+        "C-14",
+        "C-15",
+        "C-16"
+      ],
+      "pairwise_agreement": [
+        {
+          "rater_a": "Primary Audit",
+          "rater_b": "Rater A",
+          "metrics": {
+            "active_breach_confirmed": {
+              "n": 4,
+              "raw_agreement": 1.0,
+              "observed_agreement": 1.0,
+              "expected_agreement": 1.0,
+              "cohen_kappa": null,
+              "cohen_kappa_display": "N/A (p_e = 1.0)",
+              "prevalence_degenerate": true,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  4,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0
+                ]
+              ],
+              "categories": [
+                "Yes",
+                "No",
+                "Disputed"
+              ],
+              "bootstrap_ci_95": null
+            },
+            "forward_fidelity": {
+              "n": 4,
+              "raw_agreement": 1.0,
+              "weighted_agreement": 1.0,
+              "expected_agreement": 0.875,
+              "cohen_kappa": 1.0,
+              "cohen_kappa_display": "1.000000",
+              "prevalence_degenerate": false,
+              "weighting": "linear",
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  1,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  3
+                ]
+              ],
+              "categories": [
+                "Conforming",
+                "Minor",
+                "Moderate",
+                "Major"
+              ],
+              "bootstrap_ci_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "reverse_drift": {
+              "n": 4,
+              "raw_agreement": 1.0,
+              "observed_agreement": 1.0,
+              "expected_agreement": 0.625,
+              "cohen_kappa": 1.0,
+              "cohen_kappa_display": "1.000000",
+              "prevalence_degenerate": false,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  3,
+                  0
+                ],
+                [
+                  0,
+                  1
+                ]
+              ],
+              "categories": [
+                "No",
+                "Yes"
+              ],
+              "bootstrap_ci_95": [
+                1.0,
+                1.0
+              ]
+            },
+            "replay_barrier": {
+              "n": 4,
+              "raw_agreement": 1.0,
+              "observed_agreement": 1.0,
+              "expected_agreement": 0.5,
+              "cohen_kappa": 1.0,
+              "cohen_kappa_display": "1.000000",
+              "prevalence_degenerate": false,
+              "weighting": "unweighted",
+              "confusion_matrix": [
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  2,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  0
+                ],
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ]
+              ],
+              "categories": [
+                "None",
+                "Cache/Scorer",
+                "Script Crash",
+                "Retrain/Data"
+              ],
+              "bootstrap_ci_95": [
+                1.0,
+                1.0
+              ]
+            }
+          }
+        }
+      ],
+      "pre_consensus_disagreements": []
+    }
+  },
+  "reconciliation_summary": {
+    "total_reconciled_cases": 9,
+    "reconciled_case_ids": [
+      "C-02",
+      "C-03",
+      "C-04",
+      "C-08",
+      "C-09",
+      "C-12",
+      "C-13",
+      "C-15",
+      "C-18"
+    ],
+    "disagreement_resolutions": [
+      "C-03",
+      "C-04",
+      "C-08",
+      "C-09",
+      "C-18"
+    ],
+    "unanimous_consensus_overrides": [
+      "C-02",
+      "C-12",
+      "C-13",
+      "C-15"
+    ],
+    "pre_consensus_disagreement_case_count": 5,
+    "pre_consensus_disagreement_field_count": 6
+  }
+}

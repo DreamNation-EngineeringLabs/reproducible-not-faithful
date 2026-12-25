@@ -1,0 +1,12 @@
+{
+  "dopri5_num_model_evals": 7,
+  "dopri5_stage6_vs_stage7_max_diff": 0.0,
+  "encoder0_is_layernorm_when_enabled": true,
+  "encoder0_weight_ndim": 1,
+  "ln_grad_nonzero": true,
+  "noise_schedule_unused_in_xt": true,
+  "rectified_generate_missing_module": "rectified.rectified_utils",
+  "rectified_train_penalizes_encoder0_weight": true,
+  "sample_path_drops_d_eps_dt": true,
+  "w1_l1_grad_is_none": true
+}

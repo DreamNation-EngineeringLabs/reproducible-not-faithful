@@ -1,0 +1,11 @@
+{
+  "aux_loss_commented_out_in_trainers": true,
+  "beta_3_5_trainer_count": 4,
+  "mocvrp_divides_by_batch_token_num": true,
+  "mokp_divides_by_batch_token_num": true,
+  "pref_loss_len15_vs_len10": [
+    0.583271,
+    0.533382
+  ],
+  "test_motsp_n100_raises_keyerror": "num_experts"
+}

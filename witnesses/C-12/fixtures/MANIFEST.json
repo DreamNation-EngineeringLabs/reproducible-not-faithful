@@ -1,0 +1,32 @@
+{
+  "case_id": "C-12",
+  "github_repo": "hradghoukasian/private_sampling",
+  "commit_sha": "51748b906b9e2a589155242eb1796908f9ca236b",
+  "files": [
+    {
+      "path": "utils/div.py",
+      "sha256": "3ea3b8848357f11bca9b3879aaaffac209b2f809585b34ed845a7d7f706fc963",
+      "bytes": 1120
+    },
+    {
+      "path": "utils/measure.py",
+      "sha256": "94e53b4db7bcfee3a528618bb9a49ceeb03f845057f8257465f2f32ca617fdfc",
+      "bytes": 4688
+    },
+    {
+      "path": "experiments/exp_1DLaplaceMix_pure.py",
+      "sha256": "642a9f26282e6d4a5049d85a42cf45252a4a70db6a48d025ed46528b4f7fae0c",
+      "bytes": 2847
+    },
+    {
+      "path": "experiments/exp_1DLaplaceMix_GLDP.py",
+      "sha256": "54ebd47a588104306a150dc68bb7e93757ea5bcd7b3ab6222db5dec17fcf741e",
+      "bytes": 2792
+    },
+    {
+      "path": "experiments/exp_nDLaplaceMix_pure.py",
+      "sha256": "48aa0e3214ab967bc65601af4ab6a0d1b34ce974c139a413ba58858a3bdc2c6f",
+      "bytes": 3646
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "C-11",
+  "github_repo": "anna-vanelst/robust-gossip",
+  "commit_sha": "474023f6335861fa254c77845dd02cc73be781ba",
+  "files": [
+    {
+      "path": "src/graph.py",
+      "sha256": "378a2fad870ad9dfc9b3a7dddf99d1e945ccc65a6f35b4fdf89ccac14796b480",
+      "bytes": 2771
+    },
+    {
+      "path": "src/trim.py",
+      "sha256": "a24faaacbf2568e2ecbc15139658fe7d7a0dfddaeb8558e0507d5f98a7ad7ec1",
+      "bytes": 2169
+    },
+    {
+      "path": "src/utils.py",
+      "sha256": "fa0f772258acb07f24335fd4589563019634abf1b5571c7b14ea4675f322c66e",
+      "bytes": 595
+    },
+    {
+      "path": "configs/exp14.yaml",
+      "sha256": "8d87967e563dcb04623085ea9e2c4869a5910f27173b7a3c41972f1599af31d4",
+      "bytes": 255
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "backward_step_lines_after_loop": [
+    88
+  ],
+  "dataloader_for_end_line": 40,
+  "gmn_passes_for_num_layers_5": 6,
+  "hardcoded_matching_layer_a": 10.0,
+  "swapped_diag_side_max_diff": 6.0,
+  "w_loss_normalization_ratio_matches_10_mean_M": true
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "C-04",
+  "github_repo": "smazelet/ULOT",
+  "commit_sha": "2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37",
+  "files": [
+    {
+      "path": "ulot/utils.py",
+      "sha256": "fcf7a0f462b31b739f1dde529313e3f1821710fd836b7bf13d3a5a7dde040e7a",
+      "bytes": 9181
+    },
+    {
+      "path": "ulot/architectures.py",
+      "sha256": "c75071cb585cff83368399342d281aca120d964400485df65c823783d149d284",
+      "bytes": 8519
+    },
+    {
+      "path": "ulot/losses.py",
+      "sha256": "59f8f7ddf4435f0643b1019ee648dd8d4ae507e1b904f757e4eb7bd2419b7af2",
+      "bytes": 6520
+    }
+  ]
+}

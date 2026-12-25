@@ -1,0 +1,8 @@
+{
+  "active_adaptive_score_for_tadvfg": "graph_val",
+  "max_abs_diff_u_comp_vs_u_pair": 0.125,
+  "tie_break_winner_on_equal_val": "cand_high_test",
+  "u_graph_val_01": 0.543434,
+  "u_pair_01": 0.480934,
+  "uses_test_acc_in_useful_best_sort": true
+}

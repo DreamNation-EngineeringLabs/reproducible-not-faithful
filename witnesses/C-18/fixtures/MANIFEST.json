@@ -1,0 +1,27 @@
+{
+  "case_id": "C-18",
+  "github_repo": "CIAM-Group/TTPL",
+  "commit_sha": "d9687fc310080a0dc67fe2a646440161d11ed025",
+  "files": [
+    {
+      "path": "TTPL/llm4ad/method/eoh/population.py",
+      "sha256": "9966c6617dfabae709b8990047db6041c75f5120e566b29afee209fc4467a615",
+      "bytes": 2797
+    },
+    {
+      "path": "TTPL/llm4ad/run_TTPL.py",
+      "sha256": "72ad79d99f63464d21b7f32399897332d47e3a181710a7bf9ec392fcacf7b361",
+      "bytes": 6663
+    },
+    {
+      "path": "TTPL/lehd/TSP/TSPModel.py",
+      "sha256": "bab8a1703cbd493baa92e9f8006afabb62d4056793cb780a95e8e15f58c1e281",
+      "bytes": 14134
+    },
+    {
+      "path": "TTPL/README.md",
+      "sha256": "bc859c7fe6daf741d8d16749a1eae7e3a88f84f1c66725603c72600f6b10e04b",
+      "bytes": 4364
+    }
+  ]
+}

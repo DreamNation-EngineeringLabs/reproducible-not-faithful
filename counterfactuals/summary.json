@@ -1,0 +1,982 @@
+{
+  "active_cpu_counterfactual_cases": [
+    "C-10",
+    "C-11",
+    "C-13"
+  ],
+  "cases": {
+    "C-10": {
+      "config": {
+        "coreset_size": 20,
+        "cv_candidates": [
+          2,
+          5,
+          10,
+          20
+        ],
+        "num_items": 120,
+        "num_models": 60,
+        "planted_rank": 10,
+        "split": "interpolation_75_25"
+      },
+      "original": {
+        "target_estimation_gap": {
+          "ci95_high": 0.003687,
+          "ci95_low": 0.002153,
+          "mean": 0.00292,
+          "n": 10,
+          "std": 0.001073
+        },
+        "target_rmse": {
+          "ci95_high": 0.004588,
+          "ci95_low": 0.002677,
+          "mean": 0.003632,
+          "n": 10,
+          "std": 0.001336
+        }
+      },
+      "original_cv_diagnostics": {
+        "cv_masked_nan_count_max": 0,
+        "cv_masked_nan_count_min": 0,
+        "deterministic_invariant": true,
+        "selected_n_comp_counts": {
+          "2": 10
+        }
+      },
+      "paired_delta_patched_minus_original": {
+        "target_estimation_gap": {
+          "ci95_high": -0.001929,
+          "ci95_low": -0.003527,
+          "mean": -0.002728,
+          "n": 10,
+          "std": 0.001116
+        },
+        "target_rmse": {
+          "ci95_high": -0.002403,
+          "ci95_low": -0.004398,
+          "mean": -0.0034,
+          "n": 10,
+          "std": 0.001394
+        }
+      },
+      "patched": {
+        "target_estimation_gap": {
+          "ci95_high": 0.000314,
+          "ci95_low": 6.9e-05,
+          "mean": 0.000192,
+          "n": 10,
+          "std": 0.000171
+        },
+        "target_rmse": {
+          "ci95_high": 0.000377,
+          "ci95_low": 8.6e-05,
+          "mean": 0.000232,
+          "n": 10,
+          "std": 0.000203
+        }
+      },
+      "patched_cv_diagnostics": {
+        "cv_masked_nan_count_max": 1200,
+        "cv_masked_nan_count_min": 1200,
+        "deterministic_invariant": true,
+        "selected_n_comp_counts": {
+          "10": 10
+        }
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "title": "BenchPred / PCAPred (chained fancy-indexing CV mask fix via np.ix_)"
+    },
+    "C-11": {
+      "original": {
+        "gorank_rank_mae": {
+          "ci95_high": 0.111196,
+          "ci95_low": 0.098218,
+          "mean": 0.104707,
+          "n": 10,
+          "std": 0.009071
+        },
+        "gotrim_baseline_mae": {
+          "ci95_high": 6.539333,
+          "ci95_low": 5.462222,
+          "mean": 6.000778,
+          "n": 10,
+          "std": 0.752849
+        },
+        "gotrim_baseline_mse": {
+          "ci95_high": 111.742829,
+          "ci95_low": 45.955894,
+          "mean": 78.849362,
+          "n": 10,
+          "std": 45.981897
+        },
+        "gotrim_gorank_mae": {
+          "ci95_high": 7.194548,
+          "ci95_low": 4.74862,
+          "mean": 5.971584,
+          "n": 10,
+          "std": 1.709585
+        },
+        "gotrim_gorank_mse": {
+          "ci95_high": 144.440216,
+          "ci95_low": 51.603842,
+          "mean": 98.022029,
+          "n": 10,
+          "std": 64.888151
+        },
+        "graph_connectivity": {
+          "ci95_high": 0.002425,
+          "ci95_low": 0.001998,
+          "mean": 0.002212,
+          "n": 10,
+          "std": 0.000298
+        }
+      },
+      "paired_deltas_vs_original": {
+        "config_only": {
+          "gorank_rank_mae": {
+            "ci95_high": 0.00954,
+            "ci95_low": -0.001754,
+            "mean": 0.003893,
+            "n": 10,
+            "std": 0.007894
+          },
+          "gotrim_baseline_mae": {
+            "ci95_high": 2.901991,
+            "ci95_low": -0.215879,
+            "mean": 1.343056,
+            "n": 10,
+            "std": 2.17924
+          },
+          "gotrim_baseline_mse": {
+            "ci95_high": 69.294218,
+            "ci95_low": -32.402385,
+            "mean": 18.445917,
+            "n": 10,
+            "std": 71.081024
+          },
+          "gotrim_gorank_mae": {
+            "ci95_high": 3.426303,
+            "ci95_low": 0.255403,
+            "mean": 1.840853,
+            "n": 10,
+            "std": 2.216306
+          },
+          "gotrim_gorank_mse": {
+            "ci95_high": 163.623219,
+            "ci95_low": 2.84828,
+            "mean": 83.23575,
+            "n": 10,
+            "std": 112.373934
+          },
+          "graph_connectivity": {
+            "ci95_high": -0.000729,
+            "ci95_low": -0.001282,
+            "mean": -0.001005,
+            "n": 10,
+            "std": 0.000387
+          }
+        },
+        "full": {
+          "gorank_rank_mae": {
+            "ci95_high": 0.00954,
+            "ci95_low": -0.001754,
+            "mean": 0.003893,
+            "n": 10,
+            "std": 0.007894
+          },
+          "gotrim_baseline_mae": {
+            "ci95_high": 2.901991,
+            "ci95_low": -0.215879,
+            "mean": 1.343056,
+            "n": 10,
+            "std": 2.17924
+          },
+          "gotrim_baseline_mse": {
+            "ci95_high": 69.294218,
+            "ci95_low": -32.402385,
+            "mean": 18.445917,
+            "n": 10,
+            "std": 71.081024
+          },
+          "gotrim_gorank_mae": {
+            "ci95_high": 3.426303,
+            "ci95_low": 0.255403,
+            "mean": 1.840853,
+            "n": 10,
+            "std": 2.216306
+          },
+          "gotrim_gorank_mse": {
+            "ci95_high": 163.623219,
+            "ci95_low": 2.84828,
+            "mean": 83.23575,
+            "n": 10,
+            "std": 112.373934
+          },
+          "graph_connectivity": {
+            "ci95_high": -0.000729,
+            "ci95_low": -0.001282,
+            "mean": -0.001005,
+            "n": 10,
+            "std": 0.000387
+          }
+        },
+        "sync_only": {
+          "gorank_rank_mae": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "gotrim_baseline_mae": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "gotrim_baseline_mse": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "gotrim_gorank_mae": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "gotrim_gorank_mse": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          },
+          "graph_connectivity": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "n": 10,
+            "std": 0.0
+          }
+        }
+      },
+      "patched": {
+        "gorank_rank_mae": {
+          "ci95_high": 0.114933,
+          "ci95_low": 0.102266,
+          "mean": 0.1086,
+          "n": 10,
+          "std": 0.008853
+        },
+        "gotrim_baseline_mae": {
+          "ci95_high": 8.814839,
+          "ci95_low": 5.872828,
+          "mean": 7.343834,
+          "n": 10,
+          "std": 2.056324
+        },
+        "gotrim_baseline_mse": {
+          "ci95_high": 133.068464,
+          "ci95_low": 61.522093,
+          "mean": 97.295278,
+          "n": 10,
+          "std": 50.007465
+        },
+        "gotrim_gorank_mae": {
+          "ci95_high": 8.959485,
+          "ci95_low": 6.665389,
+          "mean": 7.812437,
+          "n": 10,
+          "std": 1.603463
+        },
+        "gotrim_gorank_mse": {
+          "ci95_high": 246.120388,
+          "ci95_low": 116.395169,
+          "mean": 181.257778,
+          "n": 10,
+          "std": 90.671676
+        },
+        "graph_connectivity": {
+          "ci95_high": 0.001403,
+          "ci95_low": 0.001009,
+          "mean": 0.001206,
+          "n": 10,
+          "std": 0.000276
+        }
+      },
+      "prev_buffer_mutation_diagnostic": {
+        "config_only": {
+          "deterministic_invariant": true,
+          "max": 203.797769,
+          "mean": 198.738255,
+          "min": 195.356876,
+          "note": "Deterministic state-mutation diagnostic; kept separate from MSE/MAE inference without significance markers."
+        },
+        "full": {
+          "deterministic_invariant": true,
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "note": "Deterministic state-mutation diagnostic; kept separate from MSE/MAE inference without significance markers."
+        },
+        "original": {
+          "deterministic_invariant": true,
+          "max": 203.541101,
+          "mean": 199.808228,
+          "min": 195.117291,
+          "note": "Deterministic state-mutation diagnostic; kept separate from MSE/MAE inference without significance markers."
+        },
+        "sync_only": {
+          "deterministic_invariant": true,
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "note": "Deterministic state-mutation diagnostic; kept separate from MSE/MAE inference without significance markers."
+        }
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "title": "RobustGossip / GoTrim (4-way factorial ablation: Original, Sync-only, Config-only, Full)",
+      "variants": {
+        "config_only": {
+          "spec": {
+            "n_sensors": 105,
+            "update_mode": "async",
+            "ws_p": 0.2
+          },
+          "summary": {
+            "gorank_rank_mae": {
+              "ci95_high": 0.114933,
+              "ci95_low": 0.102266,
+              "mean": 0.1086,
+              "n": 10,
+              "std": 0.008853
+            },
+            "gotrim_baseline_mae": {
+              "ci95_high": 8.814839,
+              "ci95_low": 5.872828,
+              "mean": 7.343834,
+              "n": 10,
+              "std": 2.056324
+            },
+            "gotrim_baseline_mse": {
+              "ci95_high": 133.068464,
+              "ci95_low": 61.522093,
+              "mean": 97.295278,
+              "n": 10,
+              "std": 50.007465
+            },
+            "gotrim_gorank_mae": {
+              "ci95_high": 8.959485,
+              "ci95_low": 6.665389,
+              "mean": 7.812437,
+              "n": 10,
+              "std": 1.603463
+            },
+            "gotrim_gorank_mse": {
+              "ci95_high": 246.120388,
+              "ci95_low": 116.395169,
+              "mean": 181.257778,
+              "n": 10,
+              "std": 90.671676
+            },
+            "graph_connectivity": {
+              "ci95_high": 0.001403,
+              "ci95_low": 0.001009,
+              "mean": 0.001206,
+              "n": 10,
+              "std": 0.000276
+            }
+          }
+        },
+        "full": {
+          "spec": {
+            "n_sensors": 105,
+            "update_mode": "sync",
+            "ws_p": 0.2
+          },
+          "summary": {
+            "gorank_rank_mae": {
+              "ci95_high": 0.114933,
+              "ci95_low": 0.102266,
+              "mean": 0.1086,
+              "n": 10,
+              "std": 0.008853
+            },
+            "gotrim_baseline_mae": {
+              "ci95_high": 8.814839,
+              "ci95_low": 5.872828,
+              "mean": 7.343834,
+              "n": 10,
+              "std": 2.056324
+            },
+            "gotrim_baseline_mse": {
+              "ci95_high": 133.068464,
+              "ci95_low": 61.522093,
+              "mean": 97.295278,
+              "n": 10,
+              "std": 50.007465
+            },
+            "gotrim_gorank_mae": {
+              "ci95_high": 8.959485,
+              "ci95_low": 6.665389,
+              "mean": 7.812437,
+              "n": 10,
+              "std": 1.603463
+            },
+            "gotrim_gorank_mse": {
+              "ci95_high": 246.120388,
+              "ci95_low": 116.395169,
+              "mean": 181.257778,
+              "n": 10,
+              "std": 90.671676
+            },
+            "graph_connectivity": {
+              "ci95_high": 0.001403,
+              "ci95_low": 0.001009,
+              "mean": 0.001206,
+              "n": 10,
+              "std": 0.000276
+            }
+          }
+        },
+        "original": {
+          "spec": {
+            "n_sensors": 100,
+            "update_mode": "async",
+            "ws_p": 0.4
+          },
+          "summary": {
+            "gorank_rank_mae": {
+              "ci95_high": 0.111196,
+              "ci95_low": 0.098218,
+              "mean": 0.104707,
+              "n": 10,
+              "std": 0.009071
+            },
+            "gotrim_baseline_mae": {
+              "ci95_high": 6.539333,
+              "ci95_low": 5.462222,
+              "mean": 6.000778,
+              "n": 10,
+              "std": 0.752849
+            },
+            "gotrim_baseline_mse": {
+              "ci95_high": 111.742829,
+              "ci95_low": 45.955894,
+              "mean": 78.849362,
+              "n": 10,
+              "std": 45.981897
+            },
+            "gotrim_gorank_mae": {
+              "ci95_high": 7.194548,
+              "ci95_low": 4.74862,
+              "mean": 5.971584,
+              "n": 10,
+              "std": 1.709585
+            },
+            "gotrim_gorank_mse": {
+              "ci95_high": 144.440216,
+              "ci95_low": 51.603842,
+              "mean": 98.022029,
+              "n": 10,
+              "std": 64.888151
+            },
+            "graph_connectivity": {
+              "ci95_high": 0.002425,
+              "ci95_low": 0.001998,
+              "mean": 0.002212,
+              "n": 10,
+              "std": 0.000298
+            }
+          }
+        },
+        "sync_only": {
+          "spec": {
+            "n_sensors": 100,
+            "update_mode": "sync",
+            "ws_p": 0.4
+          },
+          "summary": {
+            "gorank_rank_mae": {
+              "ci95_high": 0.111196,
+              "ci95_low": 0.098218,
+              "mean": 0.104707,
+              "n": 10,
+              "std": 0.009071
+            },
+            "gotrim_baseline_mae": {
+              "ci95_high": 6.539333,
+              "ci95_low": 5.462222,
+              "mean": 6.000778,
+              "n": 10,
+              "std": 0.752849
+            },
+            "gotrim_baseline_mse": {
+              "ci95_high": 111.742829,
+              "ci95_low": 45.955894,
+              "mean": 78.849362,
+              "n": 10,
+              "std": 45.981897
+            },
+            "gotrim_gorank_mae": {
+              "ci95_high": 7.194548,
+              "ci95_low": 4.74862,
+              "mean": 5.971584,
+              "n": 10,
+              "std": 1.709585
+            },
+            "gotrim_gorank_mse": {
+              "ci95_high": 144.440216,
+              "ci95_low": 51.603842,
+              "mean": 98.022029,
+              "n": 10,
+              "std": 64.888151
+            },
+            "graph_connectivity": {
+              "ci95_high": 0.002425,
+              "ci95_low": 0.001998,
+              "mean": 0.002212,
+              "n": 10,
+              "std": 0.000298
+            }
+          }
+        }
+      }
+    },
+    "C-13": {
+      "densities": [
+        0.05,
+        0.1,
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        0.85,
+        1.0
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "sweep_comparison": [
+        {
+          "edge_null_original": 0.025556,
+          "edge_null_patched": 0.028009,
+          "edge_ratio_inflation": 1.0818,
+          "edge_ratio_original": 41.149763,
+          "edge_ratio_patched": 38.038186,
+          "path_null_original": 0.305547,
+          "path_null_patched": 0.31744,
+          "path_ratio_inflation": 1.0431,
+          "path_ratio_original": 3.332352,
+          "path_ratio_patched": 3.19453,
+          "rho": 0.05
+        },
+        {
+          "edge_null_original": 0.056196,
+          "edge_null_patched": 0.051096,
+          "edge_ratio_inflation": 0.8592,
+          "edge_ratio_original": 17.9542,
+          "edge_ratio_patched": 20.895287,
+          "path_null_original": 0.091494,
+          "path_null_patched": 0.08822,
+          "path_ratio_inflation": 0.9806,
+          "path_ratio_original": 13.43483,
+          "path_ratio_patched": 13.700878,
+          "rho": 0.1
+        },
+        {
+          "edge_null_original": 0.107973,
+          "edge_null_patched": 0.111923,
+          "edge_ratio_inflation": 1.0447,
+          "edge_ratio_original": 9.35344,
+          "edge_ratio_patched": 8.953406,
+          "path_null_original": 0.025971,
+          "path_null_patched": 0.026576,
+          "path_ratio_inflation": 1.0117,
+          "path_ratio_original": 41.094393,
+          "path_ratio_patched": 40.618433,
+          "rho": 0.2
+        },
+        {
+          "edge_null_original": 0.164865,
+          "edge_null_patched": 0.177348,
+          "edge_ratio_inflation": 1.0744,
+          "edge_ratio_original": 6.086526,
+          "edge_ratio_patched": 5.664919,
+          "path_null_original": 0.043525,
+          "path_null_patched": 0.049043,
+          "path_ratio_inflation": 1.136,
+          "path_ratio_original": 23.497677,
+          "path_ratio_patched": 20.684767,
+          "rho": 0.3
+        },
+        {
+          "edge_null_original": 0.280227,
+          "edge_null_patched": 0.336442,
+          "edge_ratio_inflation": 1.201,
+          "edge_ratio_original": 3.572563,
+          "edge_ratio_patched": 2.974764,
+          "path_null_original": 0.10457,
+          "path_null_patched": 0.143566,
+          "path_ratio_inflation": 1.3738,
+          "path_ratio_original": 9.583602,
+          "path_ratio_patched": 6.976125,
+          "rho": 0.5
+        },
+        {
+          "edge_null_original": 0.419287,
+          "edge_null_patched": 0.54236,
+          "edge_ratio_inflation": 1.2938,
+          "edge_ratio_original": 2.385721,
+          "edge_ratio_patched": 1.84394,
+          "path_null_original": 0.198264,
+          "path_null_patched": 0.326234,
+          "path_ratio_inflation": 1.6464,
+          "path_ratio_original": 5.050408,
+          "path_ratio_patched": 3.067478,
+          "rho": 0.7
+        },
+        {
+          "edge_null_original": 0.519633,
+          "edge_null_patched": 0.733002,
+          "edge_ratio_inflation": 1.4108,
+          "edge_ratio_original": 1.924664,
+          "edge_ratio_patched": 1.364282,
+          "path_null_original": 0.292944,
+          "path_null_patched": 0.558716,
+          "path_ratio_inflation": 1.9088,
+          "path_ratio_original": 3.416788,
+          "path_ratio_patched": 1.789978,
+          "rho": 0.85
+        },
+        {
+          "edge_null_original": 0.633576,
+          "edge_null_patched": 1.0,
+          "edge_ratio_inflation": 1.5784,
+          "edge_ratio_original": 1.578407,
+          "edge_ratio_patched": 1.0,
+          "path_null_original": 0.401204,
+          "path_null_patched": 1.0,
+          "path_ratio_inflation": 2.493,
+          "path_ratio_original": 2.492954,
+          "path_ratio_patched": 1.0,
+          "rho": 1.0
+        }
+      ],
+      "title": "Universal Circuits (without-replacement null rewiring across density sweep rho)"
+    }
+  },
+  "elapsed_seconds": 6.878,
+  "gpu_major_counterfactual_cases": [
+    {
+      "case_id": "C-08",
+      "commit_sha": "aa8817ace9f53120d5d205b9e4cafb3cdaa47803",
+      "env_id": "ALE/SpaceInvaders-v5",
+      "eval_episodes_per_task": 20,
+      "execution_environment": "external_1_gpu_outside_cpu_docker",
+      "gpu_name": "Tesla T4",
+      "gpu_vram_mb": 15360,
+      "original_fused_param_fraction": 0.136285,
+      "original_summary": {
+        "all_tasks_mean_return": {
+          "ci95_high": 245.0503,
+          "ci95_low": 117.533,
+          "mean": 181.2917,
+          "n": 3,
+          "std": 25.6663
+        },
+        "task3_merged_pool_return": {
+          "ci95_high": 260.168,
+          "ci95_low": 101.9987,
+          "mean": 181.0833,
+          "n": 3,
+          "std": 31.8358
+        },
+        "transfer_tasks_mean_return": {
+          "ci95_high": 255.6006,
+          "ci95_low": 102.2883,
+          "mean": 178.9445,
+          "n": 3,
+          "std": 30.8583
+        }
+      },
+      "paired_delta_patched_minus_original": {
+        "all_tasks_mean_return": {
+          "ci95_high": 44.2194,
+          "ci95_low": -45.5111,
+          "mean": -0.6458,
+          "n": 3,
+          "std": 18.0607
+        },
+        "task3_merged_pool_return": {
+          "ci95_high": 135.1772,
+          "ci95_low": -71.8438,
+          "mean": 31.6667,
+          "n": 3,
+          "std": 41.6686
+        },
+        "transfer_tasks_mean_return": {
+          "ci95_high": 58.9593,
+          "ci95_low": -60.6815,
+          "mean": -0.8611,
+          "n": 3,
+          "std": 24.0809
+        }
+      },
+      "patched_fused_param_fraction": 1.0,
+      "patched_summary": {
+        "all_tasks_mean_return": {
+          "ci95_high": 203.7112,
+          "ci95_low": 157.5805,
+          "mean": 180.6458,
+          "n": 3,
+          "std": 9.2851
+        },
+        "task3_merged_pool_return": {
+          "ci95_high": 237.1923,
+          "ci95_low": 188.3077,
+          "mean": 212.75,
+          "n": 3,
+          "std": 9.8393
+        },
+        "transfer_tasks_mean_return": {
+          "ci95_high": 203.8868,
+          "ci95_low": 152.2799,
+          "mean": 178.0834,
+          "n": 3,
+          "std": 10.3873
+        }
+      },
+      "pool_size": 2,
+      "runtime": {
+        "total_gpu_hours": 0.8427,
+        "total_wall_clock_min": 50.56,
+        "total_wall_clock_sec": 3033.88
+      },
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "status": "completed_external_1gpu",
+      "tasks": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "torch_version": "2.14.1+cu130",
+      "total_timesteps_per_task": 25000
+    },
+    {
+      "benchmark": "Table 1 Copy-Paste (configs/fig1/hel-RNN-copy.yaml, 50 epochs, synthetic)",
+      "case_id": "C-14",
+      "commit_sha": "0d4b770c0f8b68df6d9821fc4ab7a3bff69e3bd2",
+      "execution_environment": "external_1_gpu_outside_cpu_docker",
+      "gpu_name": "NVIDIA L4",
+      "gpu_vram_mb": 23034,
+      "jax_version": "0.6.2",
+      "paired_contrasts": {
+        "beta_frozen_minus_original": {
+          "ci95_paired_t": [
+            -0.157092,
+            0.318689
+          ],
+          "excludes_zero": false,
+          "mean_delta": 0.080799,
+          "per_seed_delta": [
+            -0.002263,
+            0.423396,
+            -0.013033,
+            0.001243,
+            -0.00535
+          ],
+          "sd_delta": 0.19159,
+          "t_stat_df4": 0.943,
+          "wins_out_of_5": 2
+        },
+        "both_fixed_minus_beta_frozen": {
+          "ci95_paired_t": [
+            -0.003471,
+            0.009006
+          ],
+          "excludes_zero": false,
+          "mean_delta": 0.002767,
+          "per_seed_delta": [
+            0.003556,
+            0.006457,
+            0.005027,
+            -0.00603,
+            0.004826
+          ],
+          "sd_delta": 0.005024,
+          "t_stat_df4": 1.2316,
+          "wins_out_of_5": 4
+        },
+        "both_fixed_minus_eig_init": {
+          "ci95_paired_t": [
+            -0.019549,
+            -0.011589
+          ],
+          "excludes_zero": true,
+          "mean_delta": -0.015569,
+          "per_seed_delta": [
+            -0.011684,
+            -0.018793,
+            -0.01346,
+            -0.018867,
+            -0.01504
+          ],
+          "sd_delta": 0.003205,
+          "t_stat_df4": -10.8616,
+          "wins_out_of_5": 0
+        },
+        "both_fixed_minus_original": {
+          "ci95_paired_t": [
+            -0.156838,
+            0.32397
+          ],
+          "excludes_zero": false,
+          "mean_delta": 0.083566,
+          "per_seed_delta": [
+            0.001293,
+            0.429853,
+            -0.008006,
+            -0.004787,
+            -0.000524
+          ],
+          "sd_delta": 0.193615,
+          "t_stat_df4": 0.9651,
+          "wins_out_of_5": 2
+        },
+        "eig_init_minus_both_fixed": {
+          "ci95_paired_t": [
+            0.011589,
+            0.019549
+          ],
+          "excludes_zero": true,
+          "mean_delta": 0.015569,
+          "per_seed_delta": [
+            0.011684,
+            0.018793,
+            0.01346,
+            0.018867,
+            0.01504
+          ],
+          "sd_delta": 0.003205,
+          "t_stat_df4": 10.8616,
+          "wins_out_of_5": 5
+        },
+        "eig_init_minus_original": {
+          "ci95_paired_t": [
+            -0.143508,
+            0.341777
+          ],
+          "excludes_zero": false,
+          "mean_delta": 0.099135,
+          "per_seed_delta": [
+            0.012977,
+            0.448646,
+            0.005454,
+            0.01408,
+            0.014516
+          ],
+          "sd_delta": 0.195418,
+          "t_stat_df4": 1.1343,
+          "wins_out_of_5": 5
+        }
+      },
+      "runtime": {
+        "all_rc_zero": true,
+        "any_nan": false,
+        "mean_wall_clock_sec_per_run": 1436.22,
+        "num_runs": 20,
+        "total_gpu_hours": 7.979
+      },
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "status": "completed_external_1gpu",
+      "variant_summaries": {
+        "beta_frozen": {
+          "ci95_high": 0.949617,
+          "ci95_low": 0.932443,
+          "max": 0.949773,
+          "mean": 0.94103,
+          "min": 0.931063,
+          "n": 5,
+          "sd": 0.006916
+        },
+        "both_fixed": {
+          "ci95_high": 0.948685,
+          "ci95_low": 0.93891,
+          "max": 0.947773,
+          "mean": 0.943797,
+          "min": 0.93752,
+          "n": 5,
+          "sd": 0.003936
+        },
+        "eig_init": {
+          "ci95_high": 0.962188,
+          "ci95_low": 0.956544,
+          "max": 0.96261,
+          "mean": 0.959366,
+          "min": 0.956313,
+          "n": 5,
+          "sd": 0.002273
+        },
+        "original": {
+          "ci95_high": 1.104996,
+          "ci95_low": 0.615466,
+          "max": 0.954393,
+          "mean": 0.860231,
+          "min": 0.507667,
+          "n": 5,
+          "sd": 0.197127
+        }
+      }
+    }
+  ],
+  "gpu_spend_usd": 0.0,
+  "scope_note": "Illustrative zero-GPU CPU counterfactuals ($0 GPU spend) on 3 verified original-author CPU-tractable cases (C-10, C-11 4-way ablation, C-13), plus 2 completed external 1-GPU Major counterfactuals verified separately outside this offline CPU-only Docker suite: C-08 (Tesla T4, 0.8427 GPU-h, 3-seed smoke check) and C-14 (NVIDIA L4, 7.9790 GPU-h, full 5-seed Copy-Paste 2x2 factorial)."
+}

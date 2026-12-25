@@ -1,0 +1,22 @@
+{
+  "case_id": "C-02",
+  "github_repo": "MarcusLassila/MIA-audit-GNN",
+  "commit_sha": "03d044b5785362280987c643c32e4243594f3a7f",
+  "files": [
+    {
+      "path": "src/attacks.py",
+      "sha256": "75b50dd576acb62052dad69a7e343d88c3f0ffdc280a53e7aa1d2cb5b5ee8344",
+      "bytes": 51757
+    },
+    {
+      "path": "src/datasetup.py",
+      "sha256": "88a150f83a817c27cc72bad495d8419a5c581922f22906818988c761af8c6726",
+      "bytes": 18332
+    },
+    {
+      "path": "config.yaml",
+      "sha256": "3d04b6429ae230b6ad7556c8e73f855a36fa3689c3546d5e9eff6d29fd07db89",
+      "bytes": 470
+    }
+  ]
+}

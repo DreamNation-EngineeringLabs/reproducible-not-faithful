@@ -1,0 +1,7 @@
+{
+  "code_actual_macs": 55296,
+  "eq14_printed_macs": 147456,
+  "mac_ratio": 2.666667,
+  "mac_relative_error_pct": 166.67,
+  "mobilenetv2_layer_count": 53
+}

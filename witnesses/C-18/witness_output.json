@@ -1,0 +1,13 @@
+{
+  "code_p_rank1_n15": 0.093885,
+  "code_top_bottom_ratio_n10": 1.9,
+  "code_top_bottom_ratio_n15": 1.933333,
+  "l1_distance_n10": 0.988624,
+  "l1_distance_n15": 1.220572,
+  "mvdf_distinct_views": 8,
+  "mvdf_output_batch_multiplier": 8,
+  "paper_eq2_p_rank1_n15": 0.500015,
+  "paper_eq2_top_bottom_ratio_n10": 512.0,
+  "paper_eq2_top_bottom_ratio_n15": 16384.0,
+  "pop_size_in_run_ttpl": 15
+}

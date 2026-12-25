@@ -1,0 +1,76 @@
+{
+  "case_id": "C-14",
+  "github_repo": "asedauphin/echo_learning",
+  "commit_sha": "0d4b770c0f8b68df6d9821fc4ab7a3bff69e3bd2",
+  "benchmark": "Table 1 Copy-Paste (configs/fig1/hel-RNN-copy.yaml, 50 epochs, seed 1, unmodified code)",
+  "note": "Default hel-RNN-copy.yaml omits a precision field and defaults to float32 in hel/models/hopfield.py:29; a100_f64 adds 'precision: float64' to trigger hel/train.py:106-107 jax_enable_x64=True.",
+  "total_gpu_hours": 1.7119,
+  "runs": [
+    {
+      "run_tag": "l4_f32_rep1",
+      "seed": 1,
+      "precision": "float32",
+      "gpu_info": "NVIDIA L4, 23034 MiB",
+      "versions": {
+        "jax": "0.6.2",
+        "equinox": "0.13.8",
+        "optax": "0.2.9"
+      },
+      "returncode": 0,
+      "wall_clock_sec": 1507.0,
+      "final_test_metric": 0.507667,
+      "final_beta": 0.12459634,
+      "nan_encountered": false
+    },
+    {
+      "run_tag": "l4_f32_rep2",
+      "seed": 1,
+      "precision": "float32",
+      "gpu_info": "NVIDIA L4, 23034 MiB",
+      "versions": {
+        "jax": "0.6.2",
+        "equinox": "0.13.8",
+        "optax": "0.2.9"
+      },
+      "returncode": 0,
+      "wall_clock_sec": 1491.1,
+      "final_test_metric": 0.507667,
+      "final_beta": 0.12459634,
+      "nan_encountered": false
+    },
+    {
+      "run_tag": "a100_f32",
+      "seed": 1,
+      "precision": "float32",
+      "gpu_info": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+      "versions": {
+        "jax": "0.6.2",
+        "equinox": "0.13.8",
+        "optax": "0.2.9"
+      },
+      "returncode": 0,
+      "wall_clock_sec": 1264.4,
+      "final_test_metric": 0.504333,
+      "final_beta": 0.10587007,
+      "nan_encountered": false
+    },
+    {
+      "run_tag": "a100_f64",
+      "seed": 1,
+      "precision": "float64",
+      "gpu_info": "NVIDIA A100-SXM4-40GB, 40960 MiB",
+      "versions": {
+        "jax": "0.6.2",
+        "equinox": "0.13.8",
+        "optax": "0.2.9"
+      },
+      "returncode": 0,
+      "wall_clock_sec": 1900.18,
+      "final_test_metric": 0.97802,
+      "final_train_loss": 0.109065,
+      "num_epochs_recorded": 50,
+      "final_beta": 0.07509312,
+      "nan_encountered": false
+    }
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "checked_at_utc": "2026-12-21",
+  "auditowl_source": {
+    "github_repo": "PascalIversen/auditowl-neurips2025",
+    "commit_sha": "0d57853e320e6e8a752a0714e05f52dbe860054c",
+    "commit_timestamp_utc": "2026-12-07T21:36:01Z",
+    "openreview_url": "https://openreview.net/forum?id=xjCJY8Xxcm",
+    "checked_files": [
+      "auditowl/neurips_2025_main_track.csv",
+      "auditowl/sampled_papers.csv",
+      "analysis/data/coverage_status.json",
+      "audits/"
+    ]
+  },
+  "auditowl_sampling_frame": {
+    "neurips_2025_main_track_papers": 5286,
+    "random_draw_pool_size": 500,
+    "random_draw_seed": 42,
+    "audited_papers_total": 100,
+    "audited_with_code": 87,
+    "audited_nocode": 13
+  },
+  "stratum_1_overlap_summary": {
+    "stratum_1_total": 16,
+    "present_in_main_track": 16,
+    "present_in_sampled_500": 1,
+    "present_in_sampled_500_cases": [
+      {
+        "case_id": "C-01",
+        "auditowl_main_track_row": 3562,
+        "sampled_500_draw_rank": 143
+      }
+    ],
+    "present_in_audited_100": 0,
+    "fuzzy_title_jaccard_ge_035_hits_in_audited_100": 0
+  },
+  "matching_method": "Exact 1-based row-number mapping into auditowl/neurips_2025_main_track.csv (verified against audits/1023/metadata.txt), checked against all 500 entries in sampled_papers.csv and all 100 audited paper IDs in coverage_status.json and audits/, plus a fuzzy normalized-title token Jaccard >= 0.35 sweep across all 100 audited papers.",
+  "conclusion": "0/16 Stratum-1 repositories (C-01..C-12, C-17..C-20) appear in AuditOwl's 100 publicly audited NeurIPS 2025 papers (1/16, C-01 row #3562, appeared in the 500-paper random draw at rank 143 but was not among the 100 audited). Consequently, comparative recall against AuditOwl cannot be claimed on Stratum 1 without uniform coverage; AuditOwl and this study should be positioned as complementary.",
+  "cases": [
+    {
+      "case_id": "C-01",
+      "arxiv_id": "2510.23577",
+      "github_repo": "Alleinx/TAMI_temporal_graph",
+      "auditowl_main_track_row": 3562,
+      "in_sampled_500": true,
+      "sampled_500_draw_rank": 143,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-02",
+      "arxiv_id": "2505.24089",
+      "github_repo": "MarcusLassila/MIA-audit-GNN",
+      "auditowl_main_track_row": 1033,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-03",
+      "arxiv_id": "2506.13717",
+      "github_repo": "guanming-zhang/clamp",
+      "auditowl_main_track_row": 4078,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-04",
+      "arxiv_id": "2506.12025",
+      "github_repo": "smazelet/ULOT",
+      "auditowl_main_track_row": 2851,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-05",
+      "arxiv_id": "2506.10351",
+      "github_repo": "ForeverBlue816/PhysioWave",
+      "auditowl_main_track_row": 5117,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-06",
+      "arxiv_id": "2506.08898",
+      "github_repo": "mingfan321/POCCO",
+      "auditowl_main_track_row": 353,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-07",
+      "arxiv_id": "2511.00119",
+      "github_repo": "wangmengbo/GeneFlow",
+      "auditowl_main_track_row": 1362,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-08",
+      "arxiv_id": "2510.19314",
+      "github_repo": "Fhujinwu/CKA-RL",
+      "auditowl_main_track_row": 1094,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-09",
+      "arxiv_id": "2505.11483",
+      "github_repo": "TinyPART/msf-CNN",
+      "auditowl_main_track_row": 2177,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-10",
+      "arxiv_id": "2506.07673",
+      "github_repo": "socialfoundations/benchmark-prediction",
+      "auditowl_main_track_row": 4105,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-11",
+      "arxiv_id": "2505.17836",
+      "github_repo": "anna-vanelst/robust-gossip",
+      "auditowl_main_track_row": 798,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-12",
+      "arxiv_id": "2510.09485",
+      "github_repo": "hradghoukasian/private_sampling",
+      "auditowl_main_track_row": 4784,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-17",
+      "arxiv_id": "2505.24680",
+      "github_repo": "chenxinrui-tsinghua/LinearPatch",
+      "auditowl_main_track_row": 4676,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-18",
+      "arxiv_id": "2506.02392",
+      "github_repo": "CIAM-Group/TTPL",
+      "auditowl_main_track_row": 2317,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-19",
+      "arxiv_id": "2506.20990",
+      "github_repo": "yifanycc/sharpzo",
+      "auditowl_main_track_row": 4359,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    },
+    {
+      "case_id": "C-20",
+      "arxiv_id": "2506.21724",
+      "github_repo": "RFLeijenaar/AsymDSD",
+      "auditowl_main_track_row": 4486,
+      "in_sampled_500": false,
+      "sampled_500_draw_rank": null,
+      "in_audited_100": false
+    }
+  ]
+}

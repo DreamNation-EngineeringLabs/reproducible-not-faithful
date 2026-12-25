@@ -1,0 +1,27 @@
+{
+  "case_id": "C-01",
+  "github_repo": "Alleinx/TAMI_temporal_graph",
+  "commit_sha": "b64bfa53731c623d6fa46e44ebb5aa8b09d90d1e",
+  "files": [
+    {
+      "path": "models/modules.py",
+      "sha256": "faa4dffa7bb8ee6e4fb222a92ada9ebd1bf7285ae088a2335531d2b2ca998b10",
+      "bytes": 19716
+    },
+    {
+      "path": "train_link_prediction.py",
+      "sha256": "c0fee659209d4d8e55215ff95df555d799894d6a3b51fd0d6dfb8fc27828b1c3",
+      "bytes": 40000
+    },
+    {
+      "path": "evaluate_link_prediction.py",
+      "sha256": "655f1672840c12dccbda780d6cab6359e521b079e41d9e0d923a56e44eb91fa7",
+      "bytes": 23917
+    },
+    {
+      "path": "utils/load_configs.py",
+      "sha256": "b827125a6f26c914717367f27e2cb40b63e585859a3f446602a4c33466b3f834",
+      "bytes": 19275
+    }
+  ]
+}

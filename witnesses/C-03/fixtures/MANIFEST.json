@@ -1,0 +1,27 @@
+{
+  "case_id": "C-03",
+  "github_repo": "guanming-zhang/clamp",
+  "commit_sha": "4c6f3cffd30c6a0063af597a448c2c4b1af62ba2",
+  "files": [
+    {
+      "path": "model/loss_module.py",
+      "sha256": "833ca402598a4c0605620bcb35473442140a4112964ed5be966556c6b74bfa94",
+      "bytes": 9978
+    },
+    {
+      "path": "model/models.py",
+      "sha256": "7c105f67975a9337071f81a8cc2eb14b71df9769c7b98abb3e252979a2556536",
+      "bytes": 3340
+    },
+    {
+      "path": "examples/imagenet100_8views/config.ini",
+      "sha256": "e6656bdd448335a560686790302d3744b6ad1ba3f9adfcd04976283cf3f99a2f",
+      "bytes": 1543
+    },
+    {
+      "path": "default_configs/default_config_cifar10.ini",
+      "sha256": "0a00fd7a191ed200c1e7bf1bc8485c0c81839fbb51d9f71778720f16c4b5924b",
+      "bytes": 1655
+    }
+  ]
+}

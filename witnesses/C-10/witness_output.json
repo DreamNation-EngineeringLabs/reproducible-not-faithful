@@ -1,0 +1,19 @@
+{
+  "aipw_max_abs_err_vs_eq3": 0.0,
+  "aipw_mean_gap_synthetic": 0.057505,
+  "default_random_split_raises_not_implemented": true,
+  "extrapolation_source_target_counts": [
+    20,
+    12
+  ],
+  "interpolation_source_target_counts": [
+    30,
+    10
+  ],
+  "pca_code_nan_count_in_cv": 0,
+  "pca_code_selected_n_comp": 2,
+  "pca_fixed_nan_count_in_cv": 800,
+  "pca_fixed_selected_n_comp": 10,
+  "random_sampling_mean_gap_synthetic": 0.099,
+  "readme_quickstart_omits_model_split_method": true
+}

@@ -1,0 +1,11 @@
+{
+  "all_true_filter_spec_in_train": true,
+  "beta_after_step1_warmup0": 1.0,
+  "beta_after_step2": 0.999375,
+  "beta_grad_norm": 2.2e-05,
+  "beta_init": 1.0,
+  "eprop_bptt_grad_cosine": 0.999803,
+  "init_lambda_max_n128": 9224.49,
+  "init_lambda_max_n64": 2289.03,
+  "val_dl_aliases_test_ds": true
+}

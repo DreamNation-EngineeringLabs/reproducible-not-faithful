@@ -1,0 +1,411 @@
+{
+  "case_id": "C-14",
+  "github_repo": "asedauphin/echo_learning",
+  "commit_sha": "0d4b770c0f8b68df6d9821fc4ab7a3bff69e3bd2",
+  "patch_file": "counterfactuals/C-14/fix.patch",
+  "benchmark": "Table 1 Copy-Paste (configs/fig1/hel-RNN-copy.yaml, 50 epochs, synthetic)",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "hardware": {
+    "gpu_name": "NVIDIA L4",
+    "gpu_vram_mb": 23034,
+    "jax_version": "0.6.2",
+    "platform": "Modal cloud L4 GPU (external to offline CPU-only Docker)"
+  },
+  "runtime": {
+    "total_gpu_hours": 7.979,
+    "num_runs": 20,
+    "all_rc_zero": true,
+    "any_nan": false,
+    "mean_wall_clock_sec_per_run": 1436.22
+  },
+  "variants": {
+    "original": {
+      "spec": "Unmodified pinned commit (trainable global beta, W_temp.T @ W_temp init)",
+      "init_lambda_min_n128": 8.6e-05,
+      "init_lambda_max_n128": 9224.411133,
+      "summary": {
+        "n": 5,
+        "mean": 0.860231,
+        "sd": 0.197127,
+        "min": 0.507667,
+        "max": 0.954393,
+        "ci95_low": 0.615466,
+        "ci95_high": 1.104996
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "final_test_metric": 0.94648,
+          "final_train_loss": 0.164964,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05277238,
+          "nan_encountered": false,
+          "wall_clock_sec": 1484.2
+        },
+        {
+          "seed": 1,
+          "final_test_metric": 0.507667,
+          "final_train_loss": 3.492112,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.12459634,
+          "nan_encountered": false,
+          "wall_clock_sec": 1504.18
+        },
+        {
+          "seed": 2,
+          "final_test_metric": 0.954393,
+          "final_train_loss": 0.154368,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.04866889,
+          "nan_encountered": false,
+          "wall_clock_sec": 1416.87
+        },
+        {
+          "seed": 3,
+          "final_test_metric": 0.94853,
+          "final_train_loss": 0.161714,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.04918832,
+          "nan_encountered": false,
+          "wall_clock_sec": 1479.17
+        },
+        {
+          "seed": 4,
+          "final_test_metric": 0.944087,
+          "final_train_loss": 0.159599,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.0611752,
+          "nan_encountered": false,
+          "wall_clock_sec": 1511.13
+        }
+      ]
+    },
+    "beta_frozen": {
+      "spec": "hel/train.py freezes model.rnn.beta (W_temp.T @ W_temp init kept)",
+      "init_lambda_min_n128": 8.6e-05,
+      "init_lambda_max_n128": 9224.411133,
+      "summary": {
+        "n": 5,
+        "mean": 0.94103,
+        "sd": 0.006916,
+        "min": 0.931063,
+        "max": 0.949773,
+        "ci95_low": 0.932443,
+        "ci95_high": 0.949617
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "final_test_metric": 0.944217,
+          "final_train_loss": 0.170259,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1364.25
+        },
+        {
+          "seed": 1,
+          "final_test_metric": 0.931063,
+          "final_train_loss": 0.188579,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1458.97
+        },
+        {
+          "seed": 2,
+          "final_test_metric": 0.94136,
+          "final_train_loss": 0.167276,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1380.32
+        },
+        {
+          "seed": 3,
+          "final_test_metric": 0.949773,
+          "final_train_loss": 0.166262,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1356.17
+        },
+        {
+          "seed": 4,
+          "final_test_metric": 0.938737,
+          "final_train_loss": 0.185477,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1442.22
+        }
+      ]
+    },
+    "eig_init": {
+      "spec": "hel/models/utils.py samples exact [0.5, 1.0] eigenvalues via QR (trainable beta kept)",
+      "init_lambda_min_n128": 0.503629,
+      "init_lambda_max_n128": 0.991696,
+      "summary": {
+        "n": 5,
+        "mean": 0.959366,
+        "sd": 0.002273,
+        "min": 0.956313,
+        "max": 0.96261,
+        "ci95_low": 0.956544,
+        "ci95_high": 0.962188
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "final_test_metric": 0.959457,
+          "final_train_loss": 0.147666,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.069187,
+          "nan_encountered": false,
+          "wall_clock_sec": 1426.04
+        },
+        {
+          "seed": 1,
+          "final_test_metric": 0.956313,
+          "final_train_loss": 0.151396,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.07007771,
+          "nan_encountered": false,
+          "wall_clock_sec": 1439.54
+        },
+        {
+          "seed": 2,
+          "final_test_metric": 0.959847,
+          "final_train_loss": 0.147969,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.07524803,
+          "nan_encountered": false,
+          "wall_clock_sec": 1480.88
+        },
+        {
+          "seed": 3,
+          "final_test_metric": 0.96261,
+          "final_train_loss": 0.144475,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.08235535,
+          "nan_encountered": false,
+          "wall_clock_sec": 1446.65
+        },
+        {
+          "seed": 4,
+          "final_test_metric": 0.958603,
+          "final_train_loss": 0.152763,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.07183799,
+          "nan_encountered": false,
+          "wall_clock_sec": 1471.93
+        }
+      ]
+    },
+    "both_fixed": {
+      "spec": "Both fixes applied (frozen model.rnn.beta + exact [0.5, 1.0] eigenvalue init)",
+      "init_lambda_min_n128": 0.503629,
+      "init_lambda_max_n128": 0.991696,
+      "summary": {
+        "n": 5,
+        "mean": 0.943797,
+        "sd": 0.003936,
+        "min": 0.93752,
+        "max": 0.947773,
+        "ci95_low": 0.93891,
+        "ci95_high": 0.948685
+      },
+      "per_seed": [
+        {
+          "seed": 0,
+          "final_test_metric": 0.947773,
+          "final_train_loss": 0.164583,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1407.15
+        },
+        {
+          "seed": 1,
+          "final_test_metric": 0.93752,
+          "final_train_loss": 0.173824,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1369.91
+        },
+        {
+          "seed": 2,
+          "final_test_metric": 0.946387,
+          "final_train_loss": 0.161638,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1473.51
+        },
+        {
+          "seed": 3,
+          "final_test_metric": 0.943743,
+          "final_train_loss": 0.168482,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1374.38
+        },
+        {
+          "seed": 4,
+          "final_test_metric": 0.943563,
+          "final_train_loss": 0.164757,
+          "num_epochs_recorded": 50,
+          "final_beta": 0.05,
+          "nan_encountered": false,
+          "wall_clock_sec": 1436.89
+        }
+      ]
+    }
+  },
+  "paired_contrasts": {
+    "eig_init_minus_both_fixed": {
+      "per_seed_delta": [
+        0.011684,
+        0.018793,
+        0.01346,
+        0.018867,
+        0.01504
+      ],
+      "mean_delta": 0.015569,
+      "sd_delta": 0.003205,
+      "t_stat_df4": 10.8616,
+      "ci95_paired_t": [
+        0.011589,
+        0.019549
+      ],
+      "wins_out_of_5": 5,
+      "excludes_zero": true
+    },
+    "both_fixed_minus_eig_init": {
+      "per_seed_delta": [
+        -0.011684,
+        -0.018793,
+        -0.01346,
+        -0.018867,
+        -0.01504
+      ],
+      "mean_delta": -0.015569,
+      "sd_delta": 0.003205,
+      "t_stat_df4": -10.8616,
+      "ci95_paired_t": [
+        -0.019549,
+        -0.011589
+      ],
+      "wins_out_of_5": 0,
+      "excludes_zero": true
+    },
+    "eig_init_minus_original": {
+      "per_seed_delta": [
+        0.012977,
+        0.448646,
+        0.005454,
+        0.01408,
+        0.014516
+      ],
+      "mean_delta": 0.099135,
+      "sd_delta": 0.195418,
+      "t_stat_df4": 1.1343,
+      "ci95_paired_t": [
+        -0.143508,
+        0.341777
+      ],
+      "wins_out_of_5": 5,
+      "excludes_zero": false
+    },
+    "beta_frozen_minus_original": {
+      "per_seed_delta": [
+        -0.002263,
+        0.423396,
+        -0.013033,
+        0.001243,
+        -0.00535
+      ],
+      "mean_delta": 0.080799,
+      "sd_delta": 0.19159,
+      "t_stat_df4": 0.943,
+      "ci95_paired_t": [
+        -0.157092,
+        0.318689
+      ],
+      "wins_out_of_5": 2,
+      "excludes_zero": false
+    },
+    "both_fixed_minus_original": {
+      "per_seed_delta": [
+        0.001293,
+        0.429853,
+        -0.008006,
+        -0.004787,
+        -0.000524
+      ],
+      "mean_delta": 0.083566,
+      "sd_delta": 0.193615,
+      "t_stat_df4": 0.9651,
+      "ci95_paired_t": [
+        -0.156838,
+        0.32397
+      ],
+      "wins_out_of_5": 2,
+      "excludes_zero": false
+    },
+    "both_fixed_minus_beta_frozen": {
+      "per_seed_delta": [
+        0.003556,
+        0.006457,
+        0.005027,
+        -0.00603,
+        0.004826
+      ],
+      "mean_delta": 0.002767,
+      "sd_delta": 0.005024,
+      "t_stat_df4": 1.2316,
+      "ci95_paired_t": [
+        -0.003471,
+        0.009006
+      ],
+      "wins_out_of_5": 4,
+      "excludes_zero": false
+    }
+  },
+  "seed1_precision_hardware_diagnostic": {
+    "file": "counterfactuals/C-14/seed1_diag.json",
+    "total_gpu_hours": 1.7119,
+    "l4_f32_rep1_metric": 0.507667,
+    "l4_f32_rep2_metric": 0.507667,
+    "a100_f32_metric": 0.504333,
+    "a100_f64_metric": 0.97802,
+    "a100_f64_final_beta": 0.07509312,
+    "condition_number_n128_float32_init": 107260594.6
+  },
+  "seed1_same_init_diagnostic": {
+    "file": "counterfactuals/C-14/seed1_same_init.json",
+    "script": "counterfactuals/C-14/seed1_same_init.py",
+    "total_gpu_hours": 2.6117,
+    "a100_f32_rep1_metric": 0.947537,
+    "a100_f32_rep2_metric": 0.95023,
+    "l4_f32_rep3_metric": 0.507667,
+    "a100_f64_from_float32_initial_weights_metric": 0.535,
+    "a100_f64_from_float32_draws_metric": 0.495,
+    "a100_f64_native_rep2_metric": 0.97802,
+    "condition_number_exact_product_by_seed": {
+      "0": 169440000.0,
+      "1": 993560000.0,
+      "2": 669650000.0,
+      "3": 1355400000.0,
+      "4": 84612000.0
+    }
+  }
+}

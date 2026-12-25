@@ -1,0 +1,17 @@
+{
+  "case_id": "C-13",
+  "github_repo": "yorkucvil/universalcircuits",
+  "commit_sha": "2fc37a6b1292c47df4ead80a0febdb5c667160de",
+  "files": [
+    {
+      "path": "experiments/edge_and_path_agreement.py",
+      "sha256": "24dfd8fae9bd782028393da614530afa313a77d290305b4906fd76b489aa1cb6",
+      "bytes": 29668
+    },
+    {
+      "path": "scripts/finetune_head.py",
+      "sha256": "13815181f08b6de57375910cd35352d9450daa17e6a9bca97dcdc5c3ce928340",
+      "bytes": 7785
+    }
+  ]
+}

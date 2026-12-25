@@ -1,0 +1,27 @@
+{
+  "case_id": "C-19",
+  "github_repo": "yifanycc/sharpzo",
+  "commit_sha": "2f4c57115d4ca1116ac5abfc8f22e18c7f02705f",
+  "files": [
+    {
+      "path": "main_sharpzo.py",
+      "sha256": "cba0c12d946710aa2aee6b6087a3f760eccd109a97f23fa6793ff53f314605e6",
+      "bytes": 26649
+    },
+    {
+      "path": "utils.py",
+      "sha256": "282c56a29a10108d3ecb749aa358ada2ea1c5b5637e8cbcf821e6d8220f08894",
+      "bytes": 4731
+    },
+    {
+      "path": "run_all_final_exps.sh",
+      "sha256": "056ab04e5d1f0dd322e131217355d178fed30bccd9cb3f927b14d10300abcf30",
+      "bytes": 1372
+    },
+    {
+      "path": "dataset_configs/eurosat.yaml",
+      "sha256": "79946b568147071ff10a2fe63a2f5028e6fc72e0addcd1132fc1f2f0d6f29dc8",
+      "bytes": 325
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "C-08",
+  "github_repo": "Fhujinwu/CKA-RL",
+  "commit_sha": "aa8817ace9f53120d5d205b9e4cafb3cdaa47803",
+  "files": [
+    {
+      "path": "experiments/atari/models/cka_rl.py",
+      "sha256": "3cad7c3bbb52ef0173be163b1a673ef13d0b65912ee07fcc9d04b0d1ecdf48a6",
+      "bytes": 10362
+    },
+    {
+      "path": "experiments/atari/models/cnn_encoder.py",
+      "sha256": "aceb1cbc2776db5e0d81c999576dc24fbaa3c3f7fb656290f4724d239c8e7e53",
+      "bytes": 604
+    },
+    {
+      "path": "experiments/atari/models/fuse_modules.py",
+      "sha256": "44bd5f37db01beb426ab0f0522e2fc452b2be63181c8abbf54668f0ec6e73f98",
+      "bytes": 21820
+    },
+    {
+      "path": "experiments/meta-world/models/cka_rl.py",
+      "sha256": "367962c8ca80ec015cd52d9e7ac8a524a1b6dab4ff599f1a458d81d4595b4b1d",
+      "bytes": 10776
+    },
+    {
+      "path": "experiments/meta-world/models/fuse_module.py",
+      "sha256": "f4df494b09ead2086eb516bc4d1c404c7cdd6a810f7882d68a8d51df6b273239",
+      "bytes": 11101
+    },
+    {
+      "path": "experiments/meta-world/models/shared_arch.py",
+      "sha256": "97c8466b7df384a7708d1e1e0eee457b4519bc351516a2395355eb0b8ec16ac7",
+      "bytes": 181
+    },
+    {
+      "path": "experiments/meta-world/run_experiments.py",
+      "sha256": "c80dda170a1ea3e43e6667d9750ee564fd5a9658c6ba836b9e8aa831d82b9b53",
+      "bytes": 4601
+    },
+    {
+      "path": "experiments/atari/run_ppo.py",
+      "sha256": "7caef6e131b3255aa473d1ef86c6341a52f3481ec66319bd90f7e6b889030cb7",
+      "bytes": 23849
+    },
+    {
+      "path": "experiments/meta-world/run_sac.py",
+      "sha256": "8aec1381f41c4c2201fef5da452d98864acea20506c22da19773faf2f5f80f5d",
+      "bytes": 21956
+    }
+  ]
+}

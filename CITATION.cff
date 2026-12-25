@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the paper below."
+title: "Code and data for: Reproducible Is Not Faithful: Shift-Left CPU Checks Before GPU Replay"
+type: software
+authors:
+  - family-names: "Ansari"
+    given-names: "Md Aakib Alam"
+  - family-names: "Samala"
+    given-names: "Nitin Kishore Sai"
+  - family-names: "Kumar"
+    given-names: "Vineet"
+repository-code: "https://github.com/DreamNation-EngineeringLabs/reproducible-not-faithful"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: generic
+  title: "Reproducible Is Not Faithful: Shift-Left CPU Checks Before GPU Replay"
+  authors:
+    - family-names: "Ansari"
+      given-names: "Md Aakib Alam"
+    - family-names: "Samala"
+      given-names: "Nitin Kishore Sai"
+    - family-names: "Kumar"
+      given-names: "Vineet"
+  year: 2026
+  notes: "Preprint"
+  url: "https://github.com/DreamNation-EngineeringLabs/reproducible-not-faithful"

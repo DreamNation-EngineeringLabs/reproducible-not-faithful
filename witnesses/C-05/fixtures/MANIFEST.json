@@ -1,0 +1,27 @@
+{
+  "case_id": "C-05",
+  "github_repo": "ForeverBlue816/PhysioWave",
+  "commit_sha": "3c8711fc422e55cdc8f6ec290f1dcb02aa3974de",
+  "files": [
+    {
+      "path": "model.py",
+      "sha256": "eac682c71b892888b227e0e33913f32ed8b5bc51d2032e48e04dea5f5e278321",
+      "bytes": 34852
+    },
+    {
+      "path": "EMG/emg_downstream_prep.py",
+      "sha256": "db519f2deaa4914cf23a348d8f835815986d2eae84b7ff39e86e3ebd47bf8b15",
+      "bytes": 27931
+    },
+    {
+      "path": "pretrain.py",
+      "sha256": "3cfc66f68c74320868125ea3baed346333d7b69860adc7485a8cd74e7d26eaa3",
+      "bytes": 22580
+    },
+    {
+      "path": "EMG/epn_finetune.py",
+      "sha256": "48c08b6ea7d10ce5557bf0c072f9b86601e6f4f21b8388556d82c807857f7bb0",
+      "bytes": 7560
+    }
+  ]
+}

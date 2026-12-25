@@ -1,0 +1,17 @@
+{
+  "case_id": "C-09",
+  "github_repo": "TinyPART/msf-CNN",
+  "commit_sha": "fd74a7c8f5d8c33c534904c6bd754805e026d36a",
+  "files": [
+    {
+      "path": "analysis_optimization.py",
+      "sha256": "d92439388c7ddb91a4ec9e2c50b00c883ea79700c5bf43f095fee6917e60ad24",
+      "bytes": 11449
+    },
+    {
+      "path": "analysis/building_blocks.py",
+      "sha256": "5776fcb6903abe4fe1ef4ecb1e6a4caf61204b5c258370f41e3a9642e5389685",
+      "bytes": 17818
+    }
+  ]
+}

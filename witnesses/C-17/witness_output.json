@@ -1,0 +1,16 @@
+{
+  "cached_topk_indices_dim": 50,
+  "cached_topk_probs_dim": 50,
+  "code_selected_start_l": 2,
+  "dim_1_pair13": 0.099751,
+  "dim_1_pair24": 1.0,
+  "dim_neg1_pair13": 1.0,
+  "dim_neg1_pair24": 0.099751,
+  "eq2_dim_neg1_best_start_l": 1,
+  "hadamard_orth_max_err": 1e-07,
+  "if_net_none_line": 132,
+  "launchers_pass_net_flag": true,
+  "linear_patch_eq9_max_err": 0.0,
+  "linear_patch_sym_max_err": 0.0,
+  "pmodel_first_use_outside_guard_line": 218
+}

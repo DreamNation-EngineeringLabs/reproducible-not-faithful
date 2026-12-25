@@ -1,0 +1,42 @@
+{
+  "case_id": "C-17",
+  "github_repo": "chenxinrui-tsinghua/LinearPatch",
+  "commit_sha": "d1274e8782676d13f1f006cae4405db5d0f96721",
+  "files": [
+    {
+      "path": "layer_select.py",
+      "sha256": "f54c690f536d3350d78fa715f8cebe94cab58ccc8920becec0b8adc551447a27",
+      "bytes": 4280
+    },
+    {
+      "path": "block_scaling.py",
+      "sha256": "a2b4e2d44a5ece91674f06b24af29390c376cc91a61a3dfa4ab62630be768484",
+      "bytes": 1813
+    },
+    {
+      "path": "main_distill.py",
+      "sha256": "b6fa260fcef2ad5bc88078084c7f74f6a2c3a0a5c60f7f473856cf7e79107e33",
+      "bytes": 12023
+    },
+    {
+      "path": "rotate_utils/hadamard_utils.py",
+      "sha256": "1f492b2b3e452d100d14c5c2b0e706be246998a8596047951dd6d50d8b017702",
+      "bytes": 428030
+    },
+    {
+      "path": "scripts/run_llama2-7b.sh",
+      "sha256": "bb11e84b5eff85ac893691f230290b0ba8d63cf193b2889e7fcd7c838d6942b8",
+      "bytes": 1023
+    },
+    {
+      "path": "scripts/run_llama3-8b.sh",
+      "sha256": "424f071c9c297a4a68da444de6e42b111210dbc9ce4773fd8234c07cc76f5e03",
+      "bytes": 1051
+    },
+    {
+      "path": "datautils_block.py",
+      "sha256": "34a54f03514949abf41da78e574bf14da92380b72497dbe352f92d168cbc359d",
+      "bytes": 10537
+    }
+  ]
+}

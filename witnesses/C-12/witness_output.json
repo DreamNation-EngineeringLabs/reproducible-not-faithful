@@ -1,0 +1,10 @@
+{
+  "app_b1_hellinger_val": 0.062978,
+  "density_packed_shape": [
+    1
+  ],
+  "exp_nd_default_scale": 2.0,
+  "hellinger_code_to_paper_ratio": 0.5,
+  "hellinger_code_val": 0.031489,
+  "kl_unpatched_nquad_fails_non_scalar": true
+}

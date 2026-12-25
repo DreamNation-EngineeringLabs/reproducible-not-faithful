@@ -1,0 +1,8 @@
+{
+  "calls_reload_in_train": true,
+  "has_lha_or_lte_toggle": false,
+  "has_reload_memory_bank": false,
+  "raised_attribute_error": true,
+  "uv_memory_norm": 0.905521,
+  "vu_memory_norm": 0.0
+}

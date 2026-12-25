@@ -1,0 +1,37 @@
+{
+  "case_id": "C-06",
+  "github_repo": "mingfan321/POCCO",
+  "commit_sha": "79fa144be4383826a359b00c45dcbe0408ad2232",
+  "files": [
+    {
+      "path": "POCCO-C/MOTSP/POMO/MOTSPTrainer.py",
+      "sha256": "c707c21639a8c7cca025bced16361a4f88a3e99cb2bd0bd9d94d7eca4aa744be",
+      "bytes": 11106
+    },
+    {
+      "path": "POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py",
+      "sha256": "25cf6968c67ef44e144ae21345c6ab87b0a3cbd5fae0ad804fe5cd1194869b9a",
+      "bytes": 11747
+    },
+    {
+      "path": "POCCO-C/MOKP/POMO/MOKPTrainer.py",
+      "sha256": "257900b42443fac6823d41329e126234855794db710da5a5feac55f8c3df44b5",
+      "bytes": 14856
+    },
+    {
+      "path": "POCCO-C/MOCVRP/POMO/MOCVRPTrainer.py",
+      "sha256": "4c3177a68d37b8f4c3922e356d6df3068178cc7c166a20238d4b4d418a30dc4a",
+      "bytes": 10801
+    },
+    {
+      "path": "POCCO-W/MOTSP/POMO/MOTSPModel.py",
+      "sha256": "f69862f387a5c1549794a0daa6fd8ac1fbf0b5967a71fe2db3c881c46277e1e4",
+      "bytes": 15707
+    },
+    {
+      "path": "POCCO-W/MOTSP/POMO/test_motsp_n100.py",
+      "sha256": "33844954a85c161aa2f721a97a7081c4a998bdd13feae6767503acc37ceffd11",
+      "bytes": 9201
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "atari_actor_params": 265734,
+  "atari_default_fuse_encoder": false,
+  "atari_encoder_params": 1684128,
+  "atari_unfused_pct": 86.37,
+  "cw20_default_pool_size": 20,
+  "cw20_merges_triggered": 0,
+  "metaworld_default_fuse_shared": false,
+  "metaworld_fuse_shared_raises_not_implemented": true,
+  "metaworld_head_params": 2056,
+  "metaworld_shared_params": 76032,
+  "metaworld_unfused_pct": 97.37
+}

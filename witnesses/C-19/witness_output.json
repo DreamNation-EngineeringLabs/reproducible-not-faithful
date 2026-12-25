@@ -1,0 +1,21 @@
+{
+  "grad_step1_norm": 21.38085,
+  "grad_tmp_exact_accumulation_err": 0.0,
+  "grad_tmp_residual_vs_fresh_step2": 21.38085,
+  "launcher_disables_sparse_zo": true,
+  "stage1_eps_norm_over_rho": 0.158114,
+  "stage1_eps_norm_shrinkage_pct": 84.1886,
+  "stage1_expected_1_over_sqrt_40": 0.158114,
+  "test_split_polled_in_train_loop": true,
+  "val_split_never_preloaded": true,
+  "z_pruning_has_negative_scores": true,
+  "zo_pruned_top2_indices": [
+    18,
+    19
+  ],
+  "zo_pruned_top2_overlap": 0,
+  "zo_pruned_updated_indices": [
+    0,
+    1
+  ]
+}

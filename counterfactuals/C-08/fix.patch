@@ -1,0 +1,124 @@
+--- a/experiments/atari/models/fuse_modules.py
++++ b/experiments/atari/models/fuse_modules.py
+@@ -255,6 +255,27 @@
+             self.weights.data.copy_(vectors['weight'])
+             self.biaes.data.copy_(vectors['bias'])
+ 
++    def get_vectors(self, base = None):
++        if base is None:
++            base_weight = torch.zeros_like(self.weight)
++            base_bias = torch.zeros_like(self.bias)
++        else:
++            base_weight = base['weight']
++            base_bias = base['bias']
++        new_weight = self.weight - base_weight
++        new_bias = self.bias - base_bias
++
++        if self.weights is not None:
++            weights = torch.cat([new_weight.unsqueeze(0), self.weights], dim=0)
++        else:
++            weights = new_weight.unsqueeze(0)
++        if self.biaes is not None:
++            biaes = torch.cat([new_bias.unsqueeze(0), self.biaes], dim=0)
++        else:
++            biaes = new_bias.unsqueeze(0)
++
++        return {"weight": weights, "bias": biaes}, weights.shape[0]
++
+ class FuseEncoder(nn.Module):
+     def __init__(self, hidden_dim=512, layer_init=lambda x, **kwargs: x,
+                     num_weights: int = 0, # 0 = train base weight， n = train base weight + alpha * tau
+@@ -345,6 +366,23 @@
+             normalized_alpha = F.softmax(self.network[i].alpha * self.network[i].alpha_scale, dim=0)
+             logger.info(f"Layer {i} alpha: {normalized_alpha}")
+ 
++    def get_vectors(self, base):
++        vectors = []
++        for idx, i in enumerate(self.fuse_layers):
++            i_vectors, num_vectors = self.network[i].get_vectors(base=base[idx])
++            vectors.append(i_vectors)
++        return vectors, num_vectors
++
++    def get_base(self):
++        base = []
++        for i in self.fuse_layers:
++            base.append({"weight": self.network[i].weight.data, "bias": self.network[i].bias.data})
++        return base
++
++    def setup_fuse_layers(self, base, vectors):
++        for idx, i in enumerate(self.fuse_layers):
++            self.network[i].set_base_and_vectors(base[idx], vectors[idx])
++
+ class FuseActor(nn.Module):
+     def __init__(self, hidden_dim=512, n_actions=0, layer_init=lambda x, **kwargs: x,
+                     num_weights: int = 0, # 0 = train base weight， n = train base weight + alpha * tau
+--- a/experiments/atari/models/cka_rl.py
++++ b/experiments/atari/models/cka_rl.py
+@@ -73,13 +73,24 @@
+                                     n_actions=envs.single_action_space.n,
+                                     layer_init=layer_init)
+         
+-        # TODO encoder
+-        if latest_dir is not None:
+-            logger.info(f"Loading encoder from {latest_dir}")
+-            self.network = torch.load(f"{latest_dir}/encoder.pt", map_location=map_location)
++        # Encoder's fuse or not
++        if self.fuse_encoder:
++            logger.debug("CKA-RL adapt encoder")
++            self.network = FuseEncoder(hidden_dim=512,
++                                       layer_init=layer_init,
++                                       alpha=self.alpha,
++                                       alpha_scale=self.alpha_scale,
++                                       num_weights=self.num_vectors,
++                                       global_alpha=self.global_alpha)
++            if self.num_vectors > 0:
++                self.network.setup_fuse_layers(self.encoder_base, self.encoder_vectors)
+         else:
+-            logger.info("Train encoder from scratch")
+-            self.network = CnnEncoder(hidden_dim=512, layer_init=layer_init)
++            if latest_dir is not None:
++                logger.info(f"Loading encoder from {latest_dir}")
++                self.network = torch.load(f"{latest_dir}/encoder.pt", map_location=map_location)
++            else:
++                logger.info("Train encoder from scratch")
++                self.network = CnnEncoder(hidden_dim=512, layer_init=layer_init)
+ 
+         # Critic 
+         self.critic = layer_init(nn.Linear(512, 1), std=1)
+@@ -186,18 +197,29 @@
+         elif latest_dir == None:
+             self.num_vectors = 1
+         else:
++            raw_num_vectors = None
+             if self.fuse_actor:
+                 logger.debug("Setup actor's vectors")
+                 base_model = torch.load(f"{base_dir}/actor.pt", map_location=None)
+                 self.actor_base = base_model.get_base()
+                 latest_model = torch.load(f"{latest_dir}/actor.pt", map_location=None)
+-                self.actor_vectors, self.num_vectors = latest_model.get_vectors(self.actor_base)
+-                self.merge_vectors(self.actor_vectors)         
+-            #TODO encoder
+-            # if self.fuse_encoder:
+-            #     logger.info("Setup actor's vectors")
+-            #     latest_model = torch.load(f"{latest_dir}/encoder.pt", map_location=None)
+-            #     self.encoder_vectors = latest_model.get_vectors()   
++                self.actor_vectors, raw_num_vectors = latest_model.get_vectors(self.actor_base)
++                self.num_vectors = raw_num_vectors
++                self.merge_vectors(self.actor_vectors)
++            if self.fuse_encoder:
++                logger.debug("Setup encoder's vectors")
++                base_enc = torch.load(f"{base_dir}/encoder.pt", map_location=None)
++                self.encoder_base = base_enc.get_base()
++                latest_enc = torch.load(f"{latest_dir}/encoder.pt", map_location=None)
++                self.encoder_vectors, enc_num_vectors = latest_enc.get_vectors(self.encoder_base)
++                if raw_num_vectors is None:
++                    raw_num_vectors = enc_num_vectors
++                else:
++                    assert enc_num_vectors == raw_num_vectors, (
++                        f"Actor ({raw_num_vectors}) and encoder ({enc_num_vectors}) vector counts differ"
++                    )
++                self.num_vectors = raw_num_vectors
++                self.merge_vectors(self.encoder_vectors)
+         
+     def merge_vectors(self, vectors):
+         def merge(vectors):

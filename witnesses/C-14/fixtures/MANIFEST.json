@@ -1,0 +1,37 @@
+{
+  "case_id": "C-14",
+  "github_repo": "asedauphin/echo_learning",
+  "commit_sha": "0d4b770c0f8b68df6d9821fc4ab7a3bff69e3bd2",
+  "files": [
+    {
+      "path": "hel/models/hamiltonians.py",
+      "sha256": "6b87008880c01ff6c70ec88bc2b8c82dc0ecc218ff7acb18788327f97f2b4371",
+      "bytes": 1145
+    },
+    {
+      "path": "hel/models/hopfield.py",
+      "sha256": "0b50774e85dad1e9493ad20a28f35192a0250766f19fea71a7639ef42446f23d",
+      "bytes": 4707
+    },
+    {
+      "path": "hel/models/leapfrog_dynamics.py",
+      "sha256": "d4ef2e841c63246fd0051c0d4902590112b140e79db97ccc551507e0f8624418",
+      "bytes": 7452
+    },
+    {
+      "path": "hel/models/utils.py",
+      "sha256": "91ac5871fa0a10593923cf9165e6ec7c7e5984eaeb639ee37306b5610b08454a",
+      "bytes": 543
+    },
+    {
+      "path": "hel/train.py",
+      "sha256": "b65f10bc75aae90210966d6118bb754d0e47a0c4148459344c08e434fb21a2ae",
+      "bytes": 11455
+    },
+    {
+      "path": "common/data/hd.py",
+      "sha256": "1e7f1a58c27b4490b65d5b3214e13e0bb399bcf3cac2c67b10104e64715590ff",
+      "bytes": 8809
+    }
+  ]
+}

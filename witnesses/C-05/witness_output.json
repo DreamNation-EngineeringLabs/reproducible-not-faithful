@@ -1,0 +1,27 @@
+{
+  "epn_finetune_leaks_test_users": true,
+  "epn_finetune_simulated_test_users_leaked": 4,
+  "epn_finetune_simulated_train_test_rows": [
+    40,
+    20
+  ],
+  "has_token_axis_rfft_and_interpolate": true,
+  "left_signal_masked_in_zero_right_count": 8,
+  "left_signal_masked_positions": [
+    20,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31
+  ],
+  "mse_vs_smooth_l1_on_residual_3": [
+    9.0,
+    2.5
+  ],
+  "uses_mlp_reconstruction_head": true,
+  "uses_mse_loss": true,
+  "uses_smooth_l1_loss": false
+}

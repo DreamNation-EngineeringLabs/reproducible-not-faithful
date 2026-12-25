@@ -1,0 +1,19 @@
+{
+  "all_3_base_infer_scripts_render_both_views": true,
+  "clean_psnr_db": 30.458,
+  "code_squares_filter_3d": true,
+  "code_var_at_d4_f200": 0.00044,
+  "concats_context_and_target_in_test_step": true,
+  "context_weight_1v1": 0.5,
+  "context_weight_tnt_16v_15v": 0.516129,
+  "context_weight_tnt_8v_7v": 0.533333,
+  "default_depth_smooth_loss_weight": 0.01,
+  "fine_script_zeroes_depth_smooth": false,
+  "paper_eq5_var_at_d4_f200": 0.0024,
+  "perturbed_context_psnr_db": 18.601,
+  "psnr_delta_db": -11.856,
+  "psnr_weighting_formula_max_abs_err_db": 9.5e-07,
+  "tnt_16v_delta_at_eps002_vs_006_db": 4.925127,
+  "tnt_8v_delta_at_eps002_vs_006_db": 5.0893,
+  "tnt_jsons_contain_courthouse_and_meetingroom": true
+}

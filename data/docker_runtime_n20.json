@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "docker_image": "spec-fidelity-audit",
+  "network_mode": "none",
+  "python_version": "3.12.16",
+  "pytest_test_function_count": 29,
+  "pytest_reported_seconds": 10.77,
+  "subprocess_wall_clock_seconds": 12.172,
+  "witness_count": 20,
+  "witness_total_call_seconds": 3.21,
+  "witness_per_case_call_seconds": {
+    "C-01": 0.05,
+    "C-02": 0.12,
+    "C-03": 0.02,
+    "C-04": 0.02,
+    "C-05": 0.08,
+    "C-06": 0.01,
+    "C-07": 0.01,
+    "C-08": 0.1,
+    "C-09": 0.0,
+    "C-10": 0.07,
+    "C-11": 0.06,
+    "C-12": 0.01,
+    "C-13": 0.01,
+    "C-14": 2.46,
+    "C-15": 0.13,
+    "C-16": 0.03,
+    "C-17": 0.01,
+    "C-18": 0.0,
+    "C-19": 0.01,
+    "C-20": 0.01
+  },
+  "witness_per_case_setup_seconds": {
+    "C-01": 0.0,
+    "C-02": 0.0,
+    "C-03": 0.0,
+    "C-04": 0.0,
+    "C-05": 0.0,
+    "C-06": 0.0,
+    "C-07": 0.0,
+    "C-08": 0.0,
+    "C-09": 0.0,
+    "C-10": 0.0,
+    "C-11": 0.0,
+    "C-12": 0.0,
+    "C-13": 0.0,
+    "C-14": 0.0,
+    "C-15": 0.0,
+    "C-16": 0.0,
+    "C-17": 0.0,
+    "C-18": 0.0,
+    "C-19": 0.0,
+    "C-20": 0.0
+  },
+  "counterfactual_total_call_seconds": 3.84,
+  "counterfactual_per_test_call_seconds": {
+    "test_c08_external_gpu_counterfactual_record": 0.0,
+    "test_c10_counterfactual_manifest": 0.0,
+    "test_c11_counterfactual_manifest": 0.0,
+    "test_c14_external_gpu_counterfactual_record": 0.0,
+    "test_cpu_counterfactuals_end_to_end": 3.84
+  },
+  "adjudication_total_call_seconds": 1.02,
+  "adjudication_per_test_call_seconds": {
+    "test_blinded_packets_complete_and_unleaked": 0.02,
+    "test_completed_4tier_kappa_and_adjudicated_n20": 0.0,
+    "test_linear_weighted_and_unweighted_kappa_4tier": 1.0,
+    "test_rating_templates_and_primary_baseline": 0.0
+  },
+  "active_cpu_counterfactual_cases": [
+    "C-10",
+    "C-11",
+    "C-13"
+  ],
+  "external_gpu_counterfactual_cases": [
+    "C-08",
+    "C-14"
+  ]
+}

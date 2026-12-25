@@ -1,0 +1,38 @@
+diff --git a/hel/models/utils.py b/hel/models/utils.py
+--- a/hel/models/utils.py
++++ b/hel/models/utils.py
+@@ -9,7 +9,10 @@ def positive_semidefinite_init(w_init_min: float, w_init_max: float):
+         if len(shape) != 2 or shape[0] != shape[1]:
+             raise ValueError("positive_semidefinite_init only supports square matrices")
+ 
+-        W_temp = jr.uniform(key, shape, dtype=dtype, minval=w_init_min, maxval=w_init_max)
+-        return W_temp.T @ W_temp
++        k_q, k_l = jr.split(key)
++        Q, _ = jnp.linalg.qr(jr.normal(k_q, shape, dtype=dtype))
++        eigs = jr.uniform(k_l, (shape[0],), dtype=dtype, minval=w_init_min, maxval=w_init_max)
++        W = (Q * eigs) @ Q.T
++        return 0.5 * (W + W.T)
+ 
+     return init
+diff --git a/hel/train.py b/hel/train.py
+--- a/hel/train.py
++++ b/hel/train.py
+@@ -127,7 +127,8 @@ def run_one_experiment(id, config_path, dataset_name, overrides=None, save=False
+         epsilon=cfg.training.epsilon,
+         key=modelkey
+     )
+-    filter_spec = jax.tree_util.tree_map(lambda _: True, model)
++    filter_spec = jax.tree_util.tree_map(eqx.is_array, model)
++    filter_spec = eqx.tree_at(lambda m: m.rnn.beta, filter_spec, False)
+     
+     # Calculate total training steps for scheduler
+     steps_per_epoch = len(train_dl)
+@@ -141,7 +142,7 @@ def run_one_experiment(id, config_path, dataset_name, overrides=None, save=False
+         min_lr=cfg.training.lr * cfg.training.min_lr_coeff
+     )
+     opt = optax.adam(learning_rate=scheduler, b2=0.99)
+-    opt_state = opt.init(eqx.filter(model, eqx.is_array))
++    opt_state = opt.init(eqx.filter(model, filter_spec))
+ 
+     total_params = sum(x.size for x in jax.tree_util.tree_leaves(eqx.filter(model, eqx.is_array)) if hasattr(x, 'size'))
+     print(f"Total parameters: {total_params:,}")

@@ -1,0 +1,37 @@
+{
+  "case_id": "C-10",
+  "github_repo": "socialfoundations/benchmark-prediction",
+  "commit_sha": "5b7a23e32ee738c69b4c408cb9746429a7fd0043",
+  "files": [
+    {
+      "path": "benchpred/aipw.py",
+      "sha256": "81784c9198c73dcdbb5cc77ec02d4a80c5ec2e19c1bf6034fb89a71aefab6a95",
+      "bytes": 2257
+    },
+    {
+      "path": "benchpred/base.py",
+      "sha256": "f3149bdbbda69915dcbc512a6b30aff162bbb58b322a5a3853e741ae85dac0f3",
+      "bytes": 1275
+    },
+    {
+      "path": "benchpred/random.py",
+      "sha256": "82b9ee0df161560233f9445501d1b5541939571a4cd3d6c4ccd5bb0858c49ed4",
+      "bytes": 4662
+    },
+    {
+      "path": "main.py",
+      "sha256": "01570a4950841b51232108c52fb929f37cf1b64ca47455c6b63025f73461ad66",
+      "bytes": 3335
+    },
+    {
+      "path": "README.md",
+      "sha256": "76e6c1f5137651c6a307c9f228bcff179b40ce7126ae0943255879b2f7973e4d",
+      "bytes": 1917
+    },
+    {
+      "path": "benchpred/pca.py",
+      "sha256": "0af4ffb45e3a0f50e82270296a102a396d033e273c948997871f727fcdd70497",
+      "bytes": 4614
+    }
+  ]
+}

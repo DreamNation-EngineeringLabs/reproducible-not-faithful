@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Explicitly reconcile RECLAIM 4/4 reproduced verdicts against the crash findings on C-01, C-02, and C-12 using data/reclaim_runs_s1.json and the native older-SciPy test. Only C-01 keeps a Script Crash replay barrier after reconciliation and the 2026-12-24 correction of C-02.",
+  "cases": {
+    "C-01": {
+      "github_repo": "Alleinx/TAMI_temporal_graph",
+      "reclaim_reproduced_runs": "4/4",
+      "dimension_3_replay_barrier": "script_crash",
+      "crash_on_pinned_commit": "train_link_prediction.py:371 calls non-existent TRCMemory.reload_memory_bank (AttributeError at first test interval; TRCMemory defines load_memory_bank at line 216).",
+      "how_reclaim_agents_reproduced": "RECLAIM agents ran 5-seed Wikipedia train_link_prediction.py (98.64%-98.90% AP) after diagnosing the paper-Appendix load_best_configs/gamma contradiction and working around/patching the TRCMemory reload call and CLI defaults (minimax ran load_best_configs=False, gamma=0.9; dsv4/muse used load_best_configs).",
+      "source": "data/reclaim_runs_s1.json (4/4 reproduced)"
+    },
+    "C-02": {
+      "github_repo": "MarcusLassila/MIA-audit-GNN",
+      "reclaim_reproduced_runs": "4/4",
+      "dimension_3_replay_barrier": "retrain_or_data",
+      "dimension_3_consensus_barrier_before_correction": "script_crash",
+      "crash_on_pinned_commit": "G_BASE.__init__ sets self.prior = 0.5 when config.prior is omitted, but G_BASE.score reads self.config.prior directly, so selecting the G-BASE attack with the shipped default_parameters.yaml and config.yaml (neither defines prior) raises AttributeError. The shipped config.yaml lists only the lira, rmia, and base attacks, so the documented command does not reach G_BASE.score. 5 of 6 benchmark graph datasets are also unbundled.",
+      "correction_note": "Corrected on 2026-12-24 from Script Crash to Retrain/Data (adjudication/reconciliation.json): the crash is off the shipped attack list, and the ledger notes of the four RECLAIM runs record no patch around config.prior.",
+      "how_reclaim_agents_reproduced": "RECLAIM agents executed src/run_audit.py on only 1 of 6 benchmark datasets (Cora, 2-layer GCN, K=8 shadow models, online BASE, 10 audits; 82.23%-82.69% AUC) after applying minor compatibility patches (including a pandas pretty-print deprecation workaround after persisting stats_0.pkl).",
+      "source": "data/reclaim_runs_s1.json (4/4 reproduced)"
+    },
+    "C-12": {
+      "github_repo": "hradghoukasian/private_sampling",
+      "reclaim_reproduced_runs": "4/4",
+      "dimension_3_replay_barrier": "none",
+      "dimension_3_pre_consensus_barrier": "script_crash",
+      "crash_on_pinned_commit": "On Python 3.12 / NumPy 2.2.4 / SciPy 1.15.2, running experiments.exp_1DLaplaceMix_pure or exp_1DLaplaceMix_GLDP passes 1-element ndarray returns from _density_packed into scipy.integrate.nquad, raising TypeError in _quadpack._qagie.",
+      "how_reclaim_agents_reproduced": "RECLAIM agents ran the finite-space closed-form scripts (plotting/plot_finite_pure.py, plot_finite_GLDP.py, and custom compute_tv.py) on k=10/20/100 pure and k=20 GLDP, never invoking the continuous 1D Laplace mixture scripts that hit scipy._quadpack.",
+      "m3_1_native_older_scipy_check": {
+        "docker_image": "python:3.10-slim",
+        "python_version": "3.10.22",
+        "numpy_version": "1.24.4",
+        "scipy_version": "1.11.4",
+        "density_packed_type": "ndarray",
+        "density_packed_shape": [1],
+        "kl_status": "OK",
+        "kl_value": 0.12015907,
+        "kl_warnings": [],
+        "tv_status": "OK",
+        "tv_value": 0.22512995,
+        "tv_warnings": [],
+        "hellinger_status": "OK",
+        "hellinger_value": 0.03148913,
+        "hellinger_warnings": [],
+        "interpretation": "All three continuous integrals succeed cleanly with zero warnings on Python 3.10.22 / NumPy 1.24.4 / SciPy 1.11.4; the _quadpack TypeError on Python 3.12 / NumPy 2.2.4 / SciPy 1.15.2 is strictly modern NumPy/SciPy scalar-conversion API bit-rot rather than an author math defect. Reconciled in M2.3 from Script Crash to None in data/adjudicated_n20.json and adjudication/reconciliation.json."
+      },
+      "source": "data/reclaim_runs_s1.json (4/4 reproduced) + docker python:3.10-slim run + reconciliation"
+    }
+  }
+}

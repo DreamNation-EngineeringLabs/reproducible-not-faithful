@@ -1,0 +1,52 @@
+{
+  "case_id": "C-15",
+  "github_repo": "blancocd/gaffgsus",
+  "commit_sha": "48e053052f3faca2130b482f976653347af24891",
+  "files": [
+    {
+      "path": "config/main.yaml",
+      "sha256": "4ee011f35bf24150b44bb7fcf112f0f3ddd04c72b189ae587cf9cc4e568071ac",
+      "bytes": 3209
+    },
+    {
+      "path": "scripts/infer/base_gsplat.sh",
+      "sha256": "5861945a257dbeda12e12c8d9ec127ca7f4c41a63ada68e0eabb5255a9a66aa7",
+      "bytes": 2965
+    },
+    {
+      "path": "scripts/infer/base_gggs_eanc_fine.sh",
+      "sha256": "72a5031c84864b4d2c5c2de7859db5cdc30c2bc035e06a2baa57560e1e373de5",
+      "bytes": 2947
+    },
+    {
+      "path": "scripts/infer/base_gof_eanc_fine.sh",
+      "sha256": "3659193983f3f3fe4e0fca1ddf5a0604694b6040c9cc4e9984c3ed7d0c130876",
+      "bytes": 2944
+    },
+    {
+      "path": "scripts/train/small_gggs_eanc_fine.sh",
+      "sha256": "2e40c8d7a67f4c3d6746b3108fd3efe2ff8bce952850594b523c31ba6a6be2f2",
+      "bytes": 1613
+    },
+    {
+      "path": "assets/tnt_evaluation/tnt_ctx_8v_tgt_7v_handcrafted.json",
+      "sha256": "cc91ae0ad7a92ff0869e8737f1ced9086f10d381b099e0c3bebf8c8d934072ea",
+      "bytes": 1956
+    },
+    {
+      "path": "assets/tnt_evaluation/tnt_ctx_16v_tgt_15v_handcrafted.json",
+      "sha256": "215688d151e77ad2de51edc2c444037abe49e9d075df70390d4ddb7f5467a446",
+      "bytes": 3543
+    },
+    {
+      "path": "src/model/model_wrapper.py",
+      "sha256": "d65e4cee9fa98a0e35930209539317901bda55abaf2667f4c4c616c84c3c3e20",
+      "bytes": 132153
+    },
+    {
+      "path": "src/model/encoder/encoder_resplat.py",
+      "sha256": "ba8280e0353bfdc7c2a265b7d5242f558bdded2ce77134b0d5742bccaa38ed45",
+      "bytes": 49439
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "case_id": "C-07",
+  "github_repo": "wangmengbo/GeneFlow",
+  "commit_sha": "77064e6bed3ae1c1e9cc50c53d86ce0674656fa0",
+  "files": [
+    {
+      "path": "rectified/rectified_flow.py",
+      "sha256": "d7cf4aae62a8260b60f73f00eefc4545beac66525176350e08578181ea42d415",
+      "bytes": 12464
+    },
+    {
+      "path": "rectified/rectified_train.py",
+      "sha256": "9c41c5573461ca0aff515e88048baa95d3ec68dedc053d8f9b0b5aaf60b9d97f",
+      "bytes": 33431
+    },
+    {
+      "path": "rectified/rectified_generate.py",
+      "sha256": "167d3038fad72e1d83acd7ac028c6f541cfe756c70a01c0a490e120e4ea2c20d",
+      "bytes": 25334
+    },
+    {
+      "path": "src/single_model.py",
+      "sha256": "12746b086ea3cb2b3852803d60a9aba30091406be5aaf9fccc285b600249a937",
+      "bytes": 10760
+    }
+  ]
+}

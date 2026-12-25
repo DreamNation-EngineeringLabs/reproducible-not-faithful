@@ -1,0 +1,32 @@
+--- a/experiments/edge_and_path_agreement.py
++++ b/experiments/edge_and_path_agreement.py
+@@ -64,10 +64,10 @@
+         sources, targets = srcs_by_layer.get(src_layer), tgts_by_layer.get(tgt_layer)
+         if not sources or not targets:
+             continue
+-        rewired.update(
+-            (src_layer, int(src_feat), tgt_layer, int(tgt_feat))
+-            for src_feat, tgt_feat in zip(rng.choice(sources, count), rng.choice(targets, count))
+-        )
++        all_pairs = [(int(src_feat), int(tgt_feat)) for src_feat in sources for tgt_feat in targets]
++        draw_count = min(count, len(all_pairs))
++        for idx in rng.choice(len(all_pairs), size=draw_count, replace=False):
++            rewired.add((src_layer, all_pairs[int(idx)][0], tgt_layer, all_pairs[int(idx)][1]))
+     return rewired
+ 
+ 
+@@ -452,10 +452,10 @@
+                 src, tgt = by_layer.get(sl), by_layer.get(tl)
+                 if not src or not tgt:
+                     continue
+-                reb.update(
+-                    (sl, int(a), tl, int(b))
+-                    for a, b in zip(rng.choice(src, n), rng.choice(tgt, n))
+-                )
++                all_pairs = [(int(a), int(b)) for a in src for b in tgt]
++                draw_count = min(n, len(all_pairs))
++                for idx in rng.choice(len(all_pairs), size=draw_count, replace=False):
++                    reb.add((sl, all_pairs[int(idx)][0], tl, all_pairs[int(idx)][1]))
+             pcn = _count_paths(S, ea & reb, common_l, starts)
+             pbn = _count_paths(S, reb, lb, starts)
+             nulls.append(_frac(pcn, pa + pbn - pcn))

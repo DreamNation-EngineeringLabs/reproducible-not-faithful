@@ -1,0 +1,32 @@
+{
+  "case_id": "C-20",
+  "github_repo": "RFLeijenaar/AsymDSD",
+  "commit_sha": "a3974451d2b2bc49ac0ff1efab628de3f6415742",
+  "files": [
+    {
+      "path": "asymdsd/loss/cls_loss.py",
+      "sha256": "b1f6b86f92ca57176fe40f327abe25396747d0a384c711179d463f77421835c6",
+      "bytes": 1809
+    },
+    {
+      "path": "configs/ssrl/variants/model/ssrl_model_base.yaml",
+      "sha256": "4899bf02f4bb939ee48a417af99515099c8d327ef4c85a299acd026b2e8b5c7d",
+      "bytes": 3985
+    },
+    {
+      "path": "configs/data/ObjaVerse_LVIS-S.yaml",
+      "sha256": "84c69edd07d3719da63237ec90fe1dbe4b6367adc6ca2dde05d6ccda8bf7e426",
+      "bytes": 1125
+    },
+    {
+      "path": "shell_scripts/py/Objaverse_fewshot_evals.py",
+      "sha256": "9ceed9e64b000b5eb1aa7cb5769800e1cfbde06b5e83cd679189aa1b512be2c8",
+      "bytes": 1476
+    },
+    {
+      "path": "asymdsd/data/datasets_/Objaverse_v2/objaverse_.py",
+      "sha256": "f137418273d6d3954257364e9e6bc93d2d93baae2b53cc3c81c8b7b5b0535bb4",
+      "bytes": 14684
+    }
+  ]
+}

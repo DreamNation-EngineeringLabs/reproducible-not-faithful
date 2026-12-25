@@ -1,0 +1,17 @@
+{
+  "case_id": "C-16",
+  "github_repo": "yinkuanl/ta-dvfg",
+  "commit_sha": "bd8d780c9e678ff45e7a71bd074e4e5c3120cf07",
+  "files": [
+    {
+      "path": "experiments/alignment_references.py",
+      "sha256": "378b2bf2c1e20833c5b5384ead26c049b0cab6755d7e1bf56138cf391e998d05",
+      "bytes": 60100
+    },
+    {
+      "path": "main experiment/ta_dvfg_hgb_reliability.py",
+      "sha256": "05340a7fdb8d9df6cb39016e8b45f51bb16090ac297fe4a9fb7cb1dd176137b6",
+      "bytes": 147428
+    }
+  ]
+}

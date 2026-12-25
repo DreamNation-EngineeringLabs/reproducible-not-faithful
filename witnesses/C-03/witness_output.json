@@ -1,0 +1,16 @@
+{
+  "conv1_kernel": [
+    3,
+    3
+  ],
+  "imagenet100_8views_n_views": 4,
+  "max_range": 1.5,
+  "min_margin": 0.001,
+  "mlp_hidden_dims": [
+    2048,
+    256
+  ],
+  "radii_code_m_mean": 1.096244,
+  "radii_eq1_b_mean": 1.550323,
+  "raw_sum_radii_exceeds_clamp": true
+}

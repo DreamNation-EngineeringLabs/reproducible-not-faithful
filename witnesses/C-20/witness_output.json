@@ -1,0 +1,23 @@
+{
+  "abs_gap_code_vs_eq2": 2.5,
+  "asymdsd_b_drop_path_p_cfg": 0.2,
+  "asymdsd_b_num_heads_cfg": 12,
+  "asymdsd_b_patch_hidden_dims_cfg": [
+    [
+      256,
+      512,
+      1024
+    ],
+    [
+      2048
+    ]
+  ],
+  "cls_loss_includes_diagonal_todo": true,
+  "code_loss_2view_aligned_diag": 2.520012,
+  "diag_ce_mean_2view": 0.020012,
+  "eq2_off_diag_loss_2view": 5.020012,
+  "objaverse_builder_uses_ge_filter": true,
+  "objaverse_builder_writes_lvis_test": true,
+  "objaverse_cfg_test_split": "lvis_val_s10f0",
+  "objaverse_eval_requests_lvis_val": true
+}

@@ -1,0 +1,5 @@
+# Test configuration. The pinned dependency versions are in the Dockerfile.
+[tool.pytest.ini_options]
+testpaths = ["witnesses", "counterfactuals", "adjudication"]
+python_files = ["test_witness.py", "test_counterfactuals.py", "test_adjudication_tooling.py"]
+addopts = "-v --tb=short --import-mode=importlib -p no:cacheprovider"

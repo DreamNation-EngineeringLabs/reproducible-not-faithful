@@ -1,0 +1,11 @@
+--- a/benchpred/pca.py
++++ b/benchpred/pca.py
+@@ -56,7 +56,7 @@
+             not_selected_indices = np.array(
+                 [i for i in range(num_data) if i not in self.compressed_data_indices]
+             )
+-            masked_matrix[val_models][:, not_selected_indices] = np.nan
++            masked_matrix[np.ix_(val_models, not_selected_indices)] = np.nan
+ 
+             best_n_comp, best_gap = None, 1e9
+             for n_comp in [2, 5, 10, 20]:

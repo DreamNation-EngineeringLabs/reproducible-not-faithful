@@ -1,0 +1,8 @@
+{
+  "finetune_head_selects_on_test_split": true,
+  "mean_saturated_edge_null_jaccard_10seeds": 0.65,
+  "mean_saturated_path_null_jaccard_10seeds": 0.4206,
+  "saturated_exact_null_jaccard": 1.0,
+  "table7_five_model_mean_pct": 90.2,
+  "table7_six_model_mean_pct": 80.3
+}
