@@ -111,7 +111,8 @@ def test_c02_mia_audit_gnn_witness() -> None:
         score_raised_attr_error = True
     assert score_raised_attr_error
 
-    # F2: RMIA.run_attack leaves p_z 2D (K, num_z) unaveraged and sets interp_param=None when offline omitted
+    # F2: RMIA.run_attack leaves p_z 2D (K, num_z) unaveraged (a shape mismatch vs mean(dim=0),
+    # though monotone/rank-invariant in ratio_x(x) for ROC metrics per Theorem 2).
     rmia = attacks.RMIA(
         target_model=target_model,
         graph=graph,
@@ -124,13 +125,11 @@ def test_c02_mia_audit_gnn_witness() -> None:
     rmia_src = (FIXTURES / "src/attacks.py").read_text(encoding="utf-8")
     pz_not_meaned = "assert p_z.shape == (len(self.shadow_models), self.num_z)" in rmia_src
     assert pz_not_meaned
-    assert rmia.interp_param is None
 
     observed = {
         "gbase_init_default_prior": gbase_init_prior,
         "gbase_score_missing_config_prior_raises": score_raised_attr_error,
         "rmia_pz_2d_unaveraged": pz_not_meaned,
-        "rmia_interp_param_is_none": rmia.interp_param is None,
         "rmia_sample_scores": [round(float(x), 6) for x in scores.tolist()],
     }
     assert_witness_output(CASE_DIR, observed)

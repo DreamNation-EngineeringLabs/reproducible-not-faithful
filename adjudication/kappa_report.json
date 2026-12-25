@@ -635,13 +635,14 @@
     }
   },
   "reconciliation_summary": {
-    "total_reconciled_cases": 9,
+    "total_reconciled_cases": 10,
     "reconciled_case_ids": [
       "C-02",
       "C-03",
       "C-04",
       "C-08",
       "C-09",
+      "C-11",
       "C-12",
       "C-13",
       "C-15",
@@ -656,6 +657,7 @@
     ],
     "unanimous_consensus_overrides": [
       "C-02",
+      "C-11",
       "C-12",
       "C-13",
       "C-15"

@@ -17,7 +17,7 @@
 - **Forward Code Fidelity:** `Minor Configuration Drift`
 - **Reverse Manuscript Drift:** `No`
 - **Counterfactual Replay Barrier (1-GPU / 2-h Budget):** `None` *(reconciled from pre-consensus `Script Crash` after native SciPy 1.11.4 check)*
-- **Structural Modes:** `Configuration Default Drift (core mechanism formulas conforming; SciPy API crash scored in Dim. 3)`
+- **Structural Modes:** `Configuration Default Drift (core mechanism formulas conforming; older-SciPy API bit-rot reconciled to None in Dim. 3)`
 <!-- CLASSIFICATION_END -->
 
 ## 1. Manuscript Obligation
@@ -55,7 +55,7 @@ def kl(p, q):
 
 - **F2 (Two Script Parameter / Normalization Drifts: `scale = 2.0` Default vs. $b = 1$, and `0.5x` `hellinger` / `hellinger_f` Scaling):**
   - **Pinned Permalink:** [`experiments/exp_nDLaplaceMix_pure.py#L25-L31`](https://github.com/hradghoukasian/private_sampling/blob/51748b906b9e2a589155242eb1796908f9ca236b/experiments/exp_nDLaplaceMix_pure.py#L25-L31), [`experiments/exp_nDLaplaceMix_pure.py#L97`](https://github.com/hradghoukasian/private_sampling/blob/51748b906b9e2a589155242eb1796908f9ca236b/experiments/exp_nDLaplaceMix_pure.py#L97), and [`utils/div.py#L27-L39`](https://github.com/hradghoukasian/private_sampling/blob/51748b906b9e2a589155242eb1796908f9ca236b/utils/div.py#L27-L39)
-  - **Symbol & Line Range:** `experiments/exp_1DLaplaceMix_pure.py:25` and `experiments/exp_nDLaplaceMix_pure.py:31, 97` default `scale = 2.0` (while Appendix E.7 p. 42 specifies $b = 1$ and Appendix F.3 CLI omits `--scale` for nD runs); `utils/div.py:27-30, 38-39` divides `hellinger` by `2` and defines `hellinger_f(x) = 1 - np.sqrt(x)` (`0.5x` Appendix B.1's $f(t) = (\sqrt{t}-1)^2$ on normalized densities).
+  - **Symbol & Line Range:** `experiments/exp_nDLaplaceMix_pure.py:31, 97` defaults `--scale 2.0` (while Appendix E.7 p. 42 specifies $b = 1$ for the 2D Laplace mixture and Appendix F.3 p. 44 omits `--scale` for nD runs; note that the 1D scripts `exp_1DLaplaceMix_pure.py:80` and `exp_1DLaplaceMix_GLDP.py:72` override their function signature default `scale=2` with `argparse` `default=1` and Appendix F.3 passes `--scale 1`). Separately, `utils/div.py:27-30, 38-39` divides `hellinger` by `2` and defines `hellinger_f(x) = 1 - np.sqrt(x)` (`0.5x` Appendix B.1's $f(t) = (\sqrt{t}-1)^2$ on normalized densities).
 ```python
 # experiments/exp_nDLaplaceMix_pure.py:92-98
     parser = ArgumentParser()
@@ -82,7 +82,7 @@ def hellinger_f(x):
 3. Running `python -m experiments.exp_nDLaplaceMix_pure` executes with default `--scale 2.0` (`F2`), and all divergence computations call `utils/div.py:hellinger` (`F2`).
 
 ## 4. Innocent-Explanation Check
-1. **Mathematical / Framework Equivalence:** Scaling the squared Hellinger $f(t)$ by `0.5` is a standard comparison-preserving convention that keeps all local-vs-global ordering invariants intact (`36/36` Laplace trials won cleanly), so it qualifies for the benign constant-factor exclusion in `CODEBOOK.md` Section 2. The `_quadpack` `TypeError` is a SciPy `>= 1.14` API incompatibility crash on 1-element array returns from `_density_packed`, scored strictly under Dimension 3 (`Script Crash`) rather than Dimension 1. Only the shipped CLI default `scale = 2.0` vs. Appendix E.7 $b = 1$ remains as a forward discrepancy, placing `C-12` in `Minor Configuration Drift`.
+1. **Mathematical / Framework Equivalence:** Scaling the squared Hellinger $f(t)$ by `0.5` is a standard comparison-preserving convention that keeps all local-vs-global ordering invariants intact (`36/36` Laplace trials won cleanly), so it qualifies for the benign constant-factor exclusion in `CODEBOOK.md` Section 2. The `_quadpack` `TypeError` is a SciPy `>= 1.14` API incompatibility crash on 1-element array returns from `_density_packed`, reconciled to Dimension 3 `None` after verifying unmodified execution under SciPy `1.11.4`. Only the shipped 2D CLI default `scale = 2.0` vs. Appendix E.7 $b = 1$ remains as a forward discrepancy, placing `C-12` in `Minor Configuration Drift`.
 2. **Appendix / Footnote / Config Disclosure:** Appendix E.7 states $b = 1$ and Appendix B.1 writes $f(t) = (\sqrt{t}-1)^2$ without noting the `0.5x` normalization or `scale=2.0` default.
 3. **Wrapper / Helper-Only Misuse:** `experiments/exp_1DLaplaceMix_pure.py` and `exp_1DLaplaceMix_GLDP.py` are top-level CLI scripts documented in Appendix F.3.
 

@@ -8,13 +8,13 @@ A reproducibility check asks whether a paper's released code runs and regenerate
 
 ## Findings
 
-- Seven of the 20 repositories have a Major discrepancy: the code that the paper's documented commands run breaks a core mechanism of the method, or compromises the split or scorer of its main evaluation. Eleven are Moderate, one is Minor, and one is Conforming.
+- Seven of the 20 repositories have a Major discrepancy: the code that the paper's documented commands run breaks a core mechanism of the method, or compromises the split or scorer of its main evaluation. Nine are Moderate, three are Minor, and one is Conforming.
 - Four papers contain the reverse error, a printed equation that is wrong while the code is right.
-- A `reproduced` verdict does not certify fidelity. Sixteen of the repositories come from the NeurIPS 2025 pool of the [RECLAIM](https://arxiv.org/abs/2609.28850) replay benchmark, which publishes 61 agent runs and 281 H100 GPU-hours of telemetry for them. Of the 37 runs that RECLAIM labeled `reproduced`, 15 to 17 executed code with a Moderate or Major discrepancy (7 to 8 with a Major one). Runs that executed a Major one used 19% to 27% of the GPU-hours. The ranges come from two borderline attribution choices, which the paper reports both ways.
+- A `reproduced` verdict does not certify fidelity. Sixteen of the repositories come from the NeurIPS 2025 pool of the [RECLAIM](https://arxiv.org/abs/2609.28850) replay benchmark, which publishes 61 agent runs and 281 H100 GPU-hours of telemetry for them. Of the 37 runs that RECLAIM labeled `reproduced`, 12 to 13 executed code with a Moderate or Major discrepancy (7 to 8 with a Major one). Runs that executed a Major one used 19% to 27% of the GPU-hours. The ranges come from one borderline attribution choice, which the paper reports both ways.
 - Whether a discrepancy changes a paper's reported results is a separate question, and we could rarely answer it. Fifteen repositories carry an obstacle to re-measuring a result after a fix on one GPU in two hours: a documented script crashes as shipped, the rerun needs long retraining, or assets were not released. In the one Major case where we ran a full multi-seed counterfactual (Echo Learning, on a synthetic task), the published result largely survives.
-- Once written, the 20 witnesses run in 3.21 seconds on a CPU. Writing them took effort that we did not log.
+- Once written, the 20 witnesses run in 2.56 seconds on a CPU. Writing them took effort that we did not log.
 
-![Stratum 1 compute by repository grade. RECLAIM spent 280.71 H100-hours on 61 runs across 16 repositories: 139.63 hours on the five repositories graded Major, 140.03 on the nine graded Moderate, and 1.05 on the two graded Minor or Conforming. Runs that executed a Major discrepancy used 53.26 to 76.65 hours. A side panel gives the grades of the four Stratum 2 repositories, which have no RECLAIM runs.](figures/reclaim_compute_by_grade.png)
+![Stratum 1 compute by repository grade. RECLAIM spent 280.71 H100-hours on 61 runs across 16 repositories: 139.63 hours on the five repositories graded Major, 138.62 on the seven graded Moderate, and 2.46 on the four graded Minor or Conforming. Runs that executed a Major discrepancy used 53.26 to 76.65 hours. A side panel gives the grades of the four Stratum 2 repositories, which have no RECLAIM runs.](figures/reclaim_compute_by_grade.png)
 
 ## Run the checks
 
@@ -27,7 +27,7 @@ docker build -t spec-fidelity-audit .
 docker run --rm --network=none spec-fidelity-audit
 ```
 
-The container has no network access and no GPU. It runs 29 `pytest` checks and ends with `29 passed`: the 20 witnesses, 5 tests of the counterfactual experiments, and 4 tests of the agreement tooling. Our recorded run took 12.17 seconds (`data/docker_runtime_n20.json`).
+The container has no network access and no GPU. It runs 28 `pytest` checks and ends with `28 passed`: the 20 witnesses, 4 tests of the counterfactual experiments, and 4 tests of the agreement tooling. Our recorded run took 7.66 seconds (`data/docker_runtime_n20.json`).
 
 Without Docker, create a Python 3.12 environment, run the two `pip install` commands from the `Dockerfile` in the same order, and then run `bash scripts/run_all_witnesses.sh`. pip reports that PyTorch asks for a different SymPy version. The suite passes with the pinned one, and we ran it this way on macOS (Apple silicon) as well.
 
@@ -45,15 +45,15 @@ Stratum 1: sixteen NeurIPS 2025 papers from the RECLAIM pool.
 | `C-17`<br>[LinearPatch](https://arxiv.org/abs/2505.24680v2) | Layer-selection similarity along the wrong axis | Major |  | Script Crash | [evidence](witnesses/C-17/evidence.md), [witness](witnesses/C-17/test_witness.py), [code](https://github.com/chenxinrui-tsinghua/LinearPatch/tree/d1274e8782676d13f1f006cae4405db5d0f96721) |
 | `C-19`<br>[SharpZO](https://arxiv.org/abs/2506.20990v2) | Launcher bypasses the sparse zeroth-order step | Major |  | Retrain/Data | [evidence](witnesses/C-19/evidence.md), [witness](witnesses/C-19/test_witness.py), [code](https://github.com/yifanycc/sharpzo/tree/2f4c57115d4ca1116ac5abfc8f22e18c7f02705f) |
 | `C-01`<br>[TAMI](https://arxiv.org/abs/2510.23577v1) | Memory updated twice on validation data | Moderate |  | Script Crash | [evidence](witnesses/C-01/evidence.md), [witness](witnesses/C-01/test_witness.py), [code](https://github.com/Alleinx/TAMI_temporal_graph/tree/b64bfa53731c623d6fa46e44ebb5aa8b09d90d1e) |
-| `C-02`<br>[MIA](https://arxiv.org/abs/2505.24089v1) | RMIA term left unaveraged over shadow models | Moderate |  | Retrain/Data | [evidence](witnesses/C-02/evidence.md), [witness](witnesses/C-02/test_witness.py), [code](https://github.com/MarcusLassila/MIA-audit-GNN/tree/03d044b5785362280987c643c32e4243594f3a7f) |
 | `C-03`<br>[CLAMP](https://arxiv.org/abs/2506.13717v1) | Unstated radius clamp and 3×3 stem | Moderate | Eq. 1 | Retrain/Data | [evidence](witnesses/C-03/evidence.md), [witness](witnesses/C-03/test_witness.py), [code](https://github.com/guanming-zhang/clamp/tree/4c6f3cffd30c6a0063af597a448c2c4b1af62ba2) |
-| `C-04`<br>[ULOT](https://arxiv.org/abs/2506.12025v1) | Six node-embedding layers; paper states five | Moderate | Eq. 12 | None | [evidence](witnesses/C-04/evidence.md), [witness](witnesses/C-04/test_witness.py), [code](https://github.com/smazelet/ULOT/tree/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37) |
-| `C-06`<br>[POCCO](https://arxiv.org/abs/2506.08898v1) | Auxiliary loss term commented out | Moderate |  | Script Crash | [evidence](witnesses/C-06/evidence.md), [witness](witnesses/C-06/test_witness.py), [code](https://github.com/mingfan321/POCCO/tree/79fa144be4383826a359b00c45dcbe0408ad2232) |
+| `C-04`<br>[ULOT](https://arxiv.org/abs/2506.12025v1) | Step outside batch loop; a=10; 10× scale | Moderate | Eq. 12 | None | [evidence](witnesses/C-04/evidence.md), [witness](witnesses/C-04/test_witness.py), [code](https://github.com/smazelet/ULOT/tree/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37) |
+| `C-06`<br>[POCCO](https://arxiv.org/abs/2506.08898v1) | Batch-max norm; 3-obj weight 3.5 vs. 4.5 | Moderate |  | Script Crash | [evidence](witnesses/C-06/evidence.md), [witness](witnesses/C-06/test_witness.py), [code](https://github.com/mingfan321/POCCO/tree/79fa144be4383826a359b00c45dcbe0408ad2232) |
 | `C-10`<br>[BenchPred](https://arxiv.org/abs/2506.07673v2) | NaN mask in PCA cross-validation has no effect | Moderate |  | None | [evidence](witnesses/C-10/evidence.md), [witness](witnesses/C-10/test_witness.py), [code](https://github.com/socialfoundations/benchmark-prediction/tree/5b7a23e32ee738c69b4c408cb9746429a7fd0043) |
-| `C-11`<br>[RobustGossip](https://arxiv.org/abs/2505.17836v8) | Graph p=0.4 and n=100; stated 0.2 and 105 | Moderate |  | None | [evidence](witnesses/C-11/evidence.md), [witness](witnesses/C-11/test_witness.py), [code](https://github.com/anna-vanelst/robust-gossip/tree/474023f6335861fa254c77845dd02cc73be781ba) |
 | `C-18`<br>[TTPL](https://arxiv.org/abs/2506.02392v3) | Harmonic parent selection; Eq. 2 is exponential | Moderate |  | Retrain/Data | [evidence](witnesses/C-18/evidence.md), [witness](witnesses/C-18/test_witness.py), [code](https://github.com/CIAM-Group/TTPL/tree/d9687fc310080a0dc67fe2a646440161d11ed025) |
 | `C-20`<br>[AsymDSD](https://arxiv.org/abs/2506.21724v1) | Classification loss includes same-view pairs | Moderate |  | Retrain/Data | [evidence](witnesses/C-20/evidence.md), [witness](witnesses/C-20/test_witness.py), [code](https://github.com/remcofl/AsymDSD/tree/a3974451d2b2bc49ac0ff1efab628de3f6415742) |
-| `C-12`<br>[PrivSampling](https://arxiv.org/abs/2510.09485v1) | Default Laplace scale 2.0; paper states b=1 | Minor |  | None | [evidence](witnesses/C-12/evidence.md), [witness](witnesses/C-12/test_witness.py), [code](https://github.com/hradghoukasian/private_sampling/tree/51748b906b9e2a589155242eb1796908f9ca236b) |
+| `C-02`<br>[MIA](https://arxiv.org/abs/2505.24089v1) | Unused G-BASE attack reads missing config.prior | Minor |  | Retrain/Data | [evidence](witnesses/C-02/evidence.md), [witness](witnesses/C-02/test_witness.py), [code](https://github.com/MarcusLassila/MIA-audit-GNN/tree/03d044b5785362280987c643c32e4243594f3a7f) |
+| `C-11`<br>[RobustGossip](https://arxiv.org/abs/2505.17836v8) | Graph p=0.4 (Sec. 3.2: 0.2); log overwrite | Minor |  | None | [evidence](witnesses/C-11/evidence.md), [witness](witnesses/C-11/test_witness.py), [code](https://github.com/anna-vanelst/robust-gossip/tree/474023f6335861fa254c77845dd02cc73be781ba) |
+| `C-12`<br>[PrivSampling](https://arxiv.org/abs/2510.09485v1) | 2D Laplace scale 2.0; App. E.7 states b=1 | Minor |  | None | [evidence](witnesses/C-12/evidence.md), [witness](witnesses/C-12/test_witness.py), [code](https://github.com/hradghoukasian/private_sampling/tree/51748b906b9e2a589155242eb1796908f9ca236b) |
 | `C-09`<br>[msf-CNN](https://arxiv.org/abs/2505.11483v3) | None in the code | Conforming | Eq. 14 | None | [evidence](witnesses/C-09/evidence.md), [witness](witnesses/C-09/test_witness.py), [code](https://github.com/TinyPART/msf-CNN/tree/fd74a7c8f5d8c33c534904c6bd754805e026d36a) |
 
 Stratum 2: four papers from later venues, with no RECLAIM runs.
@@ -118,7 +118,7 @@ A rater who took no part in the audit graded all 20 cases from blinded packets (
 | `witnesses/` | The grading rules (`CODEBOOK.md`), the shared test harness (`_harness.py`), and one folder per case, `C-01` to `C-20`. |
 | `adjudication/` | The blinded packets, the instructions given to the second rater, both rating sheets as they stood before reconciliation, the reconciliation record, and the agreement report. |
 | `data/` | The screening ledger of 142 candidate repositories, the cohort with pinned commits and PDF digests, the final grades, RECLAIM's records of the 61 runs with our run-by-run attribution, and the recorded container runtimes. [`data/README.md`](data/README.md) describes each file. |
-| `counterfactuals/` | Minimal patches and paired reruns. The test suite executes the three CPU experiments (`C-10`, `C-11`, `C-13`). The GPU runs for `C-08` and `C-14` are kept as logged records with the scripts that produced them. |
+| `counterfactuals/` | Minimal patches and paired reruns. The test suite executes the two active CPU experiments (`C-10`, `C-13`). The GPU runs for `C-08` and `C-14` are kept as logged records with the scripts that produced them. |
 | `scripts/` | The test entry point, the agreement computation, the packet generator, the telemetry summary, and the figure builder. |
 | `figures/` | The two figures shown above, as written by `scripts/build_figures.py`. |
 | `Dockerfile`, `pyproject.toml` | The pinned CPU-only environment and the `pytest` configuration. |
@@ -133,7 +133,7 @@ The commands below run in the local environment described under "Run the checks"
 
 | In the paper | Command | Output |
 | :--- | :--- | :--- |
-| The 29 checks and their runtime (Appendix F) | `bash scripts/run_all_witnesses.sh` | `29 passed` |
+| The 28 checks and their runtime (Appendix F) | `bash scripts/run_all_witnesses.sh` | `28 passed` |
 | Final grades (Table 1) and rater agreement (Table 15) | `python3 scripts/compute_kappa.py --primary adjudication/ratings_primary_audit.csv --rater "Rater A=adjudication/ratings_rater_a.csv" --reconciliation adjudication/reconciliation.json --out adjudication/kappa_report.json --write-adjudicated data/adjudicated_n20.json` | `adjudication/kappa_report.json`, `data/adjudicated_n20.json` |
 | RECLAIM totals for the 61 runs: 280.71 H100-hours, 37 `reproduced` (Section 5.1) | `python3 scripts/summarize_reclaim_telemetry.py` | Printed summary. The script stops if a total differs. |
 | Run-by-run attribution (Table 3, Tables 13 and 14) | None. The records are in `data/reclaim_run_audit_61.json`. | |

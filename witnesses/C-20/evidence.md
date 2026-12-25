@@ -61,7 +61,7 @@
 
 ## 4. Innocent-Explanation Check
 1. **Mathematical / Framework Equivalence:** Including same-view diagonal pairs `(x_1^g, x_1^g)` and `(x_2^g, x_2^g)` in `ClsLoss.forward` contradicts the explicit set exclusion $v \in V \setminus \{u\}$ in Eq. (2) and alters both the loss value and gradient direction relative to cross-view-only distillation (`50%` of global-global pairs are same-view).
-2. **Appendix / Footnote / Config Disclosure:** Eq. (2) explicitly excludes same-view pairs; the `TODO` comment in `cls_loss.py:25-26` confirms the omission was an unimplemented fix, not an intentional disclosed variant.
+2. **Appendix / Footnote / Config Disclosure:** Eq. (2) explicitly excludes same-view pairs; the `TODO` comment in `cls_loss.py:25-26` confirms the omission was an unimplemented fix, not an intentional disclosed variant. *(Note: Section 3.3 describes applying `multi-mask` to the two global crops for implicit denoising, similar to MSN, so masked-global vs. unmasked-global pairs at `asymdsd.py:985, 1048` partially reflect that intent; however, the unmasked global-global branch at `asymdsd.py:1062` also executes `ClsLoss.forward` without diagonal masking.)*
 3. **Wrapper / Helper-Only Misuse:** `self.cls_loss(...)` is called directly inside `AsymDSD.training_step` on the primary SSRL pre-training path.
 
 ## 5. Three-Level Evidentiary Separation

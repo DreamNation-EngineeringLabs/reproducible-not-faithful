@@ -12,7 +12,6 @@ Sources:
   - data/reclaim_run_audit_61.json  (run-level on-target / off-target flags)
   - data/docker_runtime_n20.json
   - counterfactuals/summary.json
-  - counterfactuals/C-11/results.json
   - counterfactuals/C-10/results.json
   - counterfactuals/C-08/results.json
   - counterfactuals/C-13/results.json
@@ -154,8 +153,7 @@ def load_run_tiers() -> Dict[str, float]:
     """Run-level attribution totals for the 61 Stratum-1 RECLAIM runs.
 
     The per-run flags come from data/reclaim_run_audit_61.json and the H100-hours from the ledger in
-    data/reclaim_runs_s1.json. "lo" leaves out both borderline groups (the two C-07 checkpoint
-    evaluations and the three C-06 runs); "hi" includes both.
+    data/reclaim_runs_s1.json. "lo" excludes the two C-07 checkpoint-evaluation runs; "hi" includes them.
     """
     runs = load_json("data/reclaim_run_audit_61.json")["runs"]
     ledger = {r["run_id"]: r for r in load_json("data/reclaim_runs_s1.json")["runs"]}
@@ -168,9 +166,9 @@ def load_run_tiers() -> Dict[str, float]:
     major_lo = [r for r in runs if r["on_target_major_train_loop"]]
     major_hi = [r for r in runs if r["on_target_major_incl_dopri5_ckpt"]]
     modmaj_hi = [r for r in runs if r["on_target_modmaj_incl_c07ckpt"]]
-    modmaj_lo = [r for r in runs if r["on_target_modmaj_excl_c07ckpt"] and r["case_id"] != "C-06"]
+    modmaj_lo = [r for r in runs if r["on_target_modmaj_excl_c07ckpt"]]
     mod_hi = [r for r in modmaj_hi if r not in major_hi]
-    mod_lo = [r for r in mod_hi if r["case_id"] != "C-06"]
+    mod_lo = list(mod_hi)
     passed = [r for r in runs if r["repo_fidelity"] in ("minor_drift", "conforming")]
     off = [r for r in runs if r not in modmaj_hi and r not in passed]
     assert len(modmaj_hi) + len(off) + len(passed) == len(runs)
@@ -466,7 +464,7 @@ def build_fig1(adj: dict, docker: dict, tiers: Dict[str, float]) -> str:
             "#FFF1E6",
             C_MOD,
             "Annotate / Optional Patch (Mod.)",
-            f"On-target runs: {tiers['mod_hi_h']:.2f} h ({tiers['mod_lo_h']:.2f} h excl. C-06)\nRepo ({n_mod}/16): {h_mod:.2f} h ({100*h_mod/total_h:.1f}%)",
+            f"On-target runs: {tiers['mod_hi_h']:.2f} h ({tiers['mod_hi_pct']:.1f}%)\nRepo ({n_mod}/16): {h_mod:.2f} h ({100*h_mod/total_h:.1f}%)",
             f"On-target Mod+Maj: {modmaj_pct_rng}.\nProceed with caveats or config alignment.",
         ),
         (
@@ -507,7 +505,7 @@ def build_fig1(adj: dict, docker: dict, tiers: Dict[str, float]) -> str:
         f"Retrospectively across Stratum 1 (61 runs, {total_h:.2f} H100-h), "
         f"target-path Major runs accounted for {tiers['major_lo_h']:.2f} H100-h ({tiers['major_lo_pct']:.1f}%, training/active-loop only) to {tiers['major_hi_h']:.2f} H100-h ({tiers['major_hi_pct']:.1f}%, incl. two C-07 ckpt-eval runs executing the discrepant DOPRI5 sampler) "
         f"that a pre-replay gate could have flagged before replay; substantive target-path divergence spans {modmaj_pct_rng}. "
-        f"At the repository level (which also counts the {tiers['off_n']} off-target runs), Major covers {n_major}/16 repos ({h_major:.2f} h, {100*h_major/total_h:.1f}%) and Mod+Maj covers 14/16 ({h_major+h_mod:.2f} h, {100*(h_major+h_mod)/total_h:.1f}%). "
+        f"At the repository level (which also counts the {tiers['off_n']} off-target runs), Major covers {n_major}/16 repos ({h_major:.2f} h, {100*h_major/total_h:.1f}%) and Mod+Maj covers {n_major+n_mod}/16 ({h_major+h_mod:.2f} h, {100*(h_major+h_mod)/total_h:.1f}%). "
         f"Rerunning all 20 already-authored locked witnesses offline takes {witness_sec:.2f} s ({suite_sec:.2f} s full suite; one-time authoring effort unlogged)."
     )
 
@@ -775,7 +773,7 @@ def build_fig2(adj: dict, rec: dict, tiers: Dict[str, float]) -> str:
     ax.text(
         0.54,
         -24,
-        f"*On-target Mod+Maj: {modmaj_h_rng} ({modmaj_pct_rng}, dep. on C-07 ckpt-eval & C-06); "
+        f"*On-target Mod+Maj: {modmaj_h_rng} ({modmaj_pct_rng}, dep. on C-07 ckpt-eval); "
         f"{tiers['off_n']} off-target runs = {tiers['off_h']:.2f} h ({tiers['off_pct']:.1f}%). Minor/Conf. expanded for legibility.",
         ha="center",
         va="center",
@@ -875,7 +873,7 @@ def build_fig2(adj: dict, rec: dict, tiers: Dict[str, float]) -> str:
         f"from Stage-1 CPU gate repository-level grades through strict-precedence 1-GPU/2-h replay barriers to shift-left gate actions. "
         f"At the run level (Appendix D), on-target Major runs total {tiers['major_lo_h']:.2f} h ({tiers['major_lo_pct']:.1f}%, {tiers['major_lo_n']} training/active-loop runs) to {tiers['major_hi_h']:.2f} h ({tiers['major_hi_pct']:.1f}%, incl. two C-07 ckpt-eval runs executing the discrepant DOPRI5 sampler); "
         f"on-target Mod+Maj spans {modmaj_h_rng} ({modmaj_pct_rng}). "
-        f"Repository-level upper bounds: 5/16 Major (139.63 h, 49.7%), 14/16 Mod+Maj (279.66 h, 99.6%). "
+        f"Repository-level upper bounds: 5/16 Major (139.63 h, 49.7%), {fwd_n['major_violation']+fwd_n['moderate_drift']}/16 Mod+Maj ({fwd_h['major_violation']+fwd_h['moderate_drift']:.2f} h, {100*(fwd_h['major_violation']+fwd_h['moderate_drift'])/total_h_raw:.1f}%). "
         f"Minor ({fwd_h['minor_drift']:.2f} h) and Conforming ({fwd_h['conforming']:.2f} h) ribbons are expanded visually for readability. "
         f"(b) Visually separated Stratum-2 cross-venue companion (N=4, no RECLAIM compute): {s2_fwd['major_violation']} Major / {s2_fwd['moderate_drift']} Moderate, {s2_rev[True]} Reverse Drift, {s2_bar['retrain_or_data']} Retrain/Data and {s2_bar['cache_or_scorer']} Cache/Scorer barrier."
     )
@@ -979,11 +977,11 @@ def build_fig3(adj: dict, modes: Dict[str, List[str]]) -> str:
 
 
 # ---------------------------------------------------------------------------
-# Figure 4: 2x2 Counterfactual Grid (C-11 x2, C-10 CPU, C-08 GPU)
+# Figure 4: 2x2 Counterfactual Grid (C-13 CPU, C-10 CPU, C-14 GPU, C-08 GPU)
 # ---------------------------------------------------------------------------
 
 
-def build_fig4(c11: dict, c10: dict, c14: dict, c08: dict) -> str:
+def build_fig4(c13: dict, c10: dict, c14: dict, c08: dict) -> str:
     fig, axes = plt.subplots(2, 2, figsize=(11.9, 8.2))
     fig.subplots_adjust(hspace=0.40, wspace=0.26)
     ax_a, ax_b = axes[0, 0], axes[0, 1]
@@ -993,45 +991,55 @@ def build_fig4(c11: dict, c10: dict, c14: dict, c08: dict) -> str:
     cb_orig = "#D55E00"
     cb_patch = "#0072B2"
 
-    # --- Panel (a): C-11 4-way CPU Ablation (GoTrim+GoRank MSE, 10 seeds) ---
-    v_order = ["original", "sync_only", "config_only", "full"]
-    v_labels = ["Original\n(async, p=0.4,\nn=100)", "Sync-only\n(sync, p=0.4,\nn=100)", "Config-only\n(async, p=0.2,\nn=105)", "Full\n(sync, p=0.2,\nn=105)"]
-    v_colors = [C_MAJOR, "#5C8AB8", C_MOD, C_CONF]
+    # --- Panel (a): C-13 (UnivCircuits) Null Jaccard Density Sweep (10 seeds) ---
+    rhos = np.array(c13["densities"], dtype=float)
 
-    means = [c11["variants"][v]["summary"]["gotrim_gorank_mse"]["mean"] for v in v_order]
-    lo_err = [means[i] - c11["variants"][v]["summary"]["gotrim_gorank_mse"]["ci95_low"] for i, v in enumerate(v_order)]
-    hi_err = [c11["variants"][v]["summary"]["gotrim_gorank_mse"]["ci95_high"] - means[i] for i, v in enumerate(v_order)]
+    def _c13_series(branch: str, field: str) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
+        ms, ls, hs = [], [], []
+        for entry in c13[branch]["densities"]:
+            mu, lo, hi = mean_and_ci95([s[field] for s in entry["per_seed"]])
+            ms.append(mu)
+            ls.append(lo)
+            hs.append(hi)
+        return np.array(ms), np.array(ls), np.array(hs)
 
-    x = np.arange(len(v_order))
-    bars = ax_a.bar(x, means, yerr=[lo_err, hi_err], capsize=4.0, color=v_colors, width=0.58, edgecolor="white", lw=0.8, error_kw=dict(ecolor=C_TEXT, lw=1.1), zorder=3)
-    for rect, m, hi in zip(bars, means, hi_err):
-        ax_a.text(rect.get_x() + rect.get_width() / 2, m + hi + 8, f"{m:.1f}", ha="center", va="bottom", fontsize=7.6, fontweight="bold", color=C_TEXT)
+    orig_e, orig_e_lo, orig_e_hi = _c13_series("original", "j_null_edge")
+    pat_e, pat_e_lo, pat_e_hi = _c13_series("patched", "j_null_edge")
+    orig_p, orig_p_lo, orig_p_hi = _c13_series("original", "j_null_path")
+    pat_p, pat_p_lo, pat_p_hi = _c13_series("patched", "j_null_path")
 
-    d_cfg_mse = c11["paired_deltas_vs_original"]["config_only"]["gotrim_gorank_mse"]
-    d_cfg_mae = c11["paired_deltas_vs_original"]["config_only"]["gotrim_gorank_mae"]
+    ax_a.axvspan(0.05, 0.25, color="#FFF3E0", alpha=0.85, zorder=0)
+    ax_a.text(0.15, 0.96, "Sparse\nregime", transform=ax_a.get_xaxis_transform(), ha="center", va="top", fontsize=6.4, color="#8D4E00", style="italic")
+    for m, lo, hi, lbl, col, ls, mk in [
+        (orig_e, orig_e_lo, orig_e_hi, "Edge null (Original)", C_MAJOR, "-", "o"),
+        (pat_e, pat_e_lo, pat_e_hi, "Edge null (Patched)", C_CONF, "--", "s"),
+        (orig_p, orig_p_lo, orig_p_hi, "Path null (Original)", C_BLUE, "-", "^"),
+        (pat_p, pat_p_lo, pat_p_hi, "Path null (Patched)", C_PURPLE, "--", "D"),
+    ]:
+        ax_a.plot(rhos, m, color=col, linestyle=ls, marker=mk, markersize=3.8, lw=1.5, label=lbl, zorder=4)
+        ax_a.fill_between(rhos, lo, hi, color=col, alpha=0.14, zorder=2)
+
     ax_a.text(
+        0.56,
         0.03,
-        0.97,
-        f"Paired Δ vs. Original (10 seeds):\n"
-        f"• Sync-only: Δ MSE=0.00 (buffer mut. 199.8→0)\n"
-        f"• Config/Full: Δ MSE=+{d_cfg_mse['mean']:.2f} [+{d_cfg_mse['ci95_low']:.2f}, +{d_cfg_mse['ci95_high']:.2f}]\n"
-        f"   Δ MAE=+{d_cfg_mae['mean']:.2f} [+{d_cfg_mae['ci95_low']:.2f}, +{d_cfg_mae['ci95_high']:.2f}]",
+        f"ρ = 0.2: Edge {orig_e[2]:.3f} vs. {pat_e[2]:.3f} (1.04×)\n"
+        f"ρ = 1.0: Edge {orig_e[-1]:.3f}, Path {orig_p[-1]:.3f} vs. {pat_e[-1]:.3f}",
         transform=ax_a.transAxes,
-        va="top",
-        ha="left",
-        fontsize=6.4,
+        fontsize=6.1,
         color=C_TEXT,
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="#FFFBF5", edgecolor=C_BORDER, lw=0.85),
-        linespacing=1.28,
+        ha="left",
+        va="bottom",
+        bbox=dict(boxstyle="round,pad=0.26", facecolor="#FFFBF5", edgecolor=C_BORDER, lw=0.8),
         zorder=5,
     )
-
-    ax_a.set_xticks(x)
-    ax_a.set_xticklabels(v_labels, fontsize=7.2)
-    ax_a.set_ylim(0, 395)
-    ax_a.set_ylabel("GoTrim-GoRank MSE (mean ± 95% CI)")
-    ax_a.grid(axis="y", zorder=0)
-    ax_a.set_title("(a)  C-11 (RobustGossip): 4-Way CPU Ablation", loc="left", pad=8)
+    ax_a.set_xlim(0.03, 1.03)
+    ax_a.set_xticks([0.05, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax_a.set_ylim(0, 1.09)
+    ax_a.set_xlabel("Subgraph density ρ")
+    ax_a.set_ylabel("Null Jaccard baseline (mean ± 95% CI)")
+    ax_a.grid(True, linestyle="--", alpha=0.65, zorder=1)
+    ax_a.legend(loc="upper left", bbox_to_anchor=(0.01, 0.84), frameon=True, facecolor="white", edgecolor=C_BORDER, fontsize=6.4)
+    ax_a.set_title("(a)  C-13 (UnivCircuits): Null-Control Sweep", loc="left", pad=8)
 
     # --- Panel (b): C-10 (BenchPred) 10-Seed Synthetic CPU PCA CV Fix ---
     metrics_c10 = [("target_estimation_gap", "Target Estimation Gap"), ("target_rmse", "Target RMSE")]
@@ -1206,9 +1214,8 @@ def build_fig4(c11: dict, c10: dict, c14: dict, c08: dict) -> str:
     save_figure(fig, "counterfactuals")
     plt.close(fig)
     return (
-        "Paired counterfactual ablations on CPU (C-11, C-10), a full-scale 5-seed GPU 2x2 factorial on a Major discrepancy (C-14), and a 25k-step smoke-scale GPU check (C-08). "
-        "(a) C-11 (RobustGossip) 4-way CPU ablation (10 seeds): Sync-only gives zero MSE/MAE shift while removing buffer mutation (199.81->0); coupled unstated config drives Δ MSE = "
-        f"+{d_cfg_mse['mean']:.2f} (95% CI [+{d_cfg_mse['ci95_low']:.2f}, +{d_cfg_mse['ci95_high']:.2f}]). "
+        "Paired counterfactual ablations on CPU (C-13, C-10), a full-scale 5-seed GPU 2x2 factorial on a Major discrepancy (C-14), and a 25k-step smoke-scale GPU check (C-08). "
+        f"(a) C-13 (UnivCircuits) 10-seed null Jaccard density sweep: in the sparse regime (ρ ∈ [0.05, 0.25]), sampling with replacement barely shifts the null baseline (ρ = 0.2: Edge {orig_e[2]:.3f} vs. {pat_e[2]:.3f}); at saturation (ρ = 1.0), Original reaches Edge {orig_e[-1]:.3f} / Path {orig_p[-1]:.3f} vs. 1.000. "
         f"(b) C-10 (BenchPred) 10-seed synthetic planted-rank (60x120, rank 10) CPU PCA CV fix: np.ix_ masks 1,200 NaNs, recovers rank 10 in 10/10 seeds, cuts estimation gap by {abs(d_gap['mean']):.5f}. "
         f"(c) C-14 (Echo Learning, Major) full 50-epoch, 5-seed Copy-Paste 2x2 factorial (NVIDIA L4, {c14['runtime']['total_gpu_hours']:.2f} GPU-h, 0 NaNs): "
         f"Original (86.0±19.7%) collapses on seed 1 (50.8%, β=0.125; 1/5 vs. 0/5, Fisher p=1.0); within the factorial, freezing undisclosed β (Both-Fixed minus Eig-Init) drops accuracy "
@@ -1307,7 +1314,7 @@ def build_figA1(c13: dict) -> str:
         f"(a) In the sparse circuit regime (ρ ∈ [0.05, 0.25], shaded), the random-baseline null Jaccard stays small; "
         f"at full saturation (ρ = 1.0), Original baselines reach Edge ≈ {orig_e[-1]:.3f} and Path ≈ {orig_p[-1]:.3f}, "
         f"while Patched sampling without replacement reaches {pat_e[-1]:.3f} for both. "
-        f"(b) Corresponding observed-to-null ratio (log scale) collapses from ~{orig_er[0]:.0f}× at ρ = 0.05 to ~{orig_er[-1]:.2f}× (Original) and {pat_er[-1]:.2f}× (Patched) at saturation."
+        f"(b) Corresponding edge observed-to-null ratio (log scale) collapses from ~{orig_er[0]:.0f}× at ρ = 0.05 to ~{orig_er[-1]:.2f}× (Original) and {pat_er[-1]:.2f}× (Patched) at saturation."
     )
 
 
@@ -1327,7 +1334,6 @@ def main() -> None:
     rec = load_json("data/reclaim_runs_s1.json")
     docker = load_json("data/docker_runtime_n20.json")
     _cf_summary = load_json("counterfactuals/summary.json")
-    c11 = load_json("counterfactuals/C-11/results.json")
     c10 = load_json("counterfactuals/C-10/results.json")
     c14 = load_json("counterfactuals/C-14/results.json")
     c08 = load_json("counterfactuals/C-08/results.json")
@@ -1339,7 +1345,7 @@ def main() -> None:
         build_fig1(adj, docker, tiers),
         build_fig2(adj, rec, tiers),
         build_fig3(adj, modes),
-        build_fig4(c11, c10, c14, c08),
+        build_fig4(c13, c10, c14, c08),
         build_figA1(c13),
     ]
     captions = {f"{stem}.{FIG_FORMAT}": text for stem, text in zip(FIGURE_STEMS, texts)}

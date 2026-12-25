@@ -17,7 +17,7 @@
 - **Forward Code Fidelity:** `Moderate Forward Drift`
 - **Reverse Manuscript Drift:** `No`
 - **Counterfactual Replay Barrier (1-GPU / 2-h Budget):** `Script Crash`
-- **Structural Modes:** `Mode A (Unstated Objectives/Config)`, `Mode B (Ghost/Disabled/Mis-Targeted Mechanism)`
+- **Structural Modes:** `Mode A (Unstated Objectives/Config)`
 <!-- CLASSIFICATION_END -->
 
 ## 1. Manuscript Obligation
@@ -29,12 +29,13 @@
     > "$f_\theta(\pi | G, \lambda_i) = \frac{1}{|\pi|} \log p_\theta(\pi | G, \lambda_i) = \frac{1}{|\pi|} \sum_{t=1}^{|\pi|} \log p_\theta(\pi_t | \pi_{<t}, G, \lambda_i).$ (3)"
     > "$L(\theta | p_\theta, G, \lambda_i, \pi_w, \pi_l) = -y \log \sigma\left(\beta\left[\frac{\log p_\theta(\pi_w | G, \lambda_i)}{|\pi_w|} - \frac{\log p_\theta(\pi_l | G, \lambda_i)}{|\pi_l|}\right]\right).$ (5)"
 
-- **O2 (Tri-Objective Preference Temperature $\beta = 4.5$ and MoE Auxiliary Load-Balancing Loss):**
+- **O2 (Tri-Objective Preference Temperature $\beta = 4.5$; No Auxiliary Load-Balancing Loss Stated):**
   - **Location:** Section 4.1 & Hyperparameter Analysis, PDF **p. 9**; Appendix E (*Hyperparameter Sensitivity*), PDF **p. 20**.
   - **Verbatim Quote (p. 9):**
     > "Top $k = 2$, $\beta = 3.5$ for bi-objective tasks, and $\beta = 4.5$ for tri-objective tasks."
   - **Verbatim Quote (p. 20):**
     > "Overall, these trends justify the default settings adopted in our experiments: $\beta = 3.5$ for bi-objective tasks and $\beta = 4.5$ for tri-objective tasks."
+  - *(Note: Neither `arXiv:2506.08898v1` nor `v4` mentions an MoE auxiliary load-balancing loss; Eq. (5) and Algorithm 1 specify only the preference loss.)*
 
 - **O3 (Released `POCCO-W` MOTSP Evaluation Scripts):**
   - **Location:** Section 4.1 (*Experiments*), Table 1, PDF **p. 7**; Table 4, PDF **p. 19**.
@@ -43,18 +44,18 @@
 
 ## 2. Pinned Code Coordinates
 
-- **F1 (`MOTSPTrainer.py` Comments Out `aux_loss`, Active Only in `POCCO-W/MOTSP_3obj`):**
-  - **Pinned Permalink:** [`POCCO-C/MOTSP/POMO/MOTSPTrainer.py#L226-L227`](https://github.com/mingfan321/POCCO/blob/79fa144be4383826a359b00c45dcbe0408ad2232/POCCO-C/MOTSP/POMO/MOTSPTrainer.py#L226-L227) and [`POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L302-L303`](https://github.com/mingfan321/POCCO/blob/79fa144be4383826a359b00c45dcbe0408ad2232/POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L302-L303)
-  - **Symbol & Line Range:** `POCCO-C/MOTSP/POMO/MOTSPTrainer.py:226-227` (along with `POCCO-W/MOTSP`, `POCCO-W/MOCVRP`, `POCCO-W/MOKP`, `POCCO-C/MOCVRP`, `POCCO-C/MOKP`, and `POCCO-C/MOTSP_3obj`) comments out `if hasattr(self.model, "aux_loss"): loss_mean = loss_mean + self.model.aux_loss`, leaving it active only in `POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:302-303`.
+- **F1 (`POCCO-W/MOTSP_3obj` Adds Unstated `aux_loss`, While Other Trainers Match Eq. (5)):**
+  - **Pinned Permalink:** [`POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L302-L303`](https://github.com/mingfan321/POCCO/blob/79fa144be4383826a359b00c45dcbe0408ad2232/POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L302-L303) and [`POCCO-C/MOTSP/POMO/MOTSPTrainer.py#L226-L227`](https://github.com/mingfan321/POCCO/blob/79fa144be4383826a359b00c45dcbe0408ad2232/POCCO-C/MOTSP/POMO/MOTSPTrainer.py#L226-L227)
+  - **Symbol & Line Range:** Because `arXiv:2506.08898v1` (and `v4`) never specifies an auxiliary load-balancing loss, commenting out `if hasattr(self.model, "aux_loss"): loss_mean = loss_mean + self.model.aux_loss` in 7 trainers (including `POCCO-W/MOTSP`, executed by RECLAIM's 3 Bi-TSP50 runs) **conforms** to Eq. (5) and Algorithm 1. Only `POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:302-303` adds the unstated `self.model.aux_loss` term (`Mode A`). *(Secondary note, not counted on-target: `POCCO-W/MOTSP/POMO/MOTSPTrainer.py:214-217` uses linear problem-size importance weights `nums - 20 + 1` described in a commented-out LaTeX paragraph, while published Sec. 4.1 says "Most hyperparameters are aligned with those used in the original CNH and WE-CA implementations.")*
 ```python
-# POCCO-C/MOTSP/POMO/MOTSPTrainer.py:226-227
-        # if hasattr(self.model, "aux_loss"):
-        #     loss_mean = loss_mean + self.model.aux_loss
+# POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:302-303 (unstated extra term)
+        if hasattr(self.model, "aux_loss"):
+            loss_mean = loss_mean + self.model.aux_loss
 ```
 
 - **F2 (`POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py` Hardcodes $\beta = 3.5$ vs. Stated $\beta = 4.5$):**
   - **Pinned Permalink:** [`POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L222-L226`](https://github.com/mingfan321/POCCO/blob/79fa144be4383826a359b00c45dcbe0408ad2232/POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py#L222-L226)
-  - **Symbol & Line Range:** `MOTSPTrainer_3obj._train_one_batch` (`POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:225`) hardcodes `3.5 * log_pair_pro / token_num` across all `POCCO-C` trainers, contradicting the stated tri-objective $\beta = 4.5$.
+  - **Symbol & Line Range:** For the three bi-objective `POCCO-C` tasks (`MOTSP`, `MOKP`, `MOCVRP`), hardcoded `beta = 3.5` **matches** Sec. 4.1 & Appendix E. Only the tri-objective trainer `MOTSPTrainer_3obj._train_one_batch` (`POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:225`) contradicts stated $\beta = 4.5$ by hardcoding `3.5 * log_pair_pro / token_num`.
 ```python
 # POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:222-226
         po_indicate = tch_reward[:, :, None] > tch_reward[:, None, :]
@@ -87,17 +88,18 @@
 
 ## 4. Innocent-Explanation Check
 1. **Mathematical / Framework Equivalence:** For variable-length problems like MOKP and MOCVRP where rollout lengths $|\pi_w| \neq |\pi_l|$ within the same batch (finished trajectories emit dummy padded steps), dividing $\log p_\theta(\pi_w) - \log p_\theta(\pi_l)$ by batch-max `prob_list.shape[2]` does not equal $\frac{\log p_\theta(\pi_w)}{|\pi_w|} - \frac{\log p_\theta(\pi_l)}{|\pi_l|}$ in Eq. (5). Hardcoding `3.5` in `POCCO-C/MOTSP_3obj` is directly non-equivalent to stated $\beta = 4.5$.
-2. **Appendix / Footnote / Config Disclosure:** Page 9 and Appendix E (p. 20) explicitly state $\beta = 4.5$ for tri-objective tasks without disclosing `3.5` in `POCCO-C/MOTSP_3obj`, and do not document omitting `aux_loss` across bi-objective/MOKP/MOCVRP trainers.
+2. **Appendix / Footnote / Config Disclosure:** Page 9 and Appendix E (p. 20) explicitly state $\beta = 4.5$ for tri-objective tasks without disclosing `3.5` in `POCCO-C/MOTSP_3obj`, and never disclose adding `aux_loss` in `POCCO-W/MOTSP_3obj` (conversely, omitting `aux_loss` in the other 7 trainers matches Eq. 5).
 3. **Wrapper / Helper-Only Misuse:** All coordinates are inside the top-level trainer and test scripts (`MOTSPTrainer*.py`, `MOKPTrainer.py`, `MOCVRPTrainer.py`, `test_motsp_n*.py`).
 
 ## 5. Three-Level Evidentiary Separation
 - **(a) Deterministic Code Breach:**
-  - `POCCO-C/MOTSP/POMO/MOTSPTrainer.py:226-227` (plus 6 other trainers) comments out `aux_loss` while `POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:302-303` keeps it active.
-  - `POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:225` hardcodes `3.5` instead of stated `4.5`.
+  - `POCCO-W/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:302-303` adds an unstated `self.model.aux_loss` term (absent from Eq. 5 and Algorithm 1; the other 7 trainers comment it out and conform to Eq. 5).
+  - `POCCO-C/MOTSP_3obj/POMO/MOTSPTrainer_3obj.py:225` hardcodes `3.5` instead of stated tri-objective `4.5` (bi-objective `3.5` matches Sec. 4.1).
   - `MOKPTrainer.py:261-262` and `MOCVRPTrainer.py:215-216` divide `log_pair_pro` by batch-max `prob_list.shape[2]` instead of per-trajectory $|\pi|$.
   - Four `POCCO-W/MOTSP/POMO/test_motsp_n*.py` scripts omit `'num_experts'`/`'topk'` from `model_params`, and `POCCO-W` lacks checkpoints.
 - **(b) Measured Invariant / Sensitivity Witness:**
   - Instantiating `POCCO-W/MOTSP/POMO/MOTSPModel` with `test_motsp_n100.model_params` deterministically raises `KeyError: 'num_experts'`.
   - Comparing Eq. (5) against `MOKPTrainer.py:261-262` on two rollouts with $|\pi_w|=12, |\pi_l|=20$ (`prob_list.shape[2]=20`) yields different preference-margin magnitudes whenever $|\pi_w| \neq |\pi_l|$.
+  - *(Note on RECLAIM attribution: RECLAIM's 3 `POCCO-W` Bi-TSP50 runs are classified **off-target** because `POCCO-W/MOTSP` matches Eq. 5 (`aux_loss` absent), uses stated bi-objective `beta = 3.5`, and has fixed tour length $|\pi| = n$.)*
 - **(c) Counterfactual Table-1 Status:**
   - **Replay Barrier: `Script Crash`.** Under the 1-GPU / 2-hour bundled-asset budget, the shipped `POCCO-W` MOTSP test scripts crash out-of-the-box with `KeyError` (`num_experts`, `topk`) and zero `POCCO-W` trained checkpoints are released.

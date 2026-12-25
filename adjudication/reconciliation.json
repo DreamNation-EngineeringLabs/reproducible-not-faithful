@@ -1,13 +1,20 @@
 {
   "C-02": {
+    "forward_fidelity": "Minor",
     "replay_barrier": "Retrain/Data",
     "corrected_after_review": {
       "field": "replay_barrier",
       "consensus_label": "Script Crash",
       "final_label": "Retrain/Data",
-      "date": "2026-12-24"
+      "date": "2026-12-24",
+      "additional_correction": {
+        "field": "forward_fidelity",
+        "consensus_label": "Moderate",
+        "final_label": "Minor",
+        "date": "2026-12-25"
+      }
     },
-    "note": "Both pre-consensus sheets (Primary Audit and Rater A) recorded Retrain/Data (5/6 benchmark graph datasets unbundled). Consensus first overrode this to Script Crash per Codebook Section 5 strict precedence #1, because G_BASE.score raises an unhandled AttributeError on self.config.prior when a config omits prior. Corrected back to Retrain/Data on 2026-12-24 after a pre-submission review: the shipped config.yaml runs only the lira, rmia, and base attacks, so the documented command never reaches G_BASE.score and does not crash out of the box, and the ledger notes of the four RECLAIM runs record no patch around config.prior. The correction was made by the authors after reconciliation, without a second rating; it restores the label both pre-consensus sheets gave."
+    "note": "Both pre-consensus sheets (Primary Audit and Rater A) recorded Retrain/Data (5/6 benchmark graph datasets unbundled). Consensus first overrode this to Script Crash per Codebook Section 5 strict precedence #1, because G_BASE.score raises an unhandled AttributeError on self.config.prior when a config omits prior. Corrected back to Retrain/Data on 2026-12-24 after a pre-submission review: the shipped config.yaml runs only the lira, rmia, and base attacks, so the documented command never reaches G_BASE.score and does not crash out of the box, and the ledger notes of the four RECLAIM runs record no patch around config.prior. On 2026-12-25, forward_fidelity was additionally downgraded from Moderate to Minor after a pre-posting self-audit: RMIA.run_attack leaving p_z unaveraged of shape (K, num_z) is a monotone transformation of ratio_x(x) independent of target node x, making it mathematically rank-invariant on every ROC metric reported in the paper (Theorem 2; 0.00% AUC difference vs. BASE across 6/6 datasets in Table 1), while G_BASE.score reading missing self.config.prior sits off the shipped config.yaml path. Both post-reconciliation corrections were made by the authors without a second rating."
   },
   "C-03": {
     "forward_fidelity": "Moderate",
@@ -30,7 +37,17 @@
   },
   "C-09": {
     "forward_fidelity": "Conforming",
-    "note": "Pre-consensus disagreement on forward_fidelity (Primary Audit: Conforming; Rater A: Moderate). Reconciled to Conforming per Codebook Section 2(d) and Section 3: analysis_optimization.py reproduces 33/33 Table 1 cells within 0.37% (benign 45-byte metadata offset), and Appendix C Eq. (14)'s c_out^2 MAC error belongs strictly under Dimension 2 (reverse_drift = Yes), not forward code fidelity."
+    "note": "Pre-consensus disagreement on forward_fidelity (Primary Audit: Conforming; Rater A: Moderate). Reconciled to Conforming per Codebook Section 2(d) and Section 3: analysis_optimization.py reproduces 33/33 Table 1 cells within 0.37% (unzeroed layers[0] tile_buffer_size Buf_1 in FusedBlock.memory_usage:257 vs. Eq. 11), and Appendix C Eq. (14)'s c_out^2 MAC error belongs strictly under Dimension 2 (reverse_drift = Yes), not forward code fidelity."
+  },
+  "C-11": {
+    "forward_fidelity": "Minor",
+    "corrected_after_review": {
+      "field": "forward_fidelity",
+      "consensus_label": "Moderate",
+      "final_label": "Minor",
+      "date": "2026-12-25"
+    },
+    "note": "Both pre-consensus sheets (Primary Audit and Rater A) recorded Moderate. Downgraded from Moderate to Minor on 2026-12-25 following author clarification from Anna Van Elst (and follow-up commit 0dafb64) independently verified against pinned commit 474023f and arXiv:2505.17836v8: (1) run_experiments.py:45-56 loads data/graph_0.pkl (105 nodes) and overwrites n = len(data), so configs/exp14.yaml's n: 100 and graph: 2D Grid are unused template fields; (2) MeanEstimate.update_mean keeps synchronous Algorithm 2 iterates Z(t) and the final iterate exact, with the in-place write to historical_z[t - 1] affecting only post-hoc logged intermediate states (t < T - 1) in run_experiments.py:155-158; and (3) at n = 500, k = 4, seed = 42, src/graph.py's p = 0.4 reproduces Section 3.2's reported c = 3.31e-4 (3.3104e-4 vs. 1.4762e-4 at p = 0.2), confirming p = 0.2 is a manuscript parameter typo. The post-feedback downgrade was made by the authors without a second rating."
   },
   "C-12": {
     "replay_barrier": "None",

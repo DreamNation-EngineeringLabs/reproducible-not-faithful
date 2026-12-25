@@ -40,7 +40,7 @@ def test_c15_gaffgsus_witness() -> None:
     assert concats_context_and_target
 
     # Deterministic PSNR sensitivity witness mirroring ModelWrapper.test_step concatenation:
-    # 1 context view + 1 target view concatenated; perturbing ONLY context GT shifts reported PSNR by -12.57 dB
+    # 1 context view + 1 target view concatenated; perturbing ONLY context GT shifts reported PSNR by -11.86 dB
     ctx_gt = torch.full((1, 3, 16, 16), 0.5)
     tgt_gt = torch.full((1, 3, 16, 16), 0.5)
     pred_ctx = ctx_gt + 0.03

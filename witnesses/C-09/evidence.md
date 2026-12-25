@@ -43,7 +43,7 @@
 
 - **F1 (Conforming Analytical Profiler Reproducing `33/33` Table 1 Cells Within `0.37%`):**
   - **Pinned Permalink:** [`analysis_optimization.py#L24-L52`](https://github.com/TinyPART/msf-CNN/blob/fd74a7c8f5d8c33c534904c6bd754805e026d36a/analysis_optimization.py#L24-L52) and [`analysis/building_blocks.py#L255-L267`](https://github.com/TinyPART/msf-CNN/blob/fd74a7c8f5d8c33c534904c6bd754805e026d36a/analysis/building_blocks.py#L255-L267)
-  - **Symbol & Line Range:** `FusedBlock.memory_usage` (`analysis/building_blocks.py:255-267`) tracks `45`-byte tile header/buffer metadata relative to Eq. (11) (`block.memory_usage = 2957` vs. `2912` on a 2-layer test block, `diff = 45` bytes), yielding `<= 0.37%` maximum relative deviation across all `33/33` Table 1 entries.
+  - **Symbol & Line Range:** `FusedBlock.memory_usage` (`analysis/building_blocks.py:255-267`) sums `l.buffer_memory_usage` across all layers including `layers[0]` (`tile_buffer_size = k_1 * t_1 * c_in`, rather than Eq. (11)'s `Buf_1 = 0`), yielding a `45`-byte offset on a `k_1=3, t_1=5, c_in=3` 2-layer test block (`2957` vs. `2912`) and `<= 0.37%` maximum relative deviation across all `33/33` Table 1 entries.
 
 - **F2 (Valid Code for Reverse Manuscript Drift — Exact `c_in * k^2 * out_ch` MAC Formula):**
   - **Pinned Permalink:** [`analysis/building_blocks.py#L116-L144`](https://github.com/TinyPART/msf-CNN/blob/fd74a7c8f5d8c33c534904c6bd754805e026d36a/analysis/building_blocks.py#L116-L144) and [`analysis/building_blocks.py#L274-L300`](https://github.com/TinyPART/msf-CNN/blob/fd74a7c8f5d8c33c534904c6bd754805e026d36a/analysis/building_blocks.py#L274-L300)
@@ -64,16 +64,16 @@
 2. `FusedBlock.total_fusion_mac` evaluates `ConvLayer.forward` (`143`), where `MAC_per_element = c_in * k^2` (`F2`), matching all `33/33` Table 1 numbers within `0.37%` (`F1`).
 
 ## 4. Innocent-Explanation Check
-1. **Mathematical / Framework Equivalence:** For any convolutional layer with $c_{\text{in}} \neq c_{\text{out}}$, Appendix C Eq. (14)'s $H_{\text{out}}W_{\text{out}}k^2 c_{\text{out}}^2$ is strictly non-equivalent to true MACs $H_{\text{out}}W_{\text{out}}k^2 c_{\text{in}} c_{\text{out}}$ (differing by factor $c_{\text{out}}/c_{\text{in}}$). Conversely, the `45`-byte buffer offset between `FusedBlock.memory_usage` and Eq. (11) produces `<= 0.37%` difference across Table 1, falling cleanly under `CODEBOOK.md` Section 2(d) numerical/metadata tolerance.
+1. **Mathematical / Framework Equivalence:** For any convolutional layer with $c_{\text{in}} \neq c_{\text{out}}$, Appendix C Eq. (14)'s $H_{\text{out}}W_{\text{out}}k^2 c_{\text{out}}^2$ is strictly non-equivalent to true MACs $H_{\text{out}}W_{\text{out}}k^2 c_{\text{in}} c_{\text{out}}$ (differing by factor $c_{\text{out}}/c_{\text{in}}$). Conversely, including `layers[0].tile_buffer_size` (`Buf_1 = k_1 * t_1 * c_in`) inside `FusedBlock.memory_usage:257` produces `<= 0.37%` difference across Table 1, falling cleanly under `CODEBOOK.md` Section 2(d) numerical tolerance.
 2. **Appendix / Footnote / Config Disclosure:** Appendix C explicitly prints Eq. (13) with $c_{\text{out}}$ and Eq. (14) with a second $c_{\text{out}}$ factor.
 3. **Wrapper / Helper-Only Misuse:** Not applicable; forward code is conforming on the primary `analysis_optimization.py` path.
 
 ## 5. Three-Level Evidentiary Separation
 - **(a) Deterministic Code Breach:**
-  - **Forward Code:** None (`Conforming Forward Code` — `analysis_optimization.py` reproduces `33/33` Table 1 cells within `0.37%`, with a benign `45`-byte struct header offset vs. Eq. (11)).
+  - **Forward Code:** None (`Conforming Forward Code` — `analysis_optimization.py` reproduces `33/33` Table 1 cells within `0.37%`, with unzeroed `layers[0]` `Buf_1 = k_1 * t_1 * c_in` in `FusedBlock.memory_usage:257` vs. Eq. (11)).
   - **Reverse Manuscript Drift:** Appendix C Eq. (14) multiplies $O^{\text{tile}}$ (already containing $c_{\text{out}}$) by $c_{\text{out}}$ again instead of $c_{\text{in}}$, whereas `ConvLayer.forward_common:117` and `FusedBlock.total_fusion_mac:294` implement valid $H_{\text{out}}W_{\text{out}}k^2 c_{\text{in}} c_{\text{out}}$.
 - **(b) Measured Invariant / Sensitivity Witness:**
   - Running `analysis_optimization.py` across Table 1 matches `33/33` cells with max relative diff `0.00367` (`0.37%`).
-  - On a single $16 \times 16 \times 3 \to 8$ ($k=3$, stride `1`, pad `0`) layer, literal Eq. (14) evaluates to $147{,}456$ MACs whereas `ConvLayer.forward_common` / `FusedBlock.total_fusion_mac` computes exact $55{,}296$ MACs (ratio $8/3 = 2.67\times$, $+166.7\%$ relative error in Eq. (14)).
+  - On a single $18 \times 18 \times 3 \to 16 \times 16 \times 8$ ($k=3$, stride `1`, pad `0`) layer, literal Eq. (14) evaluates to $147{,}456$ MACs whereas `ConvLayer.forward_common` / `FusedBlock.total_fusion_mac` computes exact $55{,}296$ MACs (ratio $8/3 = 2.67\times$, $+166.7\%$ relative error in Eq. (14)).
 - **(c) Counterfactual Table-1 Status:**
   - **Replay Barrier: `None`.** Executes end-to-end on CPU in `< 2 s`. *Reverse-drift note:* A clean-room re-implementation written solely from Appendix C Eqs. (13)–(14) *could inherit* the $c_{\text{out}}^2$ MAC complexity bug.

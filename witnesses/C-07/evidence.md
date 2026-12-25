@@ -24,7 +24,7 @@
 - Audited PDF SHA-256: `5fdeb09eafbe6d37fd687665186c7637356bafc9983979df5f4de7dd92a6d16e` (`2511.00119v1`, `34` pages)
 
 - **O1 ($L_1$ Sparsity Regularization on First Linear Layer Weights $W_1$):**
-  - **Location:** Section 3.1 (*RNA Encoder*), PDF **p. 4**.
+  - **Location:** Section 3.1 (*GeneFlow Architecture*), PDF **p. 4**.
   - **Verbatim Quote (p. 4):**
     > "where $\lambda = 0.001$ is a regularization parameter and $W_1$ represents the weights of the first layer in the encoder, encouraging sparsity in gene utilization."
 
@@ -71,10 +71,10 @@
 ```
 
 - **F2 (`RectifiedFlow.sample_path` Drops $d\epsilon_t/dt$ From Eq. (9) and Leaves `noise_schedule(t)` $\in [0.002, 80]$ Unused in $x_t$):**
-  - **Pinned Permalink:** [`rectified/rectified_flow.py#L28-L39`](https://github.com/wangmengbo/GeneFlow/blob/77064e6bed3ae1c1e9cc50c53d86ce0674656fa0/rectified/rectified_flow.py#L28-L39) and [`rectified/rectified_flow.py#L85-L98`](https://github.com/wangmengbo/GeneFlow/blob/77064e6bed3ae1c1e9cc50c53d86ce0674656fa0/rectified/rectified_flow.py#L85-L98)
-  - **Symbol & Line Range:** GeneFlow p. 5 explicitly specifies $\sigma = 0.05$ for $\epsilon_t = (1-t)\sigma z$ in Eq. (8), so `noise_level = (1 - t_expanded) * 0.05` matches Eq. (8). However, `self.noise_schedule(t)` (`sigma_min = 0.002`, `sigma_max = 80.0`, line 39) is returned as `"sigma_t"` without affecting `x_t`, and `velocity` (line 82) omits the $-\frac{d\epsilon_t}{dt}$ term printed in Eq. (9) (note Eq. (9) itself also prints $-\frac{d\epsilon_t}{dt}$ instead of $+\frac{d\epsilon_t}{dt}$ given $+\epsilon_t$ in Eq. (8)).
+  - **Pinned Permalink:** [`rectified/rectified_flow.py#L28-L39`](https://github.com/wangmengbo/GeneFlow/blob/77064e6bed3ae1c1e9cc50c53d86ce0674656fa0/rectified/rectified_flow.py#L28-L39) and [`rectified/rectified_flow.py#L83-L96`](https://github.com/wangmengbo/GeneFlow/blob/77064e6bed3ae1c1e9cc50c53d86ce0674656fa0/rectified/rectified_flow.py#L83-L96)
+  - **Symbol & Line Range:** GeneFlow p. 5 explicitly specifies $\sigma = 0.05$ for $\epsilon_t = (1-t)\sigma z$ in Eq. (8), so `noise_level = (1 - t_expanded) * 0.05` (line 83) matches Eq. (8). However, `self.noise_schedule(t)` (`sigma_min = 0.002`, `sigma_max = 80.0`, line 39) is returned as `"sigma_t"` without affecting `x_t`, and `velocity` (line 89) omits the $-\frac{d\epsilon_t}{dt}$ term printed in Eq. (9) (note Eq. (9) itself also prints $-\frac{d\epsilon_t}{dt}$ instead of $+\frac{d\epsilon_t}{dt}$ given $+\epsilon_t$ in Eq. (8)). *(Post-publication notes: in GitHub Issue `#3` on 2026-03-13, co-author `shouryaverma` disclosed omitting the `d(eps_t)/dt` velocity term by default due to mixed dataset results; in Issue `#2` on 2026-08-01, pretrained checkpoints were uploaded to Hugging Face, though `rectified_generate.py:27` still fails importing missing `rectified_utils`.)*
 ```python
-# rectified/rectified_flow.py:85-98
+# rectified/rectified_flow.py:83-96
         noise_level = (1 - t_expanded) * 0.05
         stochastic_noise = torch.randn_like(x_1) * noise_level
         x_t = x_t + stochastic_noise
@@ -84,6 +84,7 @@
         return {
             "x_t": x_t,
             "velocity": velocity,
+            "noise": noise,
             "sigma_t": self.noise_schedule(t_expanded)
         }
 ```

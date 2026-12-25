@@ -37,7 +37,7 @@ Assign **`Major`** when an active, documented execution path unequivocally viola
 ### `Moderate Forward Drift` (`Moderate`)
 Assign **`Moderate`** when there is no unequivocal primary-path M1–M3 breach, **yet** active code introduces substantive methodological, architectural, or protocol drift that alters quantitative behavior—specifically any of:
 
-1. **Algorithmic / Loss / Architectural Drift:** Undisclosed changes to loss terms, clamping bounds, normalization factors, update ordering (e.g., asynchronous in-place vs. synchronous state updates), smoothing/centering terms, or model layer/width structure that alter optimization dynamics or estimator behavior while keeping the core algorithm recognizable.
+1. **Algorithmic / Loss / Architectural Drift:** Undisclosed changes to loss terms, clamping bounds, normalization factors, update ordering, smoothing/centering terms, or model layer/width structure that alter optimization dynamics or estimator behavior while keeping the core algorithm recognizable.
 2. **Ambiguous-Provenance Training Defect:** A severe defect in a shipped training entrypoint (e.g., indenting `loss.backward()` / `optimizer.step()` outside the mini-batch loop or hardcoding a module scalar that ignores its config argument) where released pretrained checkpoints exhibit parameter values incompatible with the buggy script, leaving ambiguity over whether the published tables were produced by that script.
 3. **Auxiliary / Diagnostic-Only Leakage:** Test-label leakage confined strictly to an auxiliary or diagnostic reference script (e.g., using `(val_acc, test_acc)` as an exact-tie breaker for an oracle upper bound excluded from deployable-baseline claims) rather than the primary proposed method's training or evaluation loop.
 

@@ -29,7 +29,7 @@
     > "The multi-band feature map $\operatorname{Spec}(X)$ from Eq. (12) is first sliced along the time axis into $N = \lfloor T/w \rfloor$ non-overlapping segments of length $w$, yielding a patch array of shape $\mathbb{R}^{N \times w}$ for each signal. In the next step, the FFT is applied to each patch to capture its frequency components. The energy of each patch in the frequency domain is then computed, which serves as an indicator of its importance."
 
 - **O2 (Subject-Level Train/Validation/Test Partitioning Preventing Subject Leakage):**
-  - **Location:** Section 2.4 (*Downstream Adaptation*), PDF **p. 8**.
+  - **Location:** Section 3.1 (*Datasets and Training Settings — Downstream Tasks and Evaluation Protocol*), PDF **p. 8**.
   - **Verbatim Quote (p. 8):**
     > "Each benchmark is split by subject into 6:2:2 train/validation/test partitions to prevent subject leakage."
 
@@ -37,8 +37,9 @@
   - **Location:** Section 2.3 (*Patch-level reconstruction loss*), Eq. (14), PDF **p. 7**; Appendix Tables 4 and 5, PDF **p. 16**.
   - **Verbatim Quote (p. 7):**
     > "A deliberately shallow decoder then projects the latent width to $D_{\text{dec}}$, refines it with $L_{\text{dec}}$ vanilla Transformer blocks, and uses a final linear head to reconstruct every element of each patch, yielding $\hat{P} \in \mathbb{R}^{N \times w}$ ... The model is trained to minimise the mean Smooth-L1 discrepancy over only the masked patches: $\mathcal{L} = \frac{1}{|M|}\sum_{n\in M} \operatorname{SmoothL1}(\hat{p}_n, p_n)$ (14)"
-  - **Verbatim Quote (p. 16, Tables 4 & 5):**
+  - **Verbatim Quote (p. 16, Tables 4 & 5, `v1`):**
     > "Decoder embed dim: `256` / Decoder depth / heads: `8 / 8`"
+  - *(Note: `arXiv:2506.10351v4`, the NeurIPS 2025 camera-ready, updated Tables 4–5 to a `[256]` GELU MLP `Reconstruction Head` matching `model.py:173-178`, while keeping Sec. 2.3 prose on $L_{\text{dec}}$ Transformer blocks and Eq. (14) `SmoothL1` unchanged.)*
 
 ## 2. Pinned Code Coordinates
 
@@ -97,7 +98,7 @@
 
 ## 4. Innocent-Explanation Check
 1. **Mathematical / Framework Equivalence:** Taking `rfft` along the token-index axis `dim=2` of `[B, D, L]` and stretching `L//2 + 1` frequency bins back to `L` via linear interpolation maps low-frequency bin magnitudes onto the left half of the sequence and high-frequency bin magnitudes onto the right half—an index-coordinate artifact unrelated to per-patch wavelet spectral energy in Algorithm 1. `F.mse_loss` and `F.smooth_l1_loss` are non-equivalent objectives, and an MLP `ReconstructionHead` lacks the 8-layer Transformer decoder blocks of Tables 4–5.
-2. **Appendix / Footnote / Config Disclosure:** Exclusion #2 requires explicit disclosure in the audited manuscript itself. Section 2.4 (p. 8) of `arXiv:2506.10351v1` (and `v4`) explicitly claims *"split by subject into 6:2:2 train/validation/test partitions to prevent subject leakage"*, directly contradicting the original Sept 2025 `EMG/epn_finetune.py` split. The later Nov 6, 2026 docstring in `EMG/emg_downstream_prep.py:14-19` (added for the TPAMI follow-up PhysioWave-T, stating *"test users are seen in training (user-dependent)"*) postdates both the audited NeurIPS 2025 paper and RECLAIM's Sept 2026 runs, so it does **not** trigger Exclusion #2.
+2. **Appendix / Footnote / Config Disclosure:** Exclusion #2 requires explicit disclosure in the audited manuscript itself. Section 3.1 (p. 8) of `arXiv:2506.10351v1` (and `v4`) explicitly claims *"split by subject into 6:2:2 train/validation/test partitions to prevent subject leakage"*, directly contradicting the original Sept 2025 `EMG/epn_finetune.py` split. The later Nov 6, 2026 docstring in `EMG/emg_downstream_prep.py:14-19` (added for the TPAMI follow-up PhysioWave-T, stating *"test users are seen in training (user-dependent)"*) postdates both the audited NeurIPS 2025 paper and RECLAIM's Sept 2026 runs, so it does **not** trigger Exclusion #2.
 3. **Wrapper / Helper-Only Misuse:** All three discrepancies reside directly in the top-level `pretrain.py`, `BERTWaveletTransformer.forward_pretrain`, and original Sept 2025 `EMG/epn_finetune.py` script.
 
 ## 5. Three-Level Evidentiary Separation

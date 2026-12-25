@@ -14,11 +14,13 @@
 
 <!-- CLASSIFICATION_START -->
 ## Audit Classification
-- **Forward Code Fidelity:** `Moderate Forward Drift`
+- **Forward Code Fidelity:** `Minor Configuration Drift` *(post-review downgrade from `Moderate Forward Drift` on 2026-12-25; see note below)*
 - **Reverse Manuscript Drift:** `No`
 - **Counterfactual Replay Barrier (1-GPU / 2-h Budget):** `Retrain/Data`
-- **Structural Modes:** `Mode A (Unstated Objectives/Config)`
+- **Structural Modes:** *(Minor / off-config defect and rank-invariant baseline implementation note)*
 <!-- CLASSIFICATION_END -->
+
+> **Post-Review Downgrade (2026-12-25):** On re-audit against `arXiv:2505.24089v1` Theorem 2 and `config.yaml`, `RMIA.run_attack` leaving `p_z` unaveraged of shape `(K, num_z)` is **mathematically rank-invariant** on every ROC metric reported in the paper (`AUC`, `TPR@FPR`) because `ratio_z` does not depend on target node `x` (confirmed by `0.00%` AUC difference between online RMIA and BASE on `6/6` datasets in Table 1). The remaining real bug — `G_BASE.score` reading missing `self.config.prior` instead of `self.prior` — is absent from shipped `config.yaml` (though active when `G_BASE` is enabled via `mia_audit.py:168`). `C-02` was therefore downgraded from `Moderate` to `Minor`.
 
 ## 1. Manuscript Obligation
 - Audited PDF SHA-256: `6fd528577a5d9565010ed879e1f8e2e1ca68d174cd516d524195f6010585f49b` (`2505.24089v1`, `24` pages)
@@ -63,9 +65,9 @@
         return score.sigmoid()
 ```
 
-- **F2 (`RMIA.run_attack` Leaves `p_z` Unaveraged of Shape `(K, num_z)` and Omits `interp_param` Smoothing):**
+- **F2 (`RMIA.run_attack` Leaves `p_z` Unaveraged of Shape `(K, num_z)` — Rank-Invariant on ROC Metrics):**
   - **Pinned Permalink:** [`src/attacks.py#L1130-L1167`](https://github.com/MarcusLassila/MIA-audit-GNN/blob/03d044b5785362280987c643c32e4243594f3a7f/src/attacks.py#L1130-L1167)
-  - **Symbol & Line Range:** `RMIA.run_attack` (`src/attacks.py:1138-1166`). While `p_x` is averaged across shadow models (`p_x.mean(dim=1)`) and smoothed in offline mode via `self.interp_param` (lines 1139–1145), `p_z` remains unaveraged with shape `(K, num_z)` (lines 1159–1160) and receives no `interp_param` adjustment, making `ratio_z = p_z_target / p_z` a 2D `(K, num_z)` tensor that averages across `K * num_z` model-sample pairs instead of `num_z` reference samples.
+  - **Symbol & Line Range:** `RMIA.run_attack` (`src/attacks.py:1138-1166`). While `p_x` is averaged across shadow models (`p_x.mean(dim=1)`), `p_z` remains unaveraged with shape `(K, num_z)` (lines 1159–1160), so `score(x) = (ratio_x(x) > ratio_z * gamma).float().mean()`. Because `ratio_z` is independent of target node `x`, this empirical CDF is a **monotone non-decreasing transformation of `ratio_x(x)`** and therefore preserves ROC rankings (modulo tie-breaking) per the paper's Theorem 2 — consistent with Table 1 showing identical online RMIA and BASE AUCs on `6/6` datasets.
 ```python
 # src/attacks.py:1139-1167
         if self.offline:
@@ -99,7 +101,7 @@
 5. `RMIA.run_attack` (`src/attacks.py:1126-1167`) computes `p_z` without `mean(dim=0)` and without `self.interp_param`.
 
 ## 4. Innocent-Explanation Check
-1. **Mathematical / Framework Equivalence:** Reading `self.config.prior` instead of `self.prior` is not equivalent to setting `self.prior = 0.5`: when `config.prior` is absent (as in `default_parameters.yaml` and `config.yaml`), `G_BASE.__init__` explicitly prints `'No prior specified. Using default value 0.5'` yet `G_BASE.score` raises `AttributeError` on `self.config.prior`; and when an instance override `attacker.prior = p` is applied, `score()` ignores it. Similarly, in `RMIA.run_attack`, leaving `p_z` unaveraged of shape `(K, num_z)` does *not* equal averaging shadow-model posteriors `p(z) = (1/K) sum_k p_k(z)` as defined by Eq. (18) and implemented for `p_x` on lines 1142–1145: by Jensen's inequality / threshold comparison across individual shadow models rather than their mean, `(x > p_z_target / p_z * gamma).mean()` diverges from `(x > p_z_target / p_z.mean(dim=0) * gamma).mean()`.
+1. **Mathematical / Framework Equivalence:** Reading `self.config.prior` instead of `self.prior` is a real bug when `G_BASE` is enabled without `config.prior` (as in `default_parameters.yaml`), causing `AttributeError` and ignoring `attacker.prior` overrides; however, `G_BASE` is not in the shipped `config.yaml` attack list. By contrast, in the `RMIA` baseline (`src/attacks.py:1159-1166`), leaving `p_z` unaveraged `(K, num_z)` yields a monotone function of `ratio_x(x)` independent of `x`, preserving ROC ranking modulo ties on every reported metric (Theorem 2).
 2. **Appendix / Footnote / Config Disclosure:** Neither Appendix A nor Appendix E discloses omitting `mean(dim=0)` or `interp_param` on `p_z` in RMIA, nor do `default_parameters.yaml` or `config.yaml` supply `prior`.
 3. **Wrapper / Helper-Only Misuse:** Both `G_BASE` and `RMIA` are invoked directly by `MembershipInferenceAudit.get_attacker` (`src/mia_audit.py:167-175`).
 

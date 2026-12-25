@@ -63,7 +63,7 @@
       "paper_url": "https://arxiv.org/abs/2505.24089",
       "code_url": "https://github.com/MarcusLassila/MIA-audit-GNN",
       "target": "membership-inference AUC on Cora GCN = ~82.45% AUC (paper Table 1; matching/exceeding RMIA at lower cost) on Cora dataset, 2-layer GCN target, online BASE attack, point estimate",
-      "stage1_forward_fidelity": "moderate_drift",
+      "stage1_forward_fidelity": "minor_drift",
       "stage1_reverse_drift": false,
       "stage1_replay_barrier": "retrain_or_data"
     },
@@ -216,7 +216,7 @@
       "paper_url": "https://arxiv.org/pdf/2505.17836",
       "code_url": "https://github.com/anna-vanelst/robust-gossip",
       "target": "Average normalized absolute error |Rk(t) - rk| / n across all nodes = ~0.05 on GoRank estimate at iteration t=80000, averaged over 100 trials on 2D Grid graph, point estimate",
-      "stage1_forward_fidelity": "moderate_drift",
+      "stage1_forward_fidelity": "minor_drift",
       "stage1_reverse_drift": false,
       "stage1_replay_barrier": "none"
     },

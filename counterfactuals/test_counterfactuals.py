@@ -1,4 +1,4 @@
-"""Offline CPU verification tests for the counterfactuals (3 CPU cases: C-10, C-11, C-13; logged GPU records: C-08, C-14)."""
+"""Offline CPU verification tests for the counterfactuals (2 CPU cases: C-10, C-13; logged GPU records: C-08, C-14)."""
 
 from __future__ import annotations
 
@@ -49,10 +49,6 @@ def _verify_manifest(manifest_path: Path, base_dir: Path) -> None:
 
 def test_c10_counterfactual_manifest() -> None:
     _verify_manifest(REPO_ROOT / "witnesses/C-10/fixtures/MANIFEST.json", REPO_ROOT / "witnesses/C-10/fixtures")
-
-
-def test_c11_counterfactual_manifest() -> None:
-    _verify_manifest(CF_DIR / "C-11/fixtures/MANIFEST.json", CF_DIR / "C-11/fixtures")
 
 
 def test_c08_external_gpu_counterfactual_record() -> None:
@@ -124,7 +120,7 @@ def test_cpu_counterfactuals_end_to_end() -> None:
     update = os.environ.get("UPDATE_COUNTERFACTUALS") == "1"
     summary = build_summary(write_outputs=update)
 
-    assert summary["active_cpu_counterfactual_cases"] == ["C-10", "C-11", "C-13"]
+    assert summary["active_cpu_counterfactual_cases"] == ["C-10", "C-13"]
     assert [x["case_id"] for x in summary["gpu_major_counterfactual_cases"]] == ["C-08", "C-14"]
 
     # C-10 invariants: chained fancy indexing leaves 0 NaNs & locks n_comp=2; np.ix_ masks >0 & unlocks CV
@@ -134,17 +130,6 @@ def test_cpu_counterfactuals_end_to_end() -> None:
     assert c10_orig_diag["selected_n_comp_counts"] == {"2": 10}
     assert c10_patch_diag["cv_masked_nan_count_min"] > 0
     assert c10_patch_diag["selected_n_comp_counts"] != {"2": 10}
-
-    # C-11 4-way factorial ablation invariants
-    c11 = summary["cases"]["C-11"]
-    assert set(c11["variants"].keys()) == {"original", "sync_only", "config_only", "full"}
-    assert set(c11["paired_deltas_vs_original"].keys()) == {"sync_only", "config_only", "full"}
-    mut = c11["prev_buffer_mutation_diagnostic"]
-    assert mut["original"]["mean"] > 100.0
-    assert mut["config_only"]["mean"] > 100.0
-    assert mut["sync_only"]["mean"] == 0.0 and mut["sync_only"]["max"] == 0.0
-    assert mut["full"]["mean"] == 0.0 and mut["full"]["max"] == 0.0
-    assert c11["variants"]["full"]["summary"]["graph_connectivity"]["mean"] < c11["variants"]["original"]["summary"]["graph_connectivity"]["mean"]
 
     # C-13 invariants
     c13_sat = summary["cases"]["C-13"]["sweep_comparison"][-1]

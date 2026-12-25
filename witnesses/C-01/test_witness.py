@@ -54,10 +54,11 @@ def test_c01_tami_witness() -> None:
     assert uv_norm > 0.0
     assert vu_norm == 0.0
 
-    # F3: evaluate_link_prediction.py evaluates val_data twice pre-test (eval_neg + new_node_val_data/val loop)
+    # F3: evaluate_link_prediction.py uncomments pre-test val_data + new_node_val_data evaluation
+    # (commented out in train_link_prediction.py:423-444) guarded to non-node-memory models (TRC decoder edge memory).
     eval_src = (FIXTURES / "evaluate_link_prediction.py").read_text(encoding="utf-8")
-    val_eval_calls = eval_src.count("evaluate_data=val_data")
-    assert val_eval_calls >= 1 and "reload_memory_bank" in eval_src
+    assert "if args.model_name not in ['JODIE', 'DyRep', 'TGN']:" in eval_src
+    assert "evaluate_data=val_data" in eval_src and "evaluate_data=new_node_val_data" in eval_src
 
     # F4: load_configs.py omits Table 3 component ablation flags
     cfg_tree = ast.parse((FIXTURES / "utils/load_configs.py").read_text(encoding="utf-8"))

@@ -1,7 +1,8 @@
 {
-  "exp14_yaml_data_n": 100,
+  "exp14_yaml_unused_template_data_n": 100,
   "historical_z0_max_in_place_shift": 10.0,
+  "historical_z_t_matches_sync_reference": true,
   "historical_z_t_minus_1_mutated_in_place": true,
-  "watts_strogatz_coded_p04_connectivity": 0.002125,
-  "watts_strogatz_paper_p02_connectivity": 0.001203
+  "watts_strogatz_n500_p02_connectivity": 0.000148,
+  "watts_strogatz_n500_p04_connectivity": 0.000331
 }

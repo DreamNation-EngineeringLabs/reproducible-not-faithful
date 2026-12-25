@@ -31,7 +31,7 @@ def test_c09_msf_cnn_witness() -> None:
         stubs={"analysis": analysis_pkg, "analysis.building_blocks": bb_mod},
     )
 
-    # F1 (Forward Conforming + benign 45-byte struct header offset vs Eq. 11) &
+    # F1 (Forward Conforming + benign unzeroed layers[0] tile_buffer_size Buf_1 vs Eq. 11) &
     # R1 (Reverse Manuscript Drift in App. C Eq. 14 MACs: c_out^2 vs actual c_in * c_out)
     c_in = 3
     c_out = 8

@@ -109,7 +109,7 @@ n_trans = 2
 
 ## 4. Innocent-Explanation Check
 1. **Mathematical / Framework Equivalence:** Clamping `sum_radii <= 1.5` is non-equivalent to Eq. (1): for `rs = 7.0` or `8.5` on unit-norm centered embeddings, `2 * radii` can exceed `1.5`, so clamping `sum_radii` truncates both the neighbor cutoff and the denominator of `(1 - d / sum_radii)^2`. Likewise, $3\times 3$ convolution with `padding=2` changes receptive field and feature spatial dimensions compared to $1\times 1$ with `padding=2`, and dividing $\operatorname{Tr}(\Lambda_i)$ by batch size $b$ (Eq. 1) vs. $m = \min(D, n_{\text{views}})$ (Algorithm 1/code) shrinks radii as $b^{-1/2}$ when $b = 1024$.
-2. **Appendix / Footnote / Config Disclosure:** Neither Section 3.1 nor Appendix D/K discloses clamping `sum_radii` to `[1e-3, 1.5]` or changing CIFAR-10's projection head to `[2048, 256]` and conv1 to `3x3`.
+2. **Appendix / Footnote / Config Disclosure:** Neither Section 3.1 nor Appendix D/K discloses clamping `sum_radii` to `[1e-3, 1.5]` or changing CIFAR-10's conv1 to `3x3` (note that `arXiv:2506.13717v1`'s Appendix hyperparameter table already prints `[2048, 256]`, internally contradicting Sec. 3.2.2 prose `[2048, 128]`; `v2` later fixed Eq. (1) from `/b` to `/m`).
 3. **Wrapper / Helper-Only Misuse:** All four coordinates lie on the documented `pretrain.py` + `default_config_cifar10.ini` / `examples/imagenet100_8views/config.ini` training path.
 
 ## 5. Three-Level Evidentiary Separation

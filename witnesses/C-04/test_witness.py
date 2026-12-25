@@ -82,39 +82,15 @@ def test_c04_ulot_witness() -> None:
     hardcoded_a = float(ml.a.item())
     assert hardcoded_a == 10.0
 
-    # F3: ULOT_net runs 1 (first_GMN_layer) + num_layers (GMN_layer repeated) -> 6 passes for num_layers=5
-    net = arch.ULOT_net(in_channels=4, hidden_channels=8, hidden_channels_message=8, out_channels=4, num_layers=5)
-    gmn_calls = 0
+    # F3: Verify w_loss and gw_loss divide cost matrices by 10 * mean, and note that ULOT_net's 6th GMN_layer
+    # call computes self.match on x^(5) BEFORE self.tail (so P uses exact 5 embedding layers, discarding x^(6)).
+    losses_mod = import_fixture_module(FIXTURES / "ulot/losses.py", "c04_losses", stubs=stubs)
+    losses_src = (FIXTURES / "ulot/losses.py").read_text(encoding="utf-8")
+    gw_normalizes_by_10_mean = "C1 = C1 / (10 * mean1)" in losses_src and "C2 = C2 / (10 * mean2)" in losses_src
+    assert gw_normalizes_by_10_mean
 
-    def _count_hook(_mod, _inp, _out):
-        nonlocal gmn_calls
-        gmn_calls += 1
-
-    h1 = net.first_GMN_layer.register_forward_hook(_count_hook)
-    h2 = net.GMN_layer.register_forward_hook(_count_hook)
     x1 = torch.randn(3, 4)
     x2 = torch.randn(3, 4)
-    edge = torch.zeros((2, 2), dtype=torch.long)
-    b = torch.zeros(3, dtype=torch.long)
-    rho = torch.ones((3, 1))
-    alpha = torch.full((3, 1), 0.5)
-    net(x1, x2, edge, edge, b, b, rho, rho, alpha, alpha)
-    h1.remove()
-    h2.remove()
-    assert gmn_calls == 6
-
-    # F4 & R1 (Eq. 12 reverse drift): Import real ulot/losses.py
-    losses_mod = import_fixture_module(FIXTURES / "ulot/losses.py", "c04_losses", stubs=stubs)
-    # Check Eq. 12 diag(v) right-multiplication vs paper Eq. 12 left-multiplication
-    C = torch.tensor([[1.0, 4.0], [2.0, 3.0]])
-    u = torch.tensor([0.5, 2.0])
-    v = torch.tensor([3.0, 0.25])
-    # Code convention in losses/match: (diag(u) @ C) vs Eq. 12 reversed side
-    code_expr = torch.diag(u) @ C @ torch.diag(v)
-    swapped_side_diff = float((torch.diag(u) @ C - C @ torch.diag(u)).abs().max().item())
-    assert swapped_side_diff > 0.0
-
-    # F4: w_loss divides cost matrix M by 10 * mean(M)
     P = torch.full((3, 3), 1.0 / 9.0)
     raw_M = torch.cdist(x1, x2) ** 2
     raw_w = float(torch.sum(raw_M * P).item())
@@ -123,12 +99,29 @@ def test_c04_ulot_witness() -> None:
     expected_scale = float((10.0 * raw_M.mean()).item())
     assert abs(ratio - expected_scale) < 1e-4
 
+    # R1 (Eq. 12 reverse drift): matching_layer.forward succeeds on asymmetric (n1=5, n2=7) graphs
+    # with valid diag(v1) S1 and S2 diag(v2), whereas literal Eq. 12 reverses dimensions.
+    f1 = torch.randn(5, 4)
+    f2 = torch.randn(7, 4)
+    b1 = torch.zeros(5, dtype=torch.long)
+    b2 = torch.zeros(7, dtype=torch.long)
+    ra1 = torch.ones(5, 4 + 1 + 6)
+    ra2 = torch.ones(7, 4 + 1 + 6)
+    _, _, p_asym, _, _ = ml(f1, f2, b1, b2, ra1, ra2)
+    assert tuple(p_asym.shape) == (1, 5, 7)
+
+    C = torch.tensor([[1.0, 4.0], [2.0, 3.0]])
+    u = torch.tensor([0.5, 2.0])
+    swapped_side_diff = float((torch.diag(u) @ C - C @ torch.diag(u)).abs().max().item())
+    assert swapped_side_diff > 0.0
+
     observed = {
         "dataloader_for_end_line": int(for_end),
         "backward_step_lines_after_loop": sorted(backward_lines),
         "hardcoded_matching_layer_a": hardcoded_a,
-        "gmn_passes_for_num_layers_5": gmn_calls,
+        "gw_loss_normalizes_by_10_mean_C": gw_normalizes_by_10_mean,
         "w_loss_normalization_ratio_matches_10_mean_M": abs(ratio - expected_scale) < 1e-4,
+        "matching_layer_asymmetric_5x7_shape": list(p_asym.shape),
         "swapped_diag_side_max_diff": round(swapped_side_diff, 6),
     }
     assert_witness_output(CASE_DIR, observed)

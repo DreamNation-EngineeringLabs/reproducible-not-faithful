@@ -155,9 +155,9 @@ def test_completed_4tier_kappa_and_adjudicated_n20() -> None:
     assert s1_metrics["replay_barrier"]["cohen_kappa"] == 0.722543
 
     recon = kappa["reconciliation_summary"]
-    assert recon["total_reconciled_cases"] == 9
+    assert recon["total_reconciled_cases"] == 10
     assert recon["disagreement_resolutions"] == ["C-03", "C-04", "C-08", "C-09", "C-18"]
-    assert recon["unanimous_consensus_overrides"] == ["C-02", "C-12", "C-13", "C-15"]
+    assert recon["unanimous_consensus_overrides"] == ["C-02", "C-11", "C-12", "C-13", "C-15"]
 
     adj = json.loads((ROOT / "data/adjudicated_n20.json").read_text(encoding="utf-8"))
     assert adj["adjudication_status"] == "completed_4tier_adjudication"
@@ -171,17 +171,17 @@ def test_completed_4tier_kappa_and_adjudicated_n20() -> None:
         assert r["audit_status"] == "adjudicated_n20"
         assert r["second_rater_ratings"]["Rater A"] == {k: rater_a[cid][k] for k in ENUMS}
     reconciled_ids = {r["id"] for r in repos if "reconciliation_note" in r}
-    assert reconciled_ids == {"C-02", "C-03", "C-04", "C-08", "C-09", "C-12", "C-13", "C-15", "C-18"}
+    assert reconciled_ids == {"C-02", "C-03", "C-04", "C-08", "C-09", "C-11", "C-12", "C-13", "C-15", "C-18"}
 
     assert adj["summary_counts"]["full_n20"] == {
         "n": 20,
-        "forward_fidelity": {"major_violation": 7, "moderate_drift": 11, "minor_drift": 1, "conforming": 1},
+        "forward_fidelity": {"major_violation": 7, "moderate_drift": 9, "minor_drift": 3, "conforming": 1},
         "reverse_drift": {"yes": 4, "no": 16},
         "replay_barrier": {"none": 5, "script_crash": 4, "retrain_or_data": 10, "cache_or_scorer": 1},
     }
     assert adj["summary_counts"]["stratum_1_n16"] == {
         "n": 16,
-        "forward_fidelity": {"major_violation": 5, "moderate_drift": 9, "minor_drift": 1, "conforming": 1},
+        "forward_fidelity": {"major_violation": 5, "moderate_drift": 7, "minor_drift": 3, "conforming": 1},
         "reverse_drift": {"yes": 3, "no": 13},
         "replay_barrier": {"none": 5, "script_crash": 4, "retrain_or_data": 7, "cache_or_scorer": 0},
     }

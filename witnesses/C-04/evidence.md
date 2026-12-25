@@ -17,7 +17,7 @@
 - **Forward Code Fidelity:** `Moderate Forward Drift`
 - **Reverse Manuscript Drift:** `Yes`
 - **Counterfactual Replay Barrier (1-GPU / 2-h Budget):** `None`
-- **Structural Modes:** `Mode A (Unstated Objectives/Config)`, `Mode B (Ghost/Disabled/Mis-Targeted Mechanism)`, `Mode D (Reverse Manuscript Drift)`
+- **Structural Modes:** `Mode A (Unstated Objectives/Config)`, `Mode D (Reverse Manuscript Drift)`
 <!-- CLASSIFICATION_END -->
 
 ## 1. Manuscript Obligation
@@ -73,19 +73,11 @@
         attention2 = torch.softmax(a * C, dim=1)
 ```
 
-- **F3 (`ULOT_net` Executes $1 + 5 = 6$ GMN Passes vs. Table 1 $N = 5$, and `FUGW` Normalizes `C / (10 * mean(C))`):**
-  - **Pinned Permalink:** [`ulot/architectures.py#L197-L250`](https://github.com/smazelet/ULOT/blob/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37/ulot/architectures.py#L197-L250) and [`ulot/losses.py#L52-L53`](https://github.com/smazelet/ULOT/blob/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37/ulot/losses.py#L52-L53)
-  - **Symbol & Line Range:** `ULOT_net.forward` runs `self.first_GMN_layer` plus `for _ in range(self.num_layers): self.GMN_layer(...)` (`1 + 5 = 6` passes for `"num_layers": 5`), and `gw_loss` divides `C1` and `C2` by `10 * mean`.
+- **F3 (Unstated `C / (10 * mean(C))` Loss Normalization in `gw_loss` and `w_loss`; Exact 5-Layer Embeddings Feed `P`):**
+  - **Pinned Permalink:** [`ulot/losses.py#L52-L53`](https://github.com/smazelet/ULOT/blob/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37/ulot/losses.py#L52-L53), [`ulot/losses.py#L101-L114`](https://github.com/smazelet/ULOT/blob/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37/ulot/losses.py#L101-L114), and [`ulot/architectures.py#L234-L250`](https://github.com/smazelet/ULOT/blob/2bd7f5bed4dd3cbaff07eb17f39630d094ec6a37/ulot/architectures.py#L234-L250)
+  - **Symbol & Line Range:** Both `gw_loss` (`ulot/losses.py:52-53`) and `w_loss` (`ulot/losses.py:101,114`) divide cost matrices by `10 * mean` while leaving marginal regularization terms unscaled, altering the effective weights $\alpha$ and $\rho$. *(Dataflow correction: although `ULOT_net.forward` invokes `GMN_layer` a 6th time via `self.first_GMN_layer` + `5 x self.GMN_layer`, on the 6th call `self.match` executes **before** `self.tail`, so the returned transport plan `P` uses exact $N = 5$ node-embedding layers $x^{(5)}$ and discards $x^{(6)}$. The earlier "6 vs. 5 node-embedding layers" claim was retracted on 2026-12-25.)*
 ```python
-# ulot/architectures.py:234-238
-        x1, x2, P, mask1, mask2 = self.first_GMN_layer(
-            x1, x2, edge1, edge2, x1_batch, x2_batch, x1_rho, x2_rho, x1_alpha, x2_alpha
-        )
-        for _ in range(self.num_layers):
-            x1, x2, P, mask1, mask2 = self.GMN_layer(
-```
-```python
-# ulot/losses.py:52-53
+# ulot/losses.py:52-53 (and analogously w_loss at lines 101, 114)
     C1 = C1 / (10 * mean1)
     C2 = C2 / (10 * mean2)
 ```
@@ -109,18 +101,19 @@
 
 ## 4. Innocent-Explanation Check
 1. **Mathematical / Framework Equivalence:** Indentations placing `backward()`/`step()` outside `for graph_pair in dataloader:` cannot be mathematically equivalent to mini-batch SGD/Adam (`1` update/epoch over `256` pairs vs. `~24` batches/epoch over `6,000` training pairs). Hardcoding `self.a = 10.0` (`a^2 = 100`) instead of `temperature_value = 3` (`3^2 = 9`) changes softmax sharpness by `11.1x`. And Eq. (12)'s `S1 @ diag(v1)` is undefined whenever $n_1 \neq n_2$, whereas the code's $\operatorname{diag}(v_1) S_1$ and $S_2 \operatorname{diag}(v_2)$ are dimensionally valid for arbitrary unbalanced graphs.
-2. **Appendix / Footnote / Config Disclosure:** Table 1 (p. 13) lists `N = 5` and `a = 3` (`params_SBM.json` matches), with no mention of `1 + 5 = 6` passes, `a = 10.0`, `C / (10 * mean(C))`, or 1-batch-per-epoch training.
+2. **Appendix / Footnote / Config Disclosure:** Table 1 (p. 13) lists `N = 5` and `a = 3` (`params_SBM.json` matches), with no mention of `a = 10.0`, `C / (10 * mean(C))` (or `M / (10 * mean(M))`), or 1-batch-per-epoch training.
 3. **Wrapper / Helper-Only Misuse:** `run_train.py` is the primary training entrypoint documented in `README.md`.
 4. **Ambiguous-Provenance Training Defect Rationale:** Because the shipped SBM pretrained checkpoint (`results/ULOT/trained_model/*_tem=3_*.pt`) records `match.a = 3.30` (distinct from the pinned code's hardcoded `10.0`) and `in_audit_replayed` succeeded via the released checkpoint/eval scripts, there is genuine ambiguity over whether the published Table/Figure weights were produced by this buggy `train` script or an earlier commit—placing `C-04` in `Moderate Forward Drift` under the ambiguous-provenance training defect rule in `CODEBOOK.md` Section 3.
 
 ## 5. Three-Level Evidentiary Separation
 - **(a) Deterministic Code Breach:**
   - `ulot/utils.py:38-88` performs only 1 optimization step per epoch on the final batch of `dataloader`.
-  - `matching_layer.__init__` ignores `temperature_value` and hardcodes `self.a = 10.0`; `ULOT_net` runs `1 + num_layers = 6` GMN passes; `gw_loss` divides `C1, C2` by `10 * mean`.
+  - `matching_layer.__init__` ignores `temperature_value` and hardcodes `self.a = 10.0`; `gw_loss` and `w_loss` divide cost matrices by `10 * mean` while leaving marginal regularization unscaled. *(The transport plan `P` uses exact 5 node-embedding layers $x^{(5)}$; the 6th call's `message`/`tail` output $x^{(6)}$ is discarded.)*
   - *Reverse Drift:* Eq. (12) swaps `diag(v_1)` and `diag(v_2)` onto the wrong matrix sides relative to valid `ulot/architectures.py:70-71`.
 - **(b) Measured Invariant / Sensitivity Witness:**
   - Running `ulot.utils.train` over a 4-batch DataLoader performs exactly `1` `optimizer.step()` call (`n_batches == 1`) instead of `4`.
-  - Loading the shipped SBM `.pt` checkpoint confirms `first_GMN_layer.match.a == 3.30` while freshly instantiated `ULOT_net(..., intialize_scale=3)` has `match.a == 10.0` and executes `1 + 5 = 6` GMN passes.
+  - Loading the shipped SBM `.pt` checkpoint confirms `first_GMN_layer.match.a == 3.30` while freshly instantiated `ULOT_net(..., intialize_scale=3)` has `match.a == 10.0` (and `w_loss` scales `M` by `1 / (10 * mean(M))`).
   - On asymmetric graph sizes $(n_1, n_2) = (5, 7)$, `matching_layer.forward` produces a valid $(5, 7)$ plan whereas literal Eq. (12) raises a matrix shape mismatch.
+  - *(RECLAIM attribution note: all 4 RECLAIM runs evaluated wall-clock inference speedup of the released checkpoint, skipping `train()` and overwriting `self.a = 10.0` with `3.30`; they are therefore classified **off-target**.)*
 - **(c) Counterfactual Table-1 Status:**
   - **Replay Barrier: `None`.** Both SBM dataset generation (`SBM(10000)`) and `ULOT_net` training/testing run well inside 1 GPU and 2 hours using only released code. *Reverse-drift note:* A clean-room re-implementation written solely from Eq. (12) *could inherit* the swapped `diag(v_k)` matrix dimensions.

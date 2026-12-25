@@ -72,13 +72,18 @@ def test_c03_clamp_witness() -> None:
     imagenet_views = int(ini["DATA"]["n_views"])
     assert imagenet_views == 4
 
-    # F3: BackboneNet uses 3x3 conv1 + [2048, 256] MLP vs stated 1x1 + [2048, 128]
+    # F3: BackboneNet uses 3x3 conv1 + config-driven projection MLP ([2048, 256] in default_config_cifar10.ini)
+    # vs Sec. 3.2.2 prose stating 1x1 + [2048, 128] (note v1 Appendix table already printed [2048, 256]).
+    cifar_ini = configparser.ConfigParser()
+    cifar_ini.read(FIXTURES / "default_configs/default_config_cifar10.ini")
+    cfg_proj_dim = [int(x.strip()) for x in cifar_ini["SSL"]["proj_dim"].strip("[]").split(",")]
+    cfg_proj_out_dim = int(cifar_ini["SSL"]["proj_out_dim"])
     net = models_mod.BackboneNet(
         resnet_type="resnet50",
         prune=True,
         use_projection_head=True,
-        proj_dim=[2048, 256],
-        proj_out_dim=128,
+        proj_dim=cfg_proj_dim,
+        proj_out_dim=cfg_proj_out_dim,
     )
     conv1_kernel = tuple(net.net.conv1.kernel_size)
     mlp_first_out = int(net.projection_head[0].out_features)

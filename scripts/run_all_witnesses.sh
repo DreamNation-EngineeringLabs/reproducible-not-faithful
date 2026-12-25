@@ -27,4 +27,4 @@ START_TS="$(python3 -c 'import time; print(time.monotonic())')"
 pytest witnesses/ counterfactuals/ adjudication/test_adjudication_tooling.py -v --tb=short
 END_TS="$(python3 -c 'import time; print(time.monotonic())')"
 
-python3 -c "print(f'Verified 20/20 deterministic CPU witness suites, the CPU counterfactuals (C-10, C-11, C-13), and the adjudication tests in {$END_TS - $START_TS:.2f} s')"
+python3 -c "print(f'Verified 20/20 deterministic CPU witness suites, the CPU counterfactuals (C-10, C-13), and the adjudication tests in {$END_TS - $START_TS:.2f} s')"

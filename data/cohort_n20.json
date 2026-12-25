@@ -104,7 +104,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": false,
       "replay_barrier": "script_crash",
-      "primary_witness": "train_link_prediction.py:371 calls undefined TRCMemory.reload_memory_bank (AttributeError); evaluate_link_prediction.py:167-188 updates node memory on val_data twice pre-test; asymmetric (u,v) pair dictionary misses (v,u) on undirected graphs; no CLI toggle for Table 3 ablations.",
+      "primary_witness": "train_link_prediction.py:371 calls undefined TRCMemory.reload_memory_bank (AttributeError); evaluate_link_prediction.py:167-188 updates TRC decoder edge memory on val_data + new_node_val_data pre-test; asymmetric (u,v) pair dictionary misses (v,u) on undirected graphs; no CLI toggle for Table 3 ablations.",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -141,7 +141,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "G_BASE.__init__ sets self.prior=0.5 while G_BASE.score reads self.config.prior; RMIA.run_attack leaves p_z unaveraged of shape (K, num_z) and omits stated interp_param smoothing; 5/6 benchmark graph datasets unbundled.",
+      "primary_witness": "Minor / off-config defect: G_BASE.__init__ sets self.prior=0.5 while G_BASE.score reads missing self.config.prior (AttributeError if G_BASE is enabled, but omitted from shipped config.yaml). RMIA.run_attack leaves p_z unaveraged of shape (K, num_z), which is mathematically rank-invariant on ROC metrics (Theorem 2; 0.00% AUC diff vs. BASE on 6/6 datasets). 5/6 benchmark graph datasets unbundled.",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -178,7 +178,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": true,
       "replay_barrier": "none",
-      "primary_witness": "Active packing loss clamps sum_radii at unstated [1e-3, 1.5]; BackboneNet._replace_conv1 uses 3x3 vs Sec. 3.2.2 1x1; MLP [2048,256] vs [2048,128]; examples/imagenet100_8views/config.ini sets n_views=4. Reverse drift: Sec. 3.1 Eq. 1 divides Tr(Lambda_i) by batch size b vs Alg. 1/code m=min(D,n_views).",
+      "primary_witness": "Active packing loss clamps sum_radii at unstated [1e-3, 1.5]; BackboneNet._replace_conv1 uses 3x3 vs Sec. 3.2.2 1x1; MLP [2048,256] matches v1 App. table vs Sec. 3.2.2 prose [2048,128]; examples/imagenet100_8views/config.ini sets n_views=4. Reverse drift: v1 Sec. 3.1 Eq. 1 divides Tr(Lambda_i) by batch size b vs Alg. 1/code m=min(D,n_views) (fixed in v2, Jan 2026).",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -215,7 +215,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": true,
       "replay_barrier": "none",
-      "primary_witness": "ulot/utils.py::train indents loss.backward() and optimizer.step() outside the batch for-loop (1 update/epoch on final batch); matching_layer_temperature hardcodes self.a=10.0 ignoring temperature_value (ckpt match.a=3.30); ULOT_net runs 1+5=6 GMN passes vs Table 1 N=5; unstated C/(10*mean(C)) loss normalization. Reverse drift: Eq. 12 swaps diag(v_k) multiplication side.",
+      "primary_witness": "ulot/utils.py::train indents loss.backward() and optimizer.step() outside the batch for-loop (1 update/epoch on final batch); matching_layer hardcodes self.a=10.0 ignoring temperature_value (ckpt match.a=3.30); gw_loss and w_loss apply unstated /(10*mean) cost scaling while leaving marginals unscaled. (P reads exact 5 embedding layers x^(5); 6th call x^(6) is discarded.) Reverse drift: Eq. 12 swaps diag(v_k) multiplication side.",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -252,7 +252,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "model.py::BERTWaveletTransformer.frequency_guided_masking applies torch.fft.rfft along token sequence axis + F.interpolate(..., size=L) instead of Alg. 1 per-patch wavelet energy; EMG/emg_downstream_prep.py default task='epn612' leaks 4 test subjects into train; MSE pretrain loss vs Eq. 14 SmoothL1; MLP head vs Tables 4-5 8L8H decoder.",
+      "primary_witness": "model.py::BERTWaveletTransformer.frequency_guided_masking applies torch.fft.rfft along token sequence axis + F.interpolate(..., size=L) instead of Alg. 1 per-patch wavelet energy; original Sept 2025 EMG/epn_finetune.py leaks first 10 samples/gesture of all 306 test users into train; MSE pretrain loss vs Eq. 14 SmoothL1 (v4 updated Tables 4-5 decoder to [256] GELU MLP).",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -289,7 +289,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": false,
       "replay_barrier": "script_crash",
-      "primary_witness": "Bi-objective MOTSPTrainer.py comments out aux_loss; POCCO-C trainers hardcode beta=3.5 vs stated 4.5; MOKP/MOCVRP divide log_pair_pro by batch-max length instead of trajectory |pi|; 4 test_motsp_n*.py scripts crash with KeyError (num_experts, topk); POCCO-W checkpoints absent.",
+      "primary_witness": "POCCO-C/MOKP and MOCVRP divide log_pair_pro by batch-max prob_list.shape[2] instead of per-trajectory |pi|; POCCO-C/MOTSP_3obj hardcodes beta=3.5 vs stated tri-objective 4.5; POCCO-W/MOTSP_3obj adds unstated aux_loss (other 7 trainers omit aux_loss, matching Eq. 5); 4 test_motsp_n*.py scripts crash with KeyError (num_experts, topk); POCCO-W checkpoints absent.",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -363,7 +363,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "none",
-      "primary_witness": "Atari CkaRlAgent defaults fuse_encoder=False (86.4% of actor params unfused); Meta-World CkaRlAgent defaults fuse_shared=False (97.4% of trunk params unfused; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from ever triggering.",
+      "primary_witness": "Meta-World CkaRlAgent hardcodes fuse_shared=False (97.4% of actor trunk params unfused; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from triggering. (Atari fuse_encoder=False is secondary/contestable.)",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -400,7 +400,7 @@
       "forward_fidelity": "conforming",
       "reverse_drift": true,
       "replay_barrier": "none",
-      "primary_witness": "Conforming forward code: analysis_optimization.py matches 33/33 Table 1 cells within 0.37% max relative diff (45-byte struct header offset vs Eq. 11). Reverse drift: Appendix C Eq. 14 multiplies O_tile by c_out twice, yielding H_out*W_out*k^2*c_out^2 (147,456) vs ConvLayer.forward_common:117 H_out*W_out*k^2*c_in*c_out (55,296, ratio 8/3 = 2.67x, +166.7% relative error).",
+      "primary_witness": "Conforming forward code: analysis_optimization.py matches 33/33 Table 1 cells within 0.37% max relative diff (unzeroed layers[0] tile_buffer_size Buf_1 = k_1*t_1*c_in in FusedBlock.memory_usage:257 vs Eq. 11). Reverse drift: Appendix C Eq. 14 multiplies O_tile by c_out twice, yielding H_out*W_out*k^2*c_out^2 (147,456) vs ConvLayer.forward_common:117 H_out*W_out*k^2*c_in*c_out (55,296, ratio 8/3 = 2.67x, +166.7% relative error).",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -474,7 +474,7 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": false,
       "replay_barrier": "none",
-      "primary_witness": "src/graph.py::generate_graph hardcodes Erdos-Renyi p=0.4 vs stated p=0.2; configs/exp14.yaml sets data.n=100, README states 99 sensors, Sec. 4.3 states n=105; MeanEstimate.update_mean mutates array in-place asynchronously rather than synchronous t-1 gossip state.",
+      "primary_witness": "Minor config/logging drift (downgraded post-feedback; cleanup commit 0dafb64): src/graph.py::generate_graph uses Watts-Strogatz p=0.4 vs Sec. 3.2 prose typo p=0.2 (at n=500, k=4, seed=42, p=0.4 gives c=3.3104e-4 matching printed 3.31e-4 vs 1.4762e-4 at p=0.2); MeanEstimate.update_mean keeps synchronous iterates Z(t) exact while overwriting historical_z[t-1] read post-hoc by run_experiments.py:155-158 (t < T-1); configs/exp14.yaml n:100 and README 99 are non-executed stale text (runtime loads graph_0.pkl, n=105).",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -511,7 +511,7 @@
       "forward_fidelity": "minor_drift",
       "reverse_drift": false,
       "replay_barrier": "script_crash",
-      "primary_witness": "Core clean-room mechanism wins 36/36 1D/2D Laplace trials; 0.5x Hellinger factor is a comparison-preserving convention. Minor config drift: CLI scripts default scale=2.0 vs. Appendix E.7 b=1. Separately (Dim. 3 Script Crash), 2 documented scripts crash out-of-the-box with scipy.integrate._quadpack TypeError.",
+      "primary_witness": "Core clean-room mechanism wins 36/36 1D/2D Laplace trials; 0.5x Hellinger factor is a comparison-preserving convention. Minor config drift: 2D exp_nDLaplaceMix_pure.py defaults --scale 2.0 vs Appendix E.7 b=1 (1D scripts override signature default via argparse default=1). Replay barrier reconciled to None under native SciPy 1.11.4.",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
@@ -548,7 +548,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "experiments/edge_and_path_agreement.py:62-70 samples null edges with replacement (rng.choice) into a deduplicating set(), collapsing 10-seed saturated null Jaccard to 0.639 (edge) / 0.435 (path) vs exact 1.000; scripts/finetune_head.py:91-93,163-165 selects best checkpoint on test_features/test_labels; Sec. 4.2 'mean 90%' averages 5 Table 7 cells (90.2%) omitting SigLIP (31%; all-6 mean 80.3%); 0 circuit checkpoints released.",
+      "primary_witness": "experiments/edge_and_path_agreement.py:62-70 samples null edges with replacement (rng.choice) into a deduplicating set(), collapsing saturated null Jaccard to 0.650 (edge) / 0.421 (path) in the witness (0.634 / 0.401 in 10-seed sweep) vs exact 1.000; scripts/finetune_head.py:91-93,163-165 selects best checkpoint on test_features/test_labels; 0 circuit checkpoints released.",
       "stratum_group": "stratum_2",
       "audit_status": "adjudicated_n16"
     },
@@ -585,7 +585,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "scripts/fig1_train.sh -> hel/train.py:130 optimizes all Equinox array leaves including global self.beta in hopfield.py:40 (beta: 1.0 -> 1.099995 on HD, 0.05 -> 0.04 on Copy in 1 step, grad_norm=22.13, breaking Def. 1 theta={W,b} locality); common/data/hd.py:237-250 wraps test_ds for both val_dl and test_dl; hel/models/utils.py:12-13 W^T W init yields lambda_max=2313.6 vs App. F.1 [0.5,1]; e-prop baseline matches recurrent BPTT (cos=0.99999).",
+      "primary_witness": "scripts/fig1_train.sh -> hel/train.py:130 optimizes all Equinox array leaves including global self.beta in hopfield.py:40 (step 1->2 HD warmup-cosine: 1.0 -> 0.999375, beta_grad_norm=2.2e-05, breaking Sec. 3.1/3.2 theta={W,b} locality); common/data/hd.py:237-250 wraps test_ds for both val_dl and test_dl (print-only); hel/models/utils.py:12-13 W^T W init yields lambda_max=2289.03 (N=64) / 9224.49 (N=128) vs App. F.1 [0.5,1]; e-prop baseline uses full dense off-diagonal W and double-counts d/dW (cos=0.999803 on small toy, diverges to -0.055 at HD scale).",
       "stratum_group": "stratum_2",
       "audit_status": "adjudicated_n16"
     },
@@ -622,7 +622,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": true,
       "replay_barrier": "cache_or_scorer",
-      "primary_witness": "All 3 Table 3 scripts set render_both_views=true, averaging novel + input context views (30.438 -> 17.866 dB PSNR shift when perturbing only input-view GT); shipped TnT evaluation index JSONs include Courthouse & Meetingroom stated excluded; config/main.yaml:72 enables unstated depth_smooth_loss_weight: 0.01 across all 6 scripts/train/*_fine.sh scripts. Reverse drift: Eqs. 5-6 print s*d/f vs encoder_resplat.py:698-716 valid s*(d/f)^2.",
+      "primary_witness": "All 3 Table 3 scripts set render_both_views=true, averaging novel + input context views (30.458 -> 18.601 dB PSNR shift, -11.86 dB, when perturbing only input-view GT); shipped TnT evaluation index JSONs include Courthouse & Meetingroom stated excluded; config/main.yaml:72 enables unstated depth_smooth_loss_weight: 0.01 across all 6 scripts/train/*_fine.sh scripts. Reverse drift: Eqs. 5-6 print s*d/f vs encoder_resplat.py:698-716 valid s*(d/f)^2.",
       "stratum_group": "stratum_2",
       "audit_status": "adjudicated_n16"
     },
@@ -772,7 +772,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "run_all_final_exps.sh:4 disables Sparse ZO (--prompt_trainer zo); under zo-pruned, main_sharpzo.py:67-68,231-232 sort ascending (bottom 10%, 0/2 overlap with top-2) with z(|G|) vs Eq. (5) z(G^2); zo_step:201 never zeroes grad_tmp (residual=21.3828); Stage-1 compute_eps shrinks ||eps||_2 to rho/sqrt(40) (84.19% reduction); main_sharpzo.py:410,504 never preload val and poll test_features in-loop."
+      "primary_witness": "run_all_final_exps.sh:4 disables Sparse ZO (--prompt_trainer zo); under zo-pruned, main_sharpzo.py:67-68,231-232 sort ascending (bottom 10%, 0/2 overlap with top-2) with z(|G|) vs Eq. (5) z(G^2); zo_step:201 never zeroes grad_tmp (residual=21.3809); Stage-1 compute_eps shrinks ||eps||_2 to rho/sqrt(40) (84.19% reduction); main_sharpzo.py:410,504 never preload val and poll test_features in-loop."
     },
     {
       "id": "C-20",
@@ -809,7 +809,8 @@
       "forward_fidelity": "moderate_drift",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "asymdsd/loss/cls_loss.py:24 includes same-view diagonal pairs in ClsLoss.forward (2.5200 vs 5.0200 Eq. 2 off-diagonal loss, TODO comment); ssrl_model_base.yaml drifts from Table 9 (num_heads 12 vs 6, drop_path_p 0.2 vs 0.1, hidden_dims doubled); Objaverse eval requests lvis_val_s10f* while builder writes lvis_test_s*f*."
+      "primary_witness": "asymdsd/loss/cls_loss.py:24 includes same-view diagonal pairs in ClsLoss.forward (2.5200 vs 5.0200 Eq. 2 off-diagonal loss, TODO comment); ssrl_model_base.yaml drifts from Table 9 (num_heads 12 vs 6, drop_path_p 0.2 vs 0.1, hidden_dims doubled); Objaverse eval requests lvis_val_s10f* while builder writes lvis_test_s*f*.",
+      "github_repo_note": "Renamed/transferred on GitHub to remcofl/AsymDSD (same pinned commit a3974451d2b2bc49ac0ff1efab628de3f6415742)."
     }
   ]
 }

@@ -18,7 +18,7 @@ To reply or to ask for a correction, open an issue in this repository or write t
 | `C-08` | `Fhujinwu/CKA-RL` | 2026-12-25 | | |
 | `C-09` | `TinyPART/msf-CNN` | 2026-12-25 | | |
 | `C-10` | `socialfoundations/benchmark-prediction` | 2026-12-25 | | |
-| `C-11` | `anna-vanelst/robust-gossip` | 2026-12-25 | | |
+| `C-11` | `anna-vanelst/robust-gossip` | 2026-12-25 | Reply received 2026-12-25 clarifying that `p=0.4` matches Sec. 3.2's `c=3.31e-4`, `graph_0.pkl` (`n=105`) overrides `exp14.yaml`'s `n=100`, and the in-place write affects only logged iterates. Verified against pinned commit `474023f` and `arXiv:2505.17836v8`; downgraded from Moderate to Minor and retired the ablation. | Commit `0dafb64` (2026-12-25): cleaned up unused `exp14.yaml` fields, `run_experiments.py`, `README.md`, and `src/trim.py`. |
 | `C-12` | `hradghoukasian/private_sampling` | 2026-12-25 | | |
 | `C-13` | `yorkucvil/universalcircuits` | 2026-12-25 | | |
 | `C-14` | `asedauphin/echo_learning` | 2026-12-25 | | |

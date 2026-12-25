@@ -93,7 +93,7 @@
 - **(b) Measured Invariant / Sensitivity Witness:**
   - Active launcher path (`run_all_final_exps.sh:4`): passes `--prompt_trainer zo` (bypassing Sparse ZO), executes unzeroed `self.grad_tmp` (`F2`), and shrinks Stage-1 $\|\boldsymbol{\epsilon}\|_2$ by $1/\sqrt{40}$ (`F3`).
   - Direct CLI default path (`main_sharpzo.py:542`, `--prompt_trainer zo-pruned`): unmodified `ZOTrainer._pruner_zero_score` + `zo_update` (`D=20`, `prune_ratio=0.1`) updates indices `[0, 1]` (lowest scores) rather than top-2 indices `[18, 19]` (`zo_pruned_top2_overlap = 0`) and produces negative scores (`z_pruning_has_negative_scores = true`).
-  - Two consecutive unmodified `ZOTrainer.zo_step` calls yield `grad_tmp_step2 == grad_step1 + grad_step2` (`grad_tmp_exact_accumulation_err = 0.0`) with `grad_tmp_residual_vs_fresh_step2 = grad_step1_norm = 21.382774`.
+  - Two consecutive unmodified `ZOTrainer.zo_step` calls yield `grad_tmp_step2 == grad_step1 + grad_step2` (`grad_tmp_exact_accumulation_err = 0.0`) with `grad_tmp_residual_vs_fresh_step2 = grad_step1_norm = 21.38085`.
   - Unmodified `compute_eps` followed by `.mean(dim=0)` on `(40, 8)` `input_param` (`rho = 0.1`) yields `||eps||_2 / rho = 0.158114` (`1 / sqrt(40)`), an `84.1886%` norm shrinkage.
   - Static check of `main_sharpzo.py` confirms `pre_load_features(cfg, "val", ...)` is absent (`val_split_never_preloaded = true`) while `evaluate_model(..., test_features, test_labels)` is polled inside `run()`'s training loop (`test_split_polled_in_train_loop = true`).
 - **(c) Counterfactual Table-1 Status:**

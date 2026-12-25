@@ -1,4 +1,4 @@
-"""Master runner for offline zero-GPU CPU counterfactuals (C-10, C-11 4-way, C-13)."""
+"""Master runner for offline zero-GPU CPU counterfactuals (C-10, C-13)."""
 
 from __future__ import annotations
 
@@ -23,7 +23,6 @@ def _load_runner(case_id: str):
 def build_summary(write_outputs: bool = True) -> dict[str, Any]:
     t0 = time.monotonic()
     c10 = _load_runner("C-10").run_counterfactual(write_output=write_outputs)
-    c11 = _load_runner("C-11").run_counterfactual(write_output=write_outputs)
     c13 = _load_runner("C-13").run_counterfactual(write_output=write_outputs)
     elapsed_s = round(time.monotonic() - t0, 3)
 
@@ -82,12 +81,12 @@ def build_summary(write_outputs: bool = True) -> dict[str, Any]:
 
     summary = {
         "scope_note": (
-            "Illustrative zero-GPU CPU counterfactuals ($0 GPU spend) on 3 verified original-author CPU-tractable cases "
-            "(C-10, C-11 4-way ablation, C-13), plus 2 completed external 1-GPU Major counterfactuals verified separately "
-            "outside this offline CPU-only Docker suite: C-08 (Tesla T4, 0.8427 GPU-h, 3-seed smoke check) and C-14 "
-            "(NVIDIA L4, 7.9790 GPU-h, full 5-seed Copy-Paste 2x2 factorial)."
+            "Illustrative zero-GPU CPU counterfactuals ($0 GPU spend) on 2 verified original-author CPU-tractable cases "
+            "(C-10, C-13; C-11 was downgraded to Minor post-feedback and its coupled ablation retired), plus 2 completed "
+            "external 1-GPU Major counterfactuals verified separately outside this offline CPU-only Docker suite: "
+            "C-08 (Tesla T4, 0.8427 GPU-h, 3-seed smoke check) and C-14 (NVIDIA L4, 7.9790 GPU-h, full 5-seed Copy-Paste 2x2 factorial)."
         ),
-        "active_cpu_counterfactual_cases": ["C-10", "C-11", "C-13"],
+        "active_cpu_counterfactual_cases": ["C-10", "C-13"],
         "gpu_major_counterfactual_cases": [c08_entry, c14_entry],
         "gpu_spend_usd": 0.0,
         "elapsed_seconds": elapsed_s,
@@ -101,21 +100,6 @@ def build_summary(write_outputs: bool = True) -> dict[str, Any]:
                 "original_cv_diagnostics": c10["original"]["cv_diagnostics"],
                 "patched_cv_diagnostics": c10["patched"]["cv_diagnostics"],
                 "paired_delta_patched_minus_original": c10["paired_delta_patched_minus_original"],
-            },
-            "C-11": {
-                "title": "RobustGossip / GoTrim (4-way factorial ablation: Original, Sync-only, Config-only, Full)",
-                "seeds": c11["seeds"],
-                "variants": {
-                    k: {
-                        "spec": v["spec"],
-                        "summary": v["summary"],
-                    }
-                    for k, v in c11["variants"].items()
-                },
-                "paired_deltas_vs_original": c11["paired_deltas_vs_original"],
-                "prev_buffer_mutation_diagnostic": c11["prev_buffer_mutation_diagnostic"],
-                "original": c11["original"]["summary"],
-                "patched": c11["patched"]["summary"],
             },
             "C-13": {
                 "title": "Universal Circuits (without-replacement null rewiring across density sweep rho)",

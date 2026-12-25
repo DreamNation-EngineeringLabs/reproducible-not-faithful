@@ -1,7 +1,6 @@
 {
   "gbase_init_default_prior": 0.5,
   "gbase_score_missing_config_prior_raises": true,
-  "rmia_interp_param_is_none": true,
   "rmia_pz_2d_unaveraged": true,
   "rmia_sample_scores": [
     0.416667,
