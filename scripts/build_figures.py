@@ -542,7 +542,11 @@ def build_fig2(adj: dict, rec: dict, tiers: Dict[str, float]) -> str:
         fb_h[(f, b)] += h
     major_h_rng = f"{tiers['major_lo_h']:.2f}–{tiers['major_hi_h']:.2f} h"
     major_pct_rng = f"{tiers['major_lo_pct']:.1f}%–{tiers['major_hi_pct']:.1f}%"
-    mod_h_rng = f"{tiers['mod_lo_h']:.2f}–{tiers['mod_hi_h']:.2f} h"
+    mod_h_rng = (
+        f"{tiers['mod_lo_h']:.2f} h"
+        if abs(tiers["mod_lo_h"] - tiers["mod_hi_h"]) < 1e-6
+        else f"{tiers['mod_lo_h']:.2f}–{tiers['mod_hi_h']:.2f} h"
+    )
     modmaj_h_rng = f"{tiers['modmaj_lo_h']:.2f}–{tiers['modmaj_hi_h']:.2f} h"
     modmaj_pct_rng = f"{tiers['modmaj_lo_pct']:.1f}%–{tiers['modmaj_hi_pct']:.1f}%"
 
@@ -741,9 +745,14 @@ def build_fig2(adj: dict, rec: dict, tiers: Dict[str, float]) -> str:
                 f"({major_pct_rng}) [repo: {act_h[a]:.2f} h]"
             )
         elif a == "patch":
+            mod_runs_str = (
+                f"{tiers['mod_lo_n']} runs"
+                if tiers["mod_lo_n"] == tiers["mod_hi_n"]
+                else f"{tiers['mod_lo_n']}–{tiers['mod_hi_n']} runs"
+            )
             label_str = (
                 f"{act_label[a]}\n"
-                f"{tiers['mod_lo_n']}–{tiers['mod_hi_n']} runs: {mod_h_rng}*\n"
+                f"{mod_runs_str}: {mod_h_rng} ({tiers['mod_lo_pct']:.1f}%)*\n"
                 f"[{act_n[a]} repos: {act_h[a]:.2f} h]"
             )
         else:
@@ -1128,7 +1137,7 @@ def build_fig4(c13: dict, c10: dict, c14: dict, c08: dict) -> str:
         0.04,
         f"Pure β fix (Both-Fixed − Eig-Init, 5/5 seeds):\n"
         f"Δ = {bf_ei['mean_delta']*100:+.2f} pp  (95% CI [{bf_ei['ci95_paired_t'][0]*100:+.2f}, {bf_ei['ci95_paired_t'][1]*100:+.2f}] pp)\n"
-        f"t = {bf_ei['t_stat_df4']:.2f} (p < 0.0005)  •  SD cut 28×–86× vs. Original",
+        f"t = {bf_ei['t_stat_df4']:.2f} (p < 0.0005)  •  SD cut 29×–87× vs. Original",
         transform=ax_c.transAxes,
         va="bottom",
         ha="right",
@@ -1175,8 +1184,8 @@ def build_fig4(c13: dict, c10: dict, c14: dict, c08: dict) -> str:
         return out
 
     for idx_v, (vkey, vlbl, vcol) in enumerate([
-        ("original", f"Original ({100*c08['variants']['original']['fused_param_fraction']:.1f}% fused)", cb_orig),
-        ("patched", f"Patched ({100*c08['variants']['patched']['fused_param_fraction']:.0f}% fused)", cb_patch),
+        ("original", f"Default ({100*c08['variants']['original']['fused_param_fraction']:.1f}% fused)", cb_orig),
+        ("patched", f"Optional fusion ({100*c08['variants']['patched']['fused_param_fraction']:.0f}% fused)", cb_patch),
     ]):
         offset = -bwd / 2 if idx_v == 0 else bwd / 2
         vals = [c08["variants"][vkey]["summary"][mk]["mean"] for mk, _ in m_c08]
