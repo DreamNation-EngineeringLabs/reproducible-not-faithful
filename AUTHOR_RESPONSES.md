@@ -24,7 +24,7 @@ To reply or to ask for a correction, open an issue in this repository or write t
 | `C-14` | `asedauphin/echo_learning` | 2026-12-25 | | |
 | `C-15` | `blancocd/gaffgsus` | 2026-12-25 | | |
 | `C-16` | `yinkuanl/ta-dvfg` | 2026-12-25 | | |
-| `C-17` | `chenxinrui-tsinghua/LinearPatch` | 2026-12-25 | | |
+| `C-17` | `chenxinrui-tsinghua/LinearPatch` | 2026-12-25 | Reply received 2026-12-26. The authors confirm that `layer_select.py` leaves `dim` unspecified (and will set `dim=-1`), that `datautils_block.py` inadvertently retained `K=50` from the Appendix F Table 12 ablation rather than `K=100` (training-free runs bypass this cache), and that the `UnboundLocalError` on `--net` was introduced during release cleanup. They report comparing both cosine axes on 128 WikiText-2 sequences (2,048 tokens, seed 2, 7 layers pruned) where both select `[23, 30)` on LLaMA-2-7B and LLaMA-3-8B (matching Appendix A Table 8), and note that LinearPatch's own Eq. (9) patch (already verified conforming) is agnostic to the pruning criterion. The grade stays Major, because the pinned selector omits `dim=-1` and departs from Eq. (2) on general inputs. | None so far (explicit `dim=-1` planned). |
 | `C-18` | `CIAM-Group/TTPL` | 2026-12-25 | | |
 | `C-19` | `yifanycc/sharpzo` | 2026-12-25 | | |
 | `C-20` | `RFLeijenaar/AsymDSD` | 2026-12-25 | | |
