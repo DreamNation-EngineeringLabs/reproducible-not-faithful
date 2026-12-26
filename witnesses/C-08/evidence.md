@@ -20,6 +20,8 @@
 - **Structural Modes:** `Mode A (Unstated Objectives/Config)`, `Mode B (Ghost/Disabled/Mis-Targeted Mechanism)`
 <!-- CLASSIFICATION_END -->
 
+> **Post-Feedback Correction (2026-12-26):** Following pre-posting author outreach, the CKA-RL authors replied on all three items. We checked the reply against pinned commit `aa8817ace9`, `arXiv:2510.19314v1`, and the CompoNet paper (`arXiv:2506.14811`) that the reply cites. **(1) `F2` stands, and our wording is corrected.** The authors confirm that on Meta-World Eq. (3) is applied only to the two policy output heads (`fc_mean`, `fc_logstd`), while the shared two-layer MLP is inherited from the previous task and fine-tuned (`experiments/meta-world/models/cka_rl.py:48-57, 64-76`; `run_sac.py:359-362`). They describe this as the intended design, which follows CompoNet's fine-tuning baseline with fused heads in place of re-initialized ones. The earlier version of this packet called the trunk "frozen" and the result "head-only tuning"; both were wrong, because the trunk is trained, only outside Eq. (3). The paper itself defines Eq. (3) over "the model parameter" and states that "the base parameter $\theta_{\text{base}}$ is fixed" (Sec. 4.2, p. 5), and it does not state the restriction to the heads, so the `Major` grade is unchanged. **(2) `F3` stands.** The authors confirm that the reported CW20 results used $K_{\max} = 8$, set at runtime with `--pool_size 8`. The pinned default remains `20`, and the README command for Meta-World does not pass the flag. **(3) `F1` is retired.** Inheriting and fine-tuning the shared CNN encoder, with fusion on both linear layers of the actor, matches Appendix D, so the Atari encoder setting is no longer counted as a discrepancy. No commit has followed the pinned one. The blinded packet in `adjudication/blinded_packets/C-08.md` keeps the earlier wording, since it records what the second rater saw.
+
 ## 1. Manuscript Obligation
 - Audited PDF SHA-256: `5468149b157609c4d7af4ff9f16897debb18184d358363bee8b29454736f544a` (`2510.19314v1`, `31` pages)
 
@@ -40,9 +42,9 @@
 
 ## 2. Pinned Code Coordinates
 
-- **F1 (Secondary / Contestable — Atari `CkaRlAgent` Defaults `fuse_encoder=False`, Leaving `86.4%` of Encoder+Actor Parameters Unfused):**
+- **F1 (Retired on 2026-12-26: matches Appendix D, confirmed by the authors — Atari `CkaRlAgent` Defaults `fuse_encoder=False`, Leaving `86.4%` of Encoder+Actor Parameters Unfused):**
   - **Pinned Permalink:** [`experiments/atari/models/cka_rl.py#L20-L44`](https://github.com/Fhujinwu/CKA-RL/blob/aa8817ace9f53120d5d205b9e4cafb3cdaa47803/experiments/atari/models/cka_rl.py#L20-L44) and [`experiments/atari/run_ppo.py#L138-L150`](https://github.com/Fhujinwu/CKA-RL/blob/aa8817ace9f53120d5d205b9e4cafb3cdaa47803/experiments/atari/run_ppo.py#L138-L150)
-  - **Symbol & Line Range:** `CkaRlAgent.__init__` (`experiments/atari/models/cka_rl.py:26`) and `Args` (`experiments/atari/run_ppo.py:138`) both default `fuse_encoder: bool = False`. In Atari, `CnnEncoder` holds `1,684,128` parameters (`86.4%`) vs. `Actor` MLP's `265,734` parameters (`13.6%` at `n_actions=6`). **Note:** `F1` is secondary/contestable because Appendix D (p. 20) states continual adaptation applies *"only to the actor network"* and describes Atari as using a shared CNN encoder plus single-layer output heads (even though `FuseEncoder` and `# TODO encoder` appear in `cka_rl.py:26,76`). `C-08`'s **Major** verdict is therefore anchored primarily on Meta-World (`F2` + `F3`).
+  - **Symbol & Line Range:** `CkaRlAgent.__init__` (`experiments/atari/models/cka_rl.py:26`) and `Args` (`experiments/atari/run_ppo.py:138`) both default `fuse_encoder: bool = False`. In Atari, `CnnEncoder` holds `1,684,128` parameters (`86.4%`) vs. `Actor` MLP's `265,734` parameters (`13.6%` at `n_actions=6`). **Note:** `F1` is not counted as a discrepancy because Appendix D (p. 20) states continual adaptation applies *"only to the actor network"* and describes Atari as using a shared CNN encoder plus single-layer output heads (even though `FuseEncoder` and `# TODO encoder` appear in `cka_rl.py:26,76`). `C-08`'s **Major** verdict is therefore anchored primarily on Meta-World (`F2` + `F3`).
 ```python
 # experiments/atari/models/cka_rl.py:25-27
                  delta_theta_mode: str = "T",
@@ -50,7 +52,7 @@
                  fuse_actor: bool = True,
 ```
 
-- **F2 (Meta-World `CkaRlAgent` Defaults `fuse_shared=False`, Leaving `97.4%` of Trunk Parameters Unfused and Raising `NotImplementedError` If Enabled):**
+- **F2 (Meta-World `CkaRlAgent` Defaults `fuse_shared=False`, Leaving `97.4%` of Actor Parameters Unfused (Fine-Tuned Instead) and Raising `NotImplementedError` If Enabled):**
   - **Pinned Permalink:** [`experiments/meta-world/models/cka_rl.py#L15-L39`](https://github.com/Fhujinwu/CKA-RL/blob/aa8817ace9f53120d5d205b9e4cafb3cdaa47803/experiments/meta-world/models/cka_rl.py#L15-L39) and [`experiments/meta-world/run_sac.py#L300-L306`](https://github.com/Fhujinwu/CKA-RL/blob/aa8817ace9f53120d5d205b9e4cafb3cdaa47803/experiments/meta-world/run_sac.py#L300-L306)
   - **Symbol & Line Range:** `CkaRlAgent.__init__` (`experiments/meta-world/models/cka_rl.py:25, 36-37`) sets `fuse_shared = False` and explicitly raises `NotImplementedError("Shared fusion is not supported for Meta-World CKA-RL")` if `self.fuse_shared` is `True`. `shared` trunk (`39->256->256`) holds `76,032` parameters (`97.4%` of all actor parameters; `100%` of the 2-layer MLP trunk) vs. `fc_mean`/`fc_logstd` heads' `2,056` parameters (`2.6%`).
 ```python
@@ -79,14 +81,14 @@
 2. Meta-World CW20 experiments run `experiments/meta-world/run_experiments.py` (default `--pool_size 20`, line 40) -> `experiments/meta-world/run_sac.py` (`fuse_shared=False`, line 302) -> `experiments/meta-world/models/cka_rl.py:CkaRlAgent` (`fuse_shared=False` with `NotImplementedError` guard, lines 25, 36-37) (`F2`, `F3`).
 
 ## 4. Innocent-Explanation Check
-1. **Mathematical / Framework Equivalence:** Freezing/un-fusing `86.4%` (Atari) and `97.4%` (Meta-World) of policy parameters reduces CKA-RL's Equation (3) continual parameter adaptation to head-only tuning, leaving the convolutional/MLP trunk completely outside knowledge-vector interpolation $\sum \alpha^k_j v_j$. Setting `--pool_size 20` on a 20-task benchmark disables Algorithm 1's `|V| > K_max` vector merging altogether.
-2. **Appendix / Footnote / Config Disclosure:** Appendix D (p. 20) explicitly describes the Meta-World actor as *"two-layer multilayer perceptrons (MLPs), each followed by separate linear output heads"*; nowhere does the paper disclose that Meta-World's 2-layer actor trunk is unfused (`NotImplementedError`), nor that CW20 runs with `pool_size = 20` instead of stated **$K_{\max} = 8$**. (On Atari, Appendix D distinguishes the shared CNN encoder from the actor head, making `F1` contestable on its own.)
+1. **Mathematical / Framework Equivalence:** On Meta-World, `97.4%` of actor parameters (the shared MLP trunk) are inherited from the previous task and fine-tuned, outside Equation (3)'s knowledge-vector interpolation $\sum \alpha^k_j v_j$; only the two output heads follow Equation (3). Sequential fine-tuning is not equivalent to Equation (3), which keeps $\theta_{\text{base}}$ fixed and weights the stored vectors with factors that sum to one. Setting `--pool_size 20` on a 20-task benchmark disables Algorithm 1's `|V| > K_max` vector merging altogether.
+2. **Appendix / Footnote / Config Disclosure:** Appendix D (p. 20) explicitly describes the Meta-World actor as *"two-layer multilayer perceptrons (MLPs), each followed by separate linear output heads"*; nowhere does the paper disclose that Meta-World's 2-layer actor trunk is unfused (`NotImplementedError`), nor that CW20 runs with `pool_size = 20` instead of stated **$K_{\max} = 8$**. (On Atari, Appendix D distinguishes the shared CNN encoder from the actor head, so `F1` is not counted.)
 3. **Wrapper / Helper-Only Misuse:** `experiments/atari/run_ppo.py` and `experiments/meta-world/run_experiments.py` / `run_sac.py` are the documented experiment launchers.
 
 ## 5. Three-Level Evidentiary Separation
 - **(a) Deterministic Code Breach:**
-  - Atari `CkaRlAgent` (`fuse_encoder=False`) excludes `86.4%` of actor-path parameters (`CnnEncoder`) from Eq. (3) fusion.
-  - Meta-World `CkaRlAgent` (`fuse_shared=False`) leaves `97.4%` of actor parameters unfused (`100%` of the `shared` MLP trunk) and raises `NotImplementedError` if `fuse_shared=True` is passed.
+  - *(Context only, not a discrepancy:)* Atari `CkaRlAgent` (`fuse_encoder=False`) keeps `86.4%` of encoder+actor parameters (`CnnEncoder`) outside Eq. (3) fusion, as Appendix D describes.
+  - Meta-World `CkaRlAgent` (`fuse_shared=False`) leaves `97.4%` of actor parameters unfused and fine-tuned from the previous task (`100%` of the `shared` MLP trunk) and raises `NotImplementedError` if `fuse_shared=True` is passed.
   - Meta-World `run_experiments.py` sets `--pool_size 20` on 20-task CW20, preventing `|V| > K_max` vector merging from ever firing.
 - **(b) Measured Invariant / Sensitivity Witness:**
   - Parameter count verification yields `1,684,128 / (1,684,128 + 265,734) = 86.4%` unfused parameters in Atari (`n_actions=6`) and `76,032 / (76,032 + 2,056) = 97.4%` unfused parameters in Meta-World (`obs_dim=39, act_dim=4`).

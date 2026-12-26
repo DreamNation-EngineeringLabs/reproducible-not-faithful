@@ -422,7 +422,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "retrain_or_data",
-      "primary_witness": "Meta-World CkaRlAgent hardcodes fuse_shared=False (97.4% of actor trunk params unfused; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from triggering. (Atari fuse_encoder=False is secondary/contestable.)",
+      "primary_witness": "Meta-World CkaRlAgent hardcodes fuse_shared=False (97.4% of actor params, the shared trunk, are fine-tuned outside Eq. 3 fusion, which covers only the two output heads; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from triggering unless --pool_size 8 is passed. (Atari fuse_encoder=False matches Appendix D and is not counted; author reply 2026-12-26, grade unchanged.)",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n20",
       "second_rater_ratings": {
@@ -433,7 +433,7 @@
           "replay_barrier": "Retrain/Data"
         }
       },
-      "reconciliation_note": "Pre-consensus disagreement on replay_barrier (Primary Audit: None; Rater A: Retrain/Data). Resolved in favor of Rater A (Retrain/Data) per Codebook Section 5 #2 because full Meta-World CW20 replay (20M SAC steps; RECLAIM spent 62.98 H100-h across 3 runs) and full-horizon Atari PPO exceed the 1-GPU / 2-hour budget (only a 25k-step Atari smoke diagnostic fits)."
+      "reconciliation_note": "Pre-consensus disagreement on replay_barrier (Primary Audit: None; Rater A: Retrain/Data). Resolved in favor of Rater A (Retrain/Data) per Codebook Section 5 #2 because full Meta-World CW20 replay (20M SAC steps; RECLAIM spent 62.98 H100-h across 3 runs) and full-horizon Atari PPO exceed the 1-GPU / 2-hour budget (only a 25k-step Atari smoke diagnostic fits). Author reply of 2026-12-26 verified against pinned commit aa8817ace9 and arXiv:2510.19314v1: grade unchanged (the paper does not state that Eq. 3 covers only the Meta-World output heads; default pool size remains 20), wording corrected (the shared trunk is fine-tuned, not frozen), and the Atari encoder observation retired as consistent with Appendix D."
     },
     {
       "id": "C-09",

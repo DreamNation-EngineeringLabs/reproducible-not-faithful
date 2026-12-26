@@ -50,7 +50,8 @@ def test_c08_ckarl_witness() -> None:
     loguru_stub.logger = SimpleNamespace(info=lambda *a, **k: None, debug=lambda *a, **k: None)
     stubs = {"loguru": loguru_stub}
 
-    # F1: Atari CkaRlAgent defaults fuse_encoder=False -> 1,684,128 / 1,949,862 (86.4%) unfused
+    # F1 (context only since 2026-12-26; matches the paper's Appendix D): Atari CkaRlAgent defaults
+    # fuse_encoder=False -> 1,684,128 / 1,949,862 (86.4%) unfused
     atari_mod = _load_pkg_module("c08_atari_models", FIXTURES / "experiments/atari/models", "cka_rl", stubs)
     envs = SimpleNamespace(single_action_space=SimpleNamespace(n=6))
     atari_agent = atari_mod.CkaRlAgent(envs=envs, base_dir=None, latest_dir=None)
@@ -60,7 +61,8 @@ def test_c08_ckarl_witness() -> None:
     atari_unfused_pct = 100.0 * enc_params / (enc_params + act_params)
     assert enc_params == 1684128 and act_params == 265734
 
-    # F2: Meta-World CkaRlAgent defaults fuse_shared=False (97.4% unfused) and raises NotImplementedError if enabled
+    # F2: Meta-World CkaRlAgent defaults fuse_shared=False (97.4% unfused, fine-tuned instead) and raises
+    # NotImplementedError if enabled
     mw_mod = _load_pkg_module("c08_mw_models", FIXTURES / "experiments/meta-world/models", "cka_rl", stubs)
     mw_agent = mw_mod.CkaRlAgent(obs_dim=39, act_dim=4, base_dir=None, latest_dir=None)
     assert mw_agent.fuse_shared is False

@@ -33,7 +33,7 @@
   },
   "C-08": {
     "replay_barrier": "Retrain/Data",
-    "note": "Pre-consensus disagreement on replay_barrier (Primary Audit: None; Rater A: Retrain/Data). Resolved in favor of Rater A (Retrain/Data) per Codebook Section 5 #2 because full Meta-World CW20 replay (20M SAC steps; RECLAIM spent 62.98 H100-h across 3 runs) and full-horizon Atari PPO exceed the 1-GPU / 2-hour budget (only a 25k-step Atari smoke diagnostic fits)."
+    "note": "Pre-consensus disagreement on replay_barrier (Primary Audit: None; Rater A: Retrain/Data). Resolved in favor of Rater A (Retrain/Data) per Codebook Section 5 #2 because full Meta-World CW20 replay (20M SAC steps; RECLAIM spent 62.98 H100-h across 3 runs) and full-horizon Atari PPO exceed the 1-GPU / 2-hour budget (only a 25k-step Atari smoke diagnostic fits). Author reply of 2026-12-26 verified against pinned commit aa8817ace9 and arXiv:2510.19314v1: grade unchanged (the paper does not state that Eq. 3 covers only the Meta-World output heads; default pool size remains 20), wording corrected (the shared trunk is fine-tuned, not frozen), and the Atari encoder observation retired as consistent with Appendix D."
   },
   "C-09": {
     "forward_fidelity": "Conforming",

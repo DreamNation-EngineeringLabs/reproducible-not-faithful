@@ -363,7 +363,7 @@
       "forward_fidelity": "major_violation",
       "reverse_drift": false,
       "replay_barrier": "none",
-      "primary_witness": "Meta-World CkaRlAgent hardcodes fuse_shared=False (97.4% of actor trunk params unfused; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from triggering. (Atari fuse_encoder=False is secondary/contestable.)",
+      "primary_witness": "Meta-World CkaRlAgent hardcodes fuse_shared=False (97.4% of actor params, the shared trunk, are fine-tuned outside Eq. 3 fusion, which covers only the two output heads; raises NotImplementedError if enabled); experiments/meta-world/run_experiments.py defaults --pool_size 20 on 20-task CW20, preventing K_max=8 pool merging from triggering unless --pool_size 8 is passed. (Atari fuse_encoder=False matches Appendix D and is not counted; author reply 2026-12-26, grade unchanged.)",
       "stratum_group": "stratum_1a",
       "audit_status": "adjudicated_n16"
     },
